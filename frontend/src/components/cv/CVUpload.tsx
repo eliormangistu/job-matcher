@@ -18,14 +18,25 @@ import { useContent } from "@/hooks/content";
 
 import "@/styles/components/cv/_cv-upload.scss";
 
+interface CVUploadComponentProps extends CVUploadProps {
+  mode?: "upload" | "update";
+}
+
 export default function CVUpload({
   onUploadComplete,
   onUploadStart,
   onUploadError,
-}: CVUploadProps) {
+  mode = "upload",
+}: CVUploadComponentProps) {
   const router = useRouter();
 
   const { content, loading } = useContent();
+
+  if (loading || !content) {
+    return null;
+  }
+
+  const cv = content.cvpage;
 
   const handleUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -53,18 +64,16 @@ export default function CVUpload({
       });
 
       router.push(routes.error);
+    } finally {
+      event.target.value = "";
     }
   };
 
-  if (loading || !content) {
-    return null;
-  }
-
-  const cv = content.cvpage;
+  const headingText = mode === "update" && cv.uploadTitle;
 
   return (
     <main className="cv-upload" aria-labelledby="cv-upload-title">
-      <h2 id="cv-upload-title">{cv.uploadTitle}</h2>
+      <h2 id="cv-upload-title">{headingText}</h2>
 
       <label htmlFor="cv-file" className="cv-upload-label">
         {cv.chooseFileLabel}

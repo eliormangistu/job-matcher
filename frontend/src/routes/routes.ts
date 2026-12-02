@@ -6,5 +6,6 @@ export const routes = {
   profile: "/profile",
   jobs: "/jobs",
   error: "/error",
+  analytics: "/analytics",
   jobDetails: (id: number) => `/jobs/${id}`,
 };

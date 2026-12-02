@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 
 import CVMatcher from "@/components/cv/CVMatcher";
 import "@/styles/components/cv/_cv-auth.scss";
@@ -14,13 +15,29 @@ import { useAuth } from "@/context/AuthContext";
 import { getCVMatches } from "@/api/cv";
 
 export default function CVAuth() {
+  const searchParams = useSearchParams();
+  const isReplaceMode = searchParams.get("replace") === "1";
+
   const { isAuthenticated, loading: authLoading } = useAuth();
   const [result, setResult] = useState<CVUploadData | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [replaceCompleted, setReplaceCompleted] = useState(false);
   const { content, loading } = useContent();
+
+  // אם ה-URL משתנה שוב ל-?replace=1, מאפסים את דגל ההשלמה
+  useEffect(() => {
+    if (isReplaceMode) {
+      setReplaceCompleted(false);
+    }
+  }, [isReplaceMode]);
 
   useEffect(() => {
     if (!isAuthenticated) {
+      return;
+    }
+
+    // במצב החלפת קורות חיים שעדיין לא הושלמה — לא טוענים את ההתאמות הישנות
+    if (isReplaceMode && !replaceCompleted) {
       return;
     }
 
@@ -47,7 +64,7 @@ export default function CVAuth() {
       .catch(() => {
         setResult(null);
       });
-  }, [isAuthenticated]);
+  }, [isAuthenticated, isReplaceMode, replaceCompleted]);
 
   if (loading || !content) {
     return <Loader text={content?.loaderpage.loadingText} />;
@@ -60,24 +77,28 @@ export default function CVAuth() {
   }
 
   if (isAuthenticated) {
-    if (result) {
-      return <CVMatcher matches={result.matches} />;
-    }
-
     if (isUploading) {
       return <Loader text={content.loaderpage.loadingText} />;
     }
 
-    return (
-      <CVUpload
-        onUploadStart={() => setIsUploading(true)}
-        onUploadError={() => setIsUploading(false)}
-        onUploadComplete={(data) => {
-          setResult(data);
-          setIsUploading(false);
-        }}
-      />
-    );
+    const showUpload = (isReplaceMode && !replaceCompleted) || !result;
+
+    if (showUpload) {
+      return (
+        <CVUpload
+          mode={isReplaceMode ? "update" : "upload"}
+          onUploadStart={() => setIsUploading(true)}
+          onUploadError={() => setIsUploading(false)}
+          onUploadComplete={(data) => {
+            setResult(data);
+            setReplaceCompleted(true);
+            setIsUploading(false);
+          }}
+        />
+      );
+    }
+
+    return <CVMatcher matches={result.matches} />;
   }
 
   return (

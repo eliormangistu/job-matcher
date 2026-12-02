@@ -27,6 +27,8 @@ export default function DesktopNav({
 
       <Link href={routes.cv}>{header.cvMatcher}</Link>
 
+      <Link href={routes.analytics}>{header.analytics}</Link>
+
       <div className="user-menu" ref={userMenuRef}>
         <button
           type="button"

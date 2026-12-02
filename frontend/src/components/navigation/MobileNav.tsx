@@ -55,6 +55,14 @@ export default function MobileNav({
               {header.cvMatcher}
             </Link>
 
+            <Link
+              href={routes.analytics}
+              className="mobile-nav-button"
+              onClick={() => setIsOpen(false)}
+            >
+              {header.analytics}
+            </Link>
+
             {!authLoading && isAuthenticated ? (
               <>
                 <Link

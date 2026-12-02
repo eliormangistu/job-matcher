@@ -15,6 +15,16 @@ export function uploadCV(file: File): Promise<BaseResponse<CVUploadData>> {
   });
 }
 
+export function updateCV(file: File): Promise<BaseResponse<CVUploadData>> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  return apiClient<BaseResponse<CVUploadData>>("/cv/update_cv", {
+    method: "PUT",
+    body: formData,
+  });
+}
+
 export function getCV(): Promise<BaseResponse<CVResponse | null>> {
   return apiClient<BaseResponse<CVResponse | null>>("/cv/get_cv");
 }

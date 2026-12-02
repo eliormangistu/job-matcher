@@ -97,23 +97,16 @@ export default function Profile() {
 
           <h2>{profile.cvTitle}</h2>
 
-          {cv ? (
-            <>
-              <p className="profile-card-text">{cv.filename}</p>
+          <p className="profile-card-text">
+            {cv ? cv.filename : profile.noCVText}
+          </p>
 
-              <Link href={routes.cv} className="profile-cv-button">
-                {profile.updateCVButton}
-              </Link>
-            </>
-          ) : (
-            <>
-              <p className="profile-card-text">{profile.noCVText}</p>
-
-              <Link href={routes.cv} className="profile-cv-button">
-                {profile.uploadCVButton}
-              </Link>
-            </>
-          )}
+          <Link
+            href={cv ? `${routes.cv}?replace=1` : routes.cv}
+            className="profile-cv-button"
+          >
+            {cv ? profile.updateCVButton : profile.uploadCVButton}
+          </Link>
         </article>
       </section>
 

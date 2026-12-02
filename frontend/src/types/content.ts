@@ -10,6 +10,7 @@ export interface Content {
   loginpage: LoginPageContent;
   registerpage: RegisterPageContent;
   profilepage: ProfilePageContent;
+  marketinsightspage: MarketInsightsPageContent;
 }
 
 export interface ProfilePageContent {
@@ -153,8 +154,77 @@ export interface HeaderContent {
   home: string;
   jobs: string;
   cvMatcher: string;
+  analytics: string;
 }
 
 export interface FooterContent {
   copyright: string;
+}
+
+export interface MarketInsightsPageContent {
+  // Loading & errors
+  loading: string;
+  loadError: string;
+  errorTitle: string;
+
+  // Header & filters
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  filterByField: string;
+  allFields: string;
+  remoteOnly: string;
+  remoteOnlyOn: string;
+
+  // Personal insights
+  personalSectionAriaLabel: string;
+  cvVsMarketBenchmark: string;
+  personalTelemetry: string;
+  extractedSkills: string;
+  yourAvgMatchScore: string;
+  marketAverage: string;
+  experienceVsMarket: string;
+  yearsUnit: string;
+  yearsVsMarketAverage: string;
+  highFitRoles: string;
+  personalMatches: string;
+  yourTopSkillGaps: string;
+  noRecurringSkillGaps: string;
+  missingSkillDemand: string;
+  yourStrongestMatchingFields: string;
+  noMatchingFields: string;
+  personalInsights: string;
+  uploadCvPrompt: string;
+  signInUploadCvPrompt: string;
+
+  // KPIs
+  keyPerformanceIndicators: string;
+  totalJobs: string;
+  avgMinExperience: string;
+  remoteShare: string;
+  remoteRoles: string;
+  leadingField: string;
+  notAvailable: string;
+
+  // Snapshot
+  snapshot: string;
+  acrossAllIndexedRoles: string;
+  withinField: string;
+  thereAre: string;
+  jobs: string;
+  withAverageMinimumOf: string;
+  experience: string;
+  topSkillTag: string;
+
+  // Market statistics
+  demandByField: string;
+  noJobsCurrentFilter: string;
+  experienceTiers: string;
+  noExperienceData: string;
+  topRequiredSkills: string;
+  noSkillTags: string;
+  cvSkillGaps: string;
+  matchSummary: string;
+  runCvMatches: string;
+  missingIn: string;
 }
