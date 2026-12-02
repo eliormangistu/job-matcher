@@ -36,6 +36,9 @@ def ingest_jobs():
     rows = source.fetch_jobs(data)
     columns = source.fetch_columns(data)
 
+    if not rows:
+        raise ValueError("Airtable returned no rows. Existing jobs.json was preserved.")
+
     logger.info(
         "Airtable data loaded",
         action="load_data",
@@ -71,6 +74,10 @@ def ingest_jobs():
 
         try:
             posted_date = datetime.fromisoformat(posted_value.replace("Z", "+00:00"))
+
+            if posted_date.tzinfo is None:
+                posted_date = posted_date.replace(tzinfo=timezone.utc)
+
         except (ValueError, TypeError):
             skipped_invalid_date += 1
             continue
@@ -108,17 +115,30 @@ def ingest_jobs():
 
         jobs.append(job)
 
-    with open(
-        OUTPUT_FILE,
-        "w",
-        encoding="utf-8",
-    ) as f:
-        json.dump(
-            jobs,
-            f,
-            ensure_ascii=False,
-            indent=2,
+    if not jobs:
+        raise ValueError(
+            "No jobs passed the ingestion filters. Existing jobs.json was preserved."
         )
+
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    temp_file = OUTPUT_FILE.with_suffix(".json.tmp")
+
+    try:
+        with open(temp_file, "w", encoding="utf-8") as f:
+            json.dump(
+                jobs,
+                f,
+                ensure_ascii=False,
+                indent=2,
+            )
+
+        temp_file.replace(OUTPUT_FILE)
+
+    except Exception:
+        if temp_file.exists():
+            temp_file.unlink()
+        raise
 
     logger.info(
         "Job ingestion completed",
@@ -142,12 +162,11 @@ if __name__ == "__main__":
     print(f"Exported {len(jobs)} jobs")
     print(f"Saved to {OUTPUT_FILE}")
 
-    if jobs:
-        print("\nFirst job:")
-        print(
-            json.dumps(
-                jobs[0],
-                ensure_ascii=False,
-                indent=2,
-            )
+    print("\nFirst job:")
+    print(
+        json.dumps(
+            jobs[0],
+            ensure_ascii=False,
+            indent=2,
         )
+    )

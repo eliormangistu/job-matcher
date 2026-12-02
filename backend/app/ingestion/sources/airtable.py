@@ -22,7 +22,6 @@ class AirtableSource(JobSource):
         )
 
         try:
-            # Load the public Airtable Shared View
             session = requests.Session()
 
             browser_headers = {
@@ -35,6 +34,7 @@ class AirtableSource(JobSource):
                 "Accept": (
                     "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
                 ),
+                "Accept-Language": "en-US,en;q=0.9",
             }
 
             response = session.get(
@@ -52,32 +52,61 @@ class AirtableSource(JobSource):
                 status_code=response.status_code,
             )
 
-            # Extract the internal Airtable data URL
             url_match = re.search(
-                r'urlWithParams:\s*"([^"]+)"',
+                r'urlWithParams\s*[:=]\s*["\']([^"\']+)["\']',
                 html,
             )
 
             if not url_match:
+                with open("airtable_debug.html", "w", encoding="utf-8") as f:
+                    f.write(html)
                 logger.error(
                     "Airtable URL not found",
                     action="extract_url",
+                    html_length=len(html),
+                    has_url_with_params="urlWithParams" in html,
                 )
                 raise RuntimeError("Airtable URL not found")
 
             url = url_match.group(1)
             url = url.replace(r"\u002F", "/")
             url = url.replace(r"\u0026", "&")
+
+            # Force JSON instead of Airtable's custom compact MessagePack format
+            url = url.replace(
+                "allowMsgpackOfResult%22%3Atrue",
+                "allowMsgpackOfResult%22%3Afalse",
+            )
+            url = url.replace(
+                '"allowMsgpackOfResult":true',
+                '"allowMsgpackOfResult":false',
+            )
             url = "https://airtable.com" + url
 
-            # Headers used by Airtable's Shared View request
+            # Extract dynamic pageLoadId and applicationId from the HTML
+            page_load_match = re.search(
+                r'"pageLoadId"\s*:\s*"([^"]+)"',
+                html,
+            )
+            page_load_id = (
+                page_load_match.group(1) if page_load_match else "pgl1h6aelnBismusW"
+            )
+
+            app_id_match = re.search(
+                r'"x-airtable-application-id"\s*:\s*"([^"]+)"',
+                html,
+            )
+            app_id = app_id_match.group(1) if app_id_match else "appwewqLk7iUY4azc"
+
             headers = {
                 "x-early-prefetch": "true",
                 "x-user-locale": "en",
-                "x-airtable-application-id": "appwewqLk7iUY4azc",
+                "x-airtable-application-id": app_id,
+                "x-airtable-page-load-id": page_load_id,
+                "x-airtable-client-document-visibility-state": "visible",
                 "X-Requested-With": "XMLHttpRequest",
                 "x-airtable-inter-service-client": "webClient",
-                "x-airtable-accept-msgpack": "true",
+                "x-airtable-accept-msgpack": "false",
                 "x-time-zone": "Asia/Jerusalem",
                 "User-Agent": (
                     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
@@ -87,6 +116,7 @@ class AirtableSource(JobSource):
                 ),
                 "Accept": "application/json, text/plain, */*",
                 "Referer": AIRTABLE_VIEW_URL,
+                "Origin": "https://airtable.com",
             }
 
             logger.info(
@@ -106,6 +136,7 @@ class AirtableSource(JobSource):
                 "Data request completed",
                 action="request",
                 status_code=data_response.status_code,
+                content_type=data_response.headers.get("Content-Type", ""),
             )
 
             data = AirtableResponse.model_validate(data_response.json())

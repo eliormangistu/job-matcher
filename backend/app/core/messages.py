@@ -24,3 +24,4 @@ class SuccessMessage:
     REGISTRATION_SUCCESSFUL = "User register successful"
     LOGOUT_SUCCESSFUL = "User logout successful"
     ACCOUNT_DELETED = "User account deleted successfully"
+    ANALYTICS = "Market insights retrieved successfully"

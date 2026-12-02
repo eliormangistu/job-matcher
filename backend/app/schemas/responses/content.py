@@ -15,3 +15,4 @@ class ContentResponse(BaseModel):
     loginpage: dict[str, Any]
     registerpage: dict[str, Any]
     profilepage: dict[str, Any]
+    marketinsightspage: dict[str, Any]

@@ -1,6 +1,9 @@
+from typing import Any
+
+
 from fastapi import APIRouter, Header
 
-from app.cache.content import get_content, invalidate_content
+from app.cache.content import get_content as get_content_from_cache, invalidate_content
 from app.core.config import CONTENTFUL_WEBHOOK_SECRET
 from app.core.logger import ServiceLogger
 from app.schemas import BaseResponse
@@ -19,12 +22,12 @@ router = APIRouter(
 
 
 @router.get("", response_model=BaseResponse[ContentResponse])
-def get_content_endpoint() -> BaseResponse[ContentResponse]:
-    return BaseResponse(
+def get_content() -> BaseResponse[ContentResponse]:
+    return BaseResponse[dict](
         success=True,
         status_code=StatusCode.OK,
         message=SuccessMessage.CONTENT,
-        data=get_content(),
+        data=get_content_from_cache(),
     )
 
 
