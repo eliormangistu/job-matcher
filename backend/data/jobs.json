@@ -42600,31 +42600,6 @@
     "posted": "2026-09-09T00:00:00.000Z"
   },
   {
-    "airtable_id": "recGRDFPBHFtJKhA2",
-    "job_id": 78221,
-    "created_time": "2026-10-08T08:10:15.000Z",
-    "discovered": "2026-10-08T08:10:15.000Z",
-    "field": "Software Engineering",
-    "title": "Sr Staff Software Engineer (Credential Provider)",
-    "company": "Palo Alto Networks",
-    "company_industry": [
-      "Computer",
-      "Network Security",
-      "Cybersecurity"
-    ],
-    "position_link": "https://jobs.paloaltonetworks.com/en/job/petah-tikva/sr-staff-software-engineer-credential-provider/47263/100140867104",
-    "scope": "Full Time",
-    "location": [
-      "Petach Tikva"
-    ],
-    "min_experience": null,
-    "job_description": "Our Mission At Palo Alto Networks®, we’re united by a shared mission—to protect our digital way of life. We thrive at the intersection of innovation and impact, solving real-world problems with...",
-    "requirements": "Our Mission At Palo Alto Networks®, we’re united by a shared mission—to protect our digital way of life. We thrive at the intersection of innovation and impact, solving real-world problems with cutting-edge technology and bold thinking. Here, everyone has a voice, and every idea counts. If you’re ready to do the most meaningful work of your career alongside people who are just as passionate as you are, you’re in the right place. Who We Are In order to be the cybersecurity partner of choice, we must trailblaze the path and shape the future of our industry. This is something our employees work at each day and is defined by our values: Disruption, Collaboration, Execution, Integrity, and Inclusion. We weave AI into the fabric of everything we do and use it to augment the impact every individual can have. If you are passionate about solving real-world problems and ideating beside the best and the brightest, we invite you to join us! We believe collaboration thrives in person. That’s why most of our teams work from the office full time, with flexibility when it’s needed. This model supports real-time problem-solving, stronger relationships, and the kind of precision that drives great outcomes. Job Summary Job Summary What you need to succeed: Education: Bachelor’s degree in Computer Science, Software Engineering, or a related technical field. Experience: 6+ years of hands-on development experience, including strong proficiency in C++ alongside Java, C#, or Go. AI & Innovation: A strong passion for AI-driven development. Project Leadership: Proven track record of leading large-scale projects end-to-end, with strong execution, organizational, and stakeholder communication skills. Cloud Infrastructure: Experience with the AWS technology stack. Core Technical Skills: Solid background in backend server programming (including multithreaded programming and performance tuning). Soft Skills: Excellent design and analytical skills. Strong ability to quickly learn, ad",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
     "airtable_id": "recNYsmLbo5tw7V0s",
     "job_id": 78220,
     "created_time": "2026-10-08T08:10:14.000Z",
@@ -44824,29 +44799,6 @@
     "language_requirement": [],
     "education_requirements": null,
     "posted": "2026-10-06T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recfV1yjja49EIvTv",
-    "job_id": 77686,
-    "created_time": "2026-10-06T22:23:26.000Z",
-    "discovered": "2026-10-06T22:23:26.000Z",
-    "field": "Software Engineering",
-    "title": "Senior Fullstack Developer",
-    "company": "Yad2",
-    "company_industry": [
-      "Marketplace"
-    ],
-    "position_link": "https://employer.dueto.io/position/2426/yad_2",
-    "scope": "Full Time",
-    "location": [
-      "Petach Tikva"
-    ],
-    "min_experience": 4,
-    "job_description": "Why this role is for you This is your opportunity to take full end-to-end ownership of high-scale microservices and event-driven architecture, pushing the boundaries of performance and reliability in...",
-    "requirements": "skills and experience 4+ years in Fullstack development, with proven experience designing and building complex, scalable Backend systems and microservices architecture Expert proficiency in Node.js, React, and TypeScript Proven experience designing and maintaining distributed, event-driven microservice architectures Deep knowledge of MongoDB and Elasticsearch Hands-on experience with AWS and Kafka - an",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
   },
   {
     "airtable_id": "recmJBQyhSG9GohXF",
@@ -49425,29 +49377,6 @@
     "language_requirement": [],
     "education_requirements": null,
     "posted": "2026-09-29T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "rec0lgUtI8u4h5Lne",
-    "job_id": 76496,
-    "created_time": "2026-09-30T08:10:24.000Z",
-    "discovered": "2026-09-30T08:10:24.000Z",
-    "field": "Data Science, ML & Algorithms",
-    "title": "Algorithm Engineer",
-    "company": "Maytronics",
-    "company_industry": [
-      "Manufacturing",
-      "Robotics",
-      "Swimming"
-    ],
-    "position_link": "https://www.linkedin.com/jobs/view/4473090850/",
-    "scope": "Full Time",
-    "location": [],
-    "min_experience": 3,
-    "job_description": "At Maytronics, we are seeking an experienced Algorithm Engineer to join our team and contribute to the development and optimization of innovative algorithms for our cutting-edge technologies. The...",
-    "requirements": "The",
-    "language_requirement": [],
-    "education_requirements": "M.A",
-    "posted": "2026-09-04T00:00:00.000Z"
   },
   {
     "airtable_id": "recvJztD4o4657Ych",
@@ -64001,29 +63930,6 @@
     "posted": "2026-09-07T00:00:00.000Z"
   },
   {
-    "airtable_id": "rec67PqYWD10kN5NM",
-    "job_id": 73045,
-    "created_time": "2026-09-08T08:08:58.000Z",
-    "discovered": "2026-09-08T08:08:58.000Z",
-    "field": "Software Engineering",
-    "title": "Senior Fullstack Developer",
-    "company": "Yad2",
-    "company_industry": [
-      "Marketplace"
-    ],
-    "position_link": "https://www.linkedin.com/jobs/view/4460672969/",
-    "scope": "Full Time",
-    "location": [
-      "Petach Tikva"
-    ],
-    "min_experience": 4,
-    "job_description": "Why this role is for you This is your opportunity to take full end-to-end ownership of high-scale microservices and event-driven architecture, pushing the boundaries of performance and reliability in...",
-    "requirements": "Skills And Experience 4+ years in Fullstack development, with proven experience designing and building complex, scalable Backend systems and microservices architecture Expert proficiency in Node.js, React, and TypeScript Proven experience designing and maintaining distributed, event-driven microservice architectures Deep knowledge of MongoDB and Elasticsearch Hands-on experience with AWS and Kafka - an",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
     "airtable_id": "recvnTbtQ7VWdJg2k",
     "job_id": 73044,
     "created_time": "2026-09-08T08:08:57.000Z",
@@ -64573,31 +64479,6 @@
     "language_requirement": [],
     "education_requirements": "Bachelor",
     "posted": "2026-09-07T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recmSa0TTKoST0ffe",
-    "job_id": 72939,
-    "created_time": "2026-09-07T11:44:28.000Z",
-    "discovered": "2026-09-07T11:44:28.000Z",
-    "field": "DevOps",
-    "title": "Infrastructure & DevOps Team Lead",
-    "company": "Razor Labs",
-    "company_industry": [
-      "Electric Vehicles",
-      "Consumer Tech",
-      "Automotive"
-    ],
-    "position_link": "https://www.razor-labs.com/careers/co/tel-aviv-israel/61.D6D/infrastructure-devops-team-lead/all",
-    "scope": "Full Time",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": 2,
-    "job_description": "We are looking for an experienced Infrastructure & DevOps Team Lead to take full ownership of Razor Labs' cloud and edge infrastructure domain. In this role, you will act as a key technical leader...",
-    "requirements": "Description We are looking for an experienced Infrastructure & DevOps Team Lead to take full ownership of Razor Labs' cloud and edge infrastructure domain. In this role, you will act as a key technical leader within the R&D department, bridging the gap between strong software development practices and large-scale platform engineering. You will be responsible for driving cloud architecture, security, operational excellence, and scalability across both cloud environments and globally distributed edge deployments. This is a strategic leadership role with end-to-end ownership of Razor Labs' infrastructure domain, ensuring our cloud and edge platforms remain scalable, secure, reliable, and cost-efficient as the company grows. Responsibilities Lead, mentor, and grow a team of 2–3 Infrastructure and DevOps engineers while remaining a 50% hands-on technical leader. Own and evolve Razor Labs' cloud infrastructure architecture and operational strategy. Ensure the scalability, reliability, security, and cost-efficiency of our cloud and edge platforms. Lead infrastructure automation, Infrastructure as Code (IaC), and CI/CD best practices across the organization. Drive cloud security, governance, observability, and incident management processes. Partner with engineering leadership on architecture, platform strategy, and technology decisions. Act as the primary infrastructure authority within the R&D organization and influence the company's technology roadmap. Requirements 5+ years of hands-on experience in DevOps, Cloud Infrastructure, SRE, Platform Engineering, or similar infrastructure-focused roles. 2+ years of leadership experience managing engineers, leading infrastructure and platform initiatives. Strong experience designing, operating, and scaling production cloud environments; experience with Google Cloud Platform (GCP) is a significant",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
   },
   {
     "airtable_id": "recJIPmfGjEpYXiqR",
@@ -65438,54 +65319,6 @@
     "posted": "2026-09-05T00:00:00.000Z"
   },
   {
-    "airtable_id": "recknNPzm1jbVmRJq",
-    "job_id": 72678,
-    "created_time": "2026-09-05T08:08:44.000Z",
-    "discovered": "2026-09-05T08:08:44.000Z",
-    "field": "Software Engineering",
-    "title": "Senior Software Engineer",
-    "company": "Five Sigma - AI Claims Management",
-    "company_industry": [
-      "B2B",
-      "Insurance",
-      "SaaS"
-    ],
-    "position_link": "https://fivesigmalabs.com/careers/co/tel-aviv/24.271/senior-software-engineer/",
-    "scope": "Full Time",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": 5,
-    "job_description": "Five Sigma is a fast-growing start up reinventing the way insurance claims are being handled. We are insurance and tech veterans that believe that efficiency is the name of the game. We build the...",
-    "requirements": "Description Five Sigma is a fast-growing start up reinventing the way insurance claims are being handled. We are insurance and tech veterans that believe that efficiency is the name of the game. We build the most advanced AI-based data-oriented claims platform in the industry, allowing insurance companies to provide their customers the trust and experience they deserve. Five Sigma has dozens of customers around the globe and leads the vertical insurance AI domain. About the Role: We are looking for a passionate and talented Senior Software Engineer with passion to deliver a huge impact on our users day to day. This is a unique opportunity to join our fast growing R&D team where every person has a key influence on the product. In this role, you will be responsible for the development, integration, and deployment of our AI insurance product, which leverages the newest LLMs technologies and automation. You will play a critical role in shaping our technical direction, fostering a collaborative and high-performance culture, and ensuring the successful delivery of products that will transform the insurance industry. Responsibilities: Design, develop, and maintain our scalable software applications. Shape our AI capabilities, leverage LLM technologies and ensure creating best practices around them. Lead the development of new features and enhancements while ensuring best coding practices. Architect and implement robust, secure, and maintainable software solutions. Collaborate with cross-functional teams, including product managers and designers to deliver high-quality software. Conduct code reviews to other team members and ensure adherence to coding standards. Evaluate and recommend new technologies, frameworks, and best practices. Work closely with our product team to translate business requirements into technical solutions. Support and maintain existing applications, resolving critical bugs and issues as needed. Lead and contribute to agile development processes, inc",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recblRFLVN54WhsMr",
-    "job_id": 72668,
-    "created_time": "2026-09-05T08:08:38.000Z",
-    "discovered": "2026-09-05T08:08:38.000Z",
-    "field": "Data Science, ML & Algorithms",
-    "title": "Senior Guidance Engineer",
-    "company": "XTEND",
-    "company_industry": [
-      "Artificial Intelligence"
-    ],
-    "position_link": "https://xtend.me/careers/senior-guidance-engineer/",
-    "scope": "Full Time",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": 3,
-    "job_description": "We are seeking a Senior Guidance Engineer to play a critical role in the development of next-generation drone platforms. This position focuses heavily on guidance and mission-level decision-making...",
-    "requirements": "Description We are seeking a Senior Guidance Engineer to play a critical role in the development of next-generation drone platforms. This position focuses heavily on guidance and mission-level decision-making for high-performance aerial systems operating in dynamic, real-world environments. You will design and deploy guidance and motion planning algorithms that enable precise, high-speed maneuvers and complex mission execution. This role blends analytical rigor with creativity, tackling problems that often have no textbook solutions. You’ll collaborate closely with hardware, embedded software, and perception teams to bring advanced autonomy from concept to flight. Key Responsibilities Design, develop, and optimize guidance and motion planning algorithms for autonomous drones Define mission-level behaviors and guidance logic, balancing performance, safety, and robustness Implement real-time control interfaces to execute trajectories reliably in uncertain conditions Work closely with embedded software, mechatronics, and perception teams to ensure seamless integration Identify and address edge cases and failure modes, building resilience and graceful degradation Stay current with advancements in drone autonomy, guidance, motion planning, and control Requirements BSc or MSc in Mechanical, Aerospace, or related engineering fields. 3+ years of experience in GNC, guidance, autonomy, or related aerospace/robotics fields Strong experience with AI tools, guidance algorithms, trajectory generation, and motion planning Solid understanding of system-level constraints affecting real-world aerial platforms Hands-on experience with real-world drone development, debugging, and iteration Strong collaboration skills across software, hardware, and deployment teams A creative, problem-solving mindset with a passion for advanced aerial missions",
-    "language_requirement": [],
-    "education_requirements": "B.Sc",
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
     "airtable_id": "recXZCkn992wZl5mi",
     "job_id": 72653,
     "created_time": "2026-09-05T08:08:31.000Z",
@@ -65521,201 +65354,6 @@
     "language_requirement": [],
     "education_requirements": null,
     "posted": "2026-09-05T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recFW4REpPD83u7W5",
-    "job_id": 72650,
-    "created_time": "2026-09-05T08:08:29.000Z",
-    "discovered": "2026-09-05T08:08:29.000Z",
-    "field": "Data Engineering",
-    "title": "Fabric Architect",
-    "company": "Abra IT",
-    "company_industry": [
-      "B2B"
-    ],
-    "position_link": "https://www.abra-it.com/en/career/bidata-ms/fabric-architect/",
-    "scope": "Full Time",
-    "location": [
-      "Haifa"
-    ],
-    "min_experience": 5,
-    "job_description": "abra is hiring a Microsoft Fabric Architect to join our Data & AI Division! Are you passionate about designing modern cloud data platforms and driving enterprise-scale architecture? Join Abra's Data...",
-    "requirements": "Description abra is hiring a Microsoft Fabric Architect to join our Data & AI Division! Are you passionate about designing modern cloud data platforms and driving enterprise-scale architecture? Join Abra's Data & AI Division and play a key role in building secure, scalable, and automated data solutions using Microsoft Fabric and Azure. Responsibilities Design and implement enterprise-scale data platform architecture using Microsoft Fabric. Lead the design and implementation of CI/CD processes, Git integration, and deployment pipelines for Microsoft Fabric. Define and promote DevOps, security, governance, and architectural best practices. Design cloud-native data solutions leveraging Azure Synapse Analytics, Azure Data Factory, Azure Data Lake Storage Gen2, and Azure networking (VNet & Private Endpoints). Develop and maintain deployment automation using Azure DevOps, YAML Pipelines, ARM Templates, and PowerShell. Collaborate with Data Engineers, BI Developers, Architects, and business stakeholders to deliver high-quality, scalable solutions. Drive technical leadership, architectural standards, and continuous improvement across enterprise data platforms. Requirements 5+ years of experience in Azure cloud architecture, data platforms, DevOps, or related infrastructure roles. 2+ years of hands-on experience with Microsoft Fabric in a senior technical or architectural capacity. Proven experience designing and implementing Microsoft Fabric environments, including Git integration and deployment pipelines. Strong hands-on experience with Azure DevOps, including YAML Pipelines, ARM Templates, and CI/CD automation. Experience with Azure Synapse Analytics, Azure Data Factory, Azure Data Lake Storage Gen2, and Azure networking (VNet & Private Endpoints). Strong understanding of enterprise DevOps principles, cloud security, governance, and infrastructure automation. Experience with PowerShell for deployment automation in Azure and Microsoft Fabric.",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recSe6aFUIBw6fZP0",
-    "job_id": 72627,
-    "created_time": "2026-09-05T08:08:18.000Z",
-    "discovered": "2026-09-05T08:08:18.000Z",
-    "field": "Software Engineering",
-    "title": "Production Engineering Lead",
-    "company": "Quantum Machines",
-    "company_industry": [
-      "Hardware",
-      "Software",
-      "Quantum Computing"
-    ],
-    "position_link": "https://qm.teamme.link/jobs/7E.A62",
-    "scope": "Full Time",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": null,
-    "job_description": "Production Engineering Leader at Quantum Machines - Israel, Tel Aviv Office (Operation). Quantum Machines is a global leader in control systems for quantum computing, a field on the verge of...",
-    "requirements": "Production Engineering Leader at Quantum Machines - Israel, Tel Aviv Office (Operation). Quantum Machines is a global leader in control systems for quantum computing, a field on the verge of exponential growth, bringing about opportunities like those made possible with the invention of classical computing 50 years ago. We are assembling the strongest team of professionals in the world with the goal of revolutionizing how quantum computers are built and controlled and accelerating their arrival. Quantum Machines is backed by top-tier investors such as Battery Ventures, TLV Partners, Red Dot Capital, and Avigdor Willenz’s investment group. Apply for the Production Engineering Leader role.",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recBPIVECF3YQOE7R",
-    "job_id": 72601,
-    "created_time": "2026-09-05T08:08:04.000Z",
-    "discovered": "2026-09-05T08:08:04.000Z",
-    "field": "Data Science, ML & Algorithms",
-    "title": "AI Engineer - Technical Enablement - remote/Tel-Aviv",
-    "company": "Micron",
-    "company_industry": [
-      "Hardware"
-    ],
-    "position_link": "https://micron.wd1.myworkdayjobs.com/en-GB/External/job/MIL---Israel-Hadera---Home/AI-Engineer---Technical-Enablement---remote-Tel-Aviv_JR110493?searchText=Israel",
-    "scope": "Full Time",
-    "location": [],
-    "min_experience": 5,
-    "job_description": "Our vision is to transform how the world uses information to enrich life for all. Micron Technology is a world leader in innovating memory and storage solutions that accelerate the transformation of...",
-    "requirements": "skills and experiences. Misuse of AI to fabricate or misrepresent qualifications will result in immediate disqualification. Fraud alert: Micron advises job seekers to be cautious of unsolicited job offers and to verify the authenticity of any communication claiming to be from Micron by checking the official Micron careers website in the About Micron Technology, Inc.",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recYAhCas6hBvtg9F",
-    "job_id": 72598,
-    "created_time": "2026-09-05T08:08:02.000Z",
-    "discovered": "2026-09-05T08:08:02.000Z",
-    "field": "Data Science, ML & Algorithms",
-    "title": "AI Engineer",
-    "company": "Skai",
-    "company_industry": [
-      "Technology"
-    ],
-    "position_link": "https://skai.io/company/careers/tel-aviv-israel/ai-engineer/?#comeet-apply-form",
-    "scope": "Full Time",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": 2,
-    "job_description": "Who are we? Skai (formerly Kenshoo) is a leading omnichannel marketing platform that leverages advanced AI and data-driven performance media to enable smarter decision-making, increased efficiency,...",
-    "requirements": "Description Who are we? Skai (formerly Kenshoo) is a leading omnichannel marketing platform that leverages advanced AI and data-driven performance media to enable smarter decision-making, increased efficiency, and maximized ROI for businesses worldwide. Our platform helps manage approximately $10B in annual ad spend through partnerships with Google, Meta, Amazon, Microsoft, and others. Founded in 2006, Skai is a global company with around 650 employees. We operate in a hybrid work model that combines remote flexibility with in-office collaboration. What will you do? As an AI Engineer, your primary focus will be delivering working features while adopting a Builder Mindset to shape the future of software development at Skai. You will leverage cutting-edge GenAI tools (such as Claude Code and others) to accelerate development, streamline workflows, and bring high-quality, production-ready features to life. In this role, you will work closely with PMs, designers, and fellow engineers across frontend, backend, and data domains. You will use AI to tackle complex debugging, conduct research, and eliminate repetitive tasks—continuously improving your productivity while delivering functional, impactful features within your pod. Responsibilities: Feature Delivery: Own and deliver working features from end to end, contributing production-ready code with guidance and driving tangible product value. AI-Accelerated Development: Utilize GenAI tools (e.g., Claude Code) to accelerate feature development, improve personal productivity, and optimize daily workflows. Problem Solving & Debugging: Leverage AI for rapid debugging, technical research, and reducing repetitive manual work during feature delivery. Cross-Domain Collaboration: Build a solid understanding across product, frontend, backend, and data domains, collaborating effectively with PMs, designers, and engineers. Context & Documentation: Document technical decisions clearly and contribute to building shared team context an",
-    "language_requirement": [],
-    "education_requirements": "Bachelor",
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recVlzDhwXavkG8ng",
-    "job_id": 72547,
-    "created_time": "2026-09-04T08:09:48.000Z",
-    "discovered": "2026-09-04T08:09:48.000Z",
-    "field": "Software Engineering",
-    "title": "Software Engineer (Credential Provider)",
-    "company": "CyberArk",
-    "company_industry": [
-      "Cloud Security",
-      "Cybersecurity",
-      "Security"
-    ],
-    "position_link": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-GB/panwexternalcareers/job/Office---Israel---CyberArk-Petach-Tikva/Software-Engineer--Credential-Provider-_JR-022004?locations=45eb6188f3f71001f086499c91d00000&locations=45eb6188f3f71001f08639efd22e0000&locations=bafc965434591001f0472e9b5bfa0000",
-    "scope": "Full Time",
-    "location": [
-      "Petach Tikva"
-    ],
-    "min_experience": null,
-    "job_description": "Our Mission At Palo Alto Networks®, we’re united by a shared mission—to protect our digital way of life. We thrive at the intersection of innovation and impact, solving real-world problems with...",
-    "requirements": "Our Mission At Palo Alto Networks®, we’re united by a shared mission—to protect our digital way of life. We thrive at the intersection of innovation and impact, solving real-world problems with cutting-edge technology and bold thinking. Here, everyone has a voice, and every idea counts. If you’re ready to do the most meaningful work of your career alongside people who are just as passionate as you are, you’re in the right place. Who We Are In order to be the cybersecurity partner of choice, we must trailblaze the path and shape the future of our industry. This is something our employees work at each day and is defined by our values: Disruption, Collaboration, Execution, Integrity, and Inclusion. We weave AI into the fabric of everything we do and use it to augment the impact every individual can have. If you are passionate about solving real-world problems and ideating beside the best and the brightest, we invite you to join us! We believe collaboration thrives in person. That’s why most of our teams work from the office full time, with flexibility when it’s needed. This model supports real-time problem-solving, stronger relationships, and the kind of precision that drives great outcomes. Job Summary Job Summary What you need to succeed: Education: Bachelor’s degree in Computer Science, Software Engineering, or a related technical field. Experience: 2+ years of hands-on development experience, including C++ AI & Innovation: A strong passion for AI-driven development. Soft Skills: Excellent design and analytical skills. Strong ability to quickly learn, adopt, and deeply understand new technologies independently. A thorough, methodical approach to every task. Proactive by nature, with an internal drive for excellence and continuous improvement. Creative, out-of-the-box thinker. Exceptional interpersonal skills and a true team player. What will make you stand out from the crowd: Experience using AI tools as part of the SDLC. Background in de",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "rec97YtqyabCyp6oK",
-    "job_id": 72444,
-    "created_time": "2026-09-04T08:08:54.000Z",
-    "discovered": "2026-09-04T08:08:54.000Z",
-    "field": "Data Science, ML & Algorithms",
-    "title": "Design AI Lead, Google Cloud",
-    "company": "Google",
-    "company_industry": [
-      "Algorithms",
-      "AI",
-      "Software",
-      "Software Development",
-      "Hardware",
-      "Big Data",
-      "Chip Design",
-      "Machine Learning",
-      "Physical Design",
-      "Embedded"
-    ],
-    "position_link": "https://www.google.com/about/careers/applications/jobs/results/95898230092374726",
-    "scope": "Full Time",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": 4,
-    "job_description": "Lead an edge AI IP design team including definition, implementation and deployment, and define IP development methodologies sharing unified blocks within the IP design team. Define the block level...",
-    "requirements": "Minimum qualifications: Bachelor's degree in Electrical Engineering or equivalent practical experience. 10 years of experience in design from microarchitecture through implementation using Verilog/SystemVerilog. 4 years of experience in managing teams and groups. Experience working with system design principles for low latency, high throughput, security, and reliability. Experience with chip design flow, chip architecture, design methodologies, physical design, and verification processes. Experience in micro-architecture, design, verification, logic synthesis, and timing closure. Preferred qualifications: Master's degree or PhD in Engineering or equivalent practical experience. Experience in micro-architecture and design of complex AI modules, optimizing their power, performance and area. Experience in leading chip development projects and teams, and execution. Ability to motivate and focus on collaborative teams to achieve testing goals.",
-    "language_requirement": [],
-    "education_requirements": "Bachelor",
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recHSui2UQsgBIiio",
-    "job_id": 72434,
-    "created_time": "2026-09-04T08:08:48.000Z",
-    "discovered": "2026-09-04T08:08:48.000Z",
-    "field": "DevOps",
-    "title": "Devops",
-    "company": "Upwind Security",
-    "company_industry": [
-      "Technology"
-    ],
-    "position_link": "https://www.upwind.io/careers/co/tel-aviv/93.273/devops/all#jobs",
-    "scope": "Full Time",
-    "location": [
-      "Ramat Gan"
-    ],
-    "min_experience": 3,
-    "job_description": "Upwind is a next-generation Cloud Security Platform that leverages runtime context to identify and prioritize critical risks, providing precise insights and efficient cloud security management....",
-    "requirements": "Description Upwind is a next-generation Cloud Security Platform that leverages runtime context to identify and prioritize critical risks, providing precise insights and efficient cloud security management. Unlike traditional tools, Upwind uses runtime data proactively for risk prioritization and posture insights, ensuring teams focus on what truly matters. With industry-leading efficiency and eBPF-powered sensors, Upwind delivers comprehensive capabilities, including agentless cloud posture discovery, real-time threat protection, and integrated API security. From misconfigurations to malware defense, Upwind ensures end-to-end, cost-effective cloud infrastructure protection. At Upwind, you’ll have the opportunity to think creatively, explore new ideas, and use your skills to make a meaningful impact on our growth. We are looking for an experienced DevOps Engineer to join our team. Our DevOps team collaborates closely with every engineering unit within Upwind, delivering CI/CD and scalable infrastructure for all Upwind features. We leverage valued OSS solutions and employ a modern tech stack, including Kubernetes, Terraform, Argo, Helm, VictoriaMetrics, Neo4j, ElasticSearch, Redis, TimescaleDB, RabbitMQ, and more. Responsibilities: Take part, end to end on all features within upwind’s infrastructure, CI\\CD pipelines and product features Be part of our product’s architectural and infrastructure design, examine and implement new cloud technologies, and open-source tools to improve the delivery and availability of the product. Plan and push to scale in DevEx and infrastructure efforts Be responsible for stable and scalable execution of product feature's infrastructure Monitor and maintain Production infrastructure that makes Upwind's magic happen. Requirements +3 years of experience as a DevOps engineer on a production high-scale distributed system, working in a Linux environment. Hands-on experience with containerized environments - Kubernetes and its OSS ecosystem is",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "recp5weXWjcIkQjiN",
-    "job_id": 72332,
-    "created_time": "2026-09-04T08:07:55.000Z",
-    "discovered": "2026-09-04T08:07:55.000Z",
-    "field": "Software Engineering",
-    "title": "Fullstack Engineer Intern",
-    "company": "ChargeAfter",
-    "company_industry": [
-      "Fintech"
-    ],
-    "position_link": "https://chargeafter.com/careers/co/tel-aviv-israel/FA.D53/fullstack-engineer-intern/all/?-updates",
-    "scope": "Internship",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": null,
-    "job_description": "ChargeAfter is pioneering the embedded lending network for point-of-sale consumer financing for merchants and financial institutions. Powered by a network of lenders and a data-driven matching...",
-    "requirements": "Description ChargeAfter is pioneering the embedded lending network for point-of-sale consumer financing for merchants and financial institutions. Powered by a network of lenders and a data-driven matching engine, ChargeAfter streamlines the distribution of credit into a single, secure, and reliable embedded lending platform. Merchants can rapidly implement ChargeAfter’s omni-channel platform online, in-store, and at every point of sale, enabling them to provide personalized financing choices to their customers. Here at ChargeAfter, we are building the next unicorn in the Fintech industry and are looking for a talented and success driven Fullstack Engineer Intern to help make it happen! Responsibilities Assume responsibility for software engineering tasks that deliver real value to customers Develop solutions by taking ownership of the end to end software delivery life cycle Work in an agile environment to deliver high quality software Requirements Computer Science or Software Engineering students with a GPA above 85 from leading Israeli universities, with at least 2 years remaining until graduation. Ability to commit to 2-3 days per week, with a minimum of 2 days in-office Strong problem-solving skills and a growth mindset. Self-motivated, articulate, passionate about software engineering Ability to quickly adapt and learn new technologies and systems Team players with Strong interpersonal, communication and networking skills Please add your Grades sheet when applying A Must",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
   },
   {
     "airtable_id": "rec0d3EhIuG8x2455",
@@ -66066,31 +65704,6 @@
     "language_requirement": [],
     "education_requirements": "Ph.D",
     "posted": "2026-09-16T00:00:00.000Z"
-  },
-  {
-    "airtable_id": "rec6s2CvvSm1IzYdi",
-    "job_id": 52441,
-    "created_time": "2026-07-06T08:10:07.000Z",
-    "discovered": "2026-07-06T08:10:07.000Z",
-    "field": "Software Engineering",
-    "title": "AI Platform Software Engineer",
-    "company": "DriveNets",
-    "company_industry": [
-      "Software Development",
-      "Software",
-      "Engineering"
-    ],
-    "position_link": "https://www.linkedin.com/jobs/view/4418589584/",
-    "scope": "Full Time",
-    "location": [
-      "Tel Aviv"
-    ],
-    "min_experience": 5,
-    "job_description": "#Hybrid DriveNets is a leader in high-scale disaggregated networking solutions. Founded in 2015, DriveNets modernizes the way service providers, cloud providers, and hyperscalers build networks....",
-    "requirements": "Description #Hybrid DriveNets is a leader in high-scale disaggregated networking solutions. Founded in 2015, DriveNets modernizes the way service providers, cloud providers, and hyperscalers build networks. Supporting the largest network in the world, more than half of AT&T's backbone traffic is running on DriveNets' Network Cloud open disaggregated architecture. Raising $587 million in three funding rounds, DriveNets is disrupting the networking market from high-scale architecture to AI platforms, and is bringing onboard the most talented people. We are seeking people that want to make an impact on the world's leading communication networks and are experienced in networking architecture or AI infrastructure solutions. Job Summary We are looking for a talented and motivated Software Engineer with hands-on experience building and operating multi-agent AI systems in production to join our DriveNets Automation Platform (DAP) team. The team develops automation tools, orchestration capabilities, and intelligent platforms that simplify the deployment, management, troubleshooting, and optimization of large-scale network and AI infrastructure environments. You will work on the design and development of AI-powered systems that bridge networking, automation, observability, and distributed infrastructure — running on Kubernetes at scale. Our stack includes LangGraph, Langfuse, RAG pipelines, MCP, and agent-to-agent (A2A) communication patterns. This role combines strong software engineering with practical AI application development, with a sharp focus on production hardening, tracing, evaluation, and safety of agentic systems — not model training or research prototypes. Requirements 5+ years of hands-on software engineering experience building production-grade backend services, APIs, or AI-powered systems. Proven production experience with multi-agent AI systems: deployment, tracing, guardrails, hardening, and incident management. Hands-on experience with agentic fram",
-    "language_requirement": [],
-    "education_requirements": null,
-    "posted": "2026-09-04T00:00:00.000Z"
   },
   {
     "airtable_id": "recfVrZ3uIJQQN2hD",
