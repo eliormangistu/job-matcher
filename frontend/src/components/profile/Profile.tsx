@@ -14,7 +14,7 @@ import { routes } from "@/routes/routes";
 import { MatchResult } from "@/types/match";
 import { CVResponse } from "@/types/cv";
 
-import { deleteAccount } from "@/api/user";
+import { deleteAccount } from "@/api/auth";
 import { getCV, getCVMatches } from "@/api/cv";
 
 import "@/styles/pages/_profile.scss";

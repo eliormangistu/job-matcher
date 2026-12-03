@@ -15,7 +15,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   useEffect(() => {
     if (!loading && !user) {
-      router.replace(routes.error);
+      router.replace(routes.login);
     }
   }, [loading, user, router]);
 

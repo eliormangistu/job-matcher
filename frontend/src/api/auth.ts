@@ -41,3 +41,9 @@ export function logout(): Promise<BaseResponse<null>> {
     method: "POST",
   });
 }
+
+export function deleteAccount(): Promise<BaseResponse<null>> {
+  return apiClient<BaseResponse<null>>("/auth/delete", {
+    method: "DELETE",
+  });
+}

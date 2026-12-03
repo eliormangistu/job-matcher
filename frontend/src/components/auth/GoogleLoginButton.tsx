@@ -1,8 +1,8 @@
 "use client";
 
 import { GoogleLogin } from "@react-oauth/google";
-
 import { googleLogin } from "@/api/auth";
+import { useAuth } from "@/context/AuthContext";
 
 interface GoogleLoginButtonProps {
   onLoginSuccess: () => void;
@@ -11,6 +11,8 @@ interface GoogleLoginButtonProps {
 export default function GoogleLoginButton({
   onLoginSuccess,
 }: GoogleLoginButtonProps) {
+  const { refreshUser } = useAuth();
+
   return (
     <GoogleLogin
       onSuccess={async (credentialResponse) => {
@@ -23,6 +25,9 @@ export default function GoogleLoginButton({
 
         try {
           await googleLogin(credential);
+
+          await refreshUser();
+
           onLoginSuccess();
         } catch (error) {
           console.error("Google Login Failed:", error);
