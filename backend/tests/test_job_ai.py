@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 
 from app.schemas.job import JobAnalysisBatch
 from app.services.ai.job_analyzer import analyze_jobs
-
+from app.schemas.requests.job import JobAnalysisRequest
 
 MOCK_JOB_PATH = Path(__file__).parent.parent / "data" / "mock_job_response.json"
 
@@ -31,12 +31,12 @@ def test_analyze_jobs():
     ):
         analysis = analyze_jobs(
             [
-                {
-                    "job_id": 1,
-                    "requirements": (
+                JobAnalysisRequest(
+                    job_id=1,
+                    requirements=(
                         "Backend Engineer with Python, FastAPI and PostgreSQL."
                     ),
-                }
+                )
             ]
         )
 

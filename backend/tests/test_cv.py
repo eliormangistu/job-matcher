@@ -3,7 +3,7 @@ import json
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
-
+from starlette.datastructures import Headers
 from fastapi import UploadFile
 
 from app.core import SuccessMessage, StatusCode
@@ -15,7 +15,7 @@ CV_PATH = Path(__file__).parent.parent / "data" / "mock_cv.pdf"
 MOCK_RESPONSE_PATH = Path(__file__).parent.parent / "data" / "mock_cv_response.json"
 
 
-def test_upload_cv(client):
+def test_upload_cv(authenticated_client):
     with open(MOCK_RESPONSE_PATH, "r", encoding="utf-8") as file:
         mock_data = json.load(file)
 
@@ -25,7 +25,7 @@ def test_upload_cv(client):
         "app.api.endpoints.cv.process_cv",
         return_value=mock_profile,
     ):
-        response = client.post(
+        response = authenticated_client.post(
             "/cv/upload_cv",
             files={
                 "file": (
@@ -52,7 +52,8 @@ def test_upload_cv(client):
 def test_process_cv_removes_temporary_file():
     uploaded_file = UploadFile(
         filename="cv.pdf",
-        file=BytesIO(b"fake pdf content"),
+        file=BytesIO(b"%PDF-1.4\nfake pdf content"),
+        headers=Headers({"content-type": "application/pdf"}),
     )
 
     analyzed_paths = []

@@ -47,3 +47,25 @@ export function deleteAccount(): Promise<BaseResponse<null>> {
     method: "DELETE",
   });
 }
+
+export function requestPasswordReset(
+  email: string,
+): Promise<BaseResponse<null>> {
+  return apiClient<BaseResponse<null>>("/auth/forgot-password", {
+    method: "POST",
+    body: JSON.stringify({ email }),
+  });
+}
+
+export function resetPassword(
+  token: string,
+  newPassword: string,
+): Promise<BaseResponse<null>> {
+  return apiClient<BaseResponse<null>>("/auth/reset-password", {
+    method: "POST",
+    body: JSON.stringify({
+      token,
+      new_password: newPassword,
+    }),
+  });
+}

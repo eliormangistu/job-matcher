@@ -18,6 +18,7 @@
 
 import pytest
 from app.services.ai.job_analyzer import analyze_jobs
+from app.schemas.requests.job import JobAnalysisRequest
 
 
 @pytest.mark.integration
@@ -30,10 +31,10 @@ def test_analyze_jobs():
 
     result = analyze_jobs(
         [
-            {
-                "job_id": 1,
-                "requirements": requirements,
-            }
+            JobAnalysisRequest(
+                job_id=1,
+                requirements=requirements,
+            )
         ]
     )
 

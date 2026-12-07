@@ -1,0 +1,299 @@
+
+---
+description: Job Matcher product context, technology stack and global engineering constraints.
+alwaysApply: true
+---
+
+# Job Matcher — Project Context
+
+## 1. Product Overview
+
+Job Matcher is a full-stack AI-powered job matching platform.
+
+Its purpose is to help candidates discover relevant job opportunities by analyzing their CVs, professional experience, skills and job requirements.
+
+Core product capabilities:
+
+- Job ingestion and synchronization from Airtable.
+- Job normalization and filtering.
+- CV upload and analysis.
+- AI-powered candidate profile extraction.
+- Job matching and scoring.
+- Ranked job recommendations.
+- User authentication and account management.
+- Candidate profile management.
+- Job search and discovery.
+
+The application is an evolving product. New features will be added while maintaining the existing architecture and functionality.
+
+## 2. Technology Stack
+
+### Backend
+- Python 3.12+
+- FastAPI
+- SQLAlchemy 2.x
+- Pydantic
+- PostgreSQL
+- Alembic
+- Redis
+
+### Frontend
+- Next.js 16
+- React 19
+- TypeScript
+- SCSS
+- pnpm
+
+### AI
+- Google Gemini API
+- LLM-based CV analysis
+- Structured AI outputs
+- Prompt engineering
+- AI-powered job matching
+
+### Authentication and External Services
+- Google OAuth
+- Email and password authentication
+- Cookie-based authentication
+- CSRF protection
+- Resend for transactional emails
+
+### Infrastructure
+- Render
+- Vercel
+- Upstash Redis
+- Git and GitHub
+- CI/CD
+
+Always inspect the actual dependency files before assuming versions or available functionality.
+
+## 3. Core Architecture
+
+### Backend
+
+The backend follows a layered architecture:
+
+- API endpoints: HTTP request/response handling.
+- Services: business logic and orchestration.
+- Repositories: database access and queries.
+- Models: database entities.
+- Schemas: request and response validation.
+- Core: configuration, security, exceptions and shared utilities.
+- Services/AI: AI providers and AI-related functionality.
+- Workers: background and synchronization tasks.
+
+### Frontend
+
+The frontend uses Next.js and React with a modular structure.
+
+Responsibilities include:
+
+- User interface and navigation.
+- Authentication state.
+- API communication.
+- CV upload and candidate profile presentation.
+- Job discovery and job details.
+- Matching results.
+- User-facing validation and error handling.
+
+Follow existing frontend conventions and component architecture.
+
+## 4. Architecture Constraints
+
+These are mandatory project decisions:
+
+1. Environment configuration is handled exclusively through `app/core/config.py`.
+2. AI integrations belong under `app/services/ai/`.
+3. API endpoints must not contain business logic.
+4. Database access belongs in repositories.
+5. Business logic belongs in services.
+6. Frontend components must not duplicate backend business logic.
+7. API contracts must remain consistent with existing schemas.
+8. Database changes must be managed through Alembic migrations.
+9. Secrets and API keys must never be exposed to the frontend or logs.
+10. External integrations must be isolated from core business logic.
+
+Do not bypass these boundaries without explicit technical justification.
+
+## 5. Data Architecture
+
+### Job Data
+
+Airtable is the external source of job listings.
+
+Current conceptual flow:
+
+Airtable
+→ Ingestion / ETL
+→ Normalization and filtering
+→ PostgreSQL
+→ FastAPI
+→ Redis caching where applicable
+→ Frontend
+
+Preserve the distinction between:
+
+- `id`: internal database identifier.
+- `airtable_id`: Airtable record identifier.
+- `job_id`: external/business job identifier.
+
+Do not change identifier semantics.
+
+### Candidate Data
+
+The candidate workflow includes:
+
+CV upload
+→ Validation
+→ AI analysis
+→ Structured candidate profile
+→ Matching engine
+→ Ranked job results
+
+Preserve existing relationships between users, CVs, candidate profiles and matching results.
+
+Inspect existing models and migrations before changing data structures.
+
+## 6. Authentication and Security
+
+The application supports:
+
+- Google authentication.
+- Email and password authentication.
+- Password reset through email.
+- Cookie-based authentication.
+- CSRF protection.
+
+Security requirements:
+
+- Never expose passwords, tokens or API keys.
+- Never log authentication headers or sensitive information.
+- Validate authentication and authorization on protected endpoints.
+- Protect state-changing requests against CSRF.
+- Validate and sanitize external inputs.
+- Follow secure cookie configuration.
+- Do not weaken existing authentication mechanisms.
+- Never assume authentication is implemented only through Google OAuth.
+
+Inspect the existing authentication flow before modifying it.
+
+## 7. AI Integration Principles
+
+AI functionality must remain isolated under:
+
+`app/services/ai/`
+
+Requirements:
+
+- Keep provider-specific implementation separate from business logic.
+- Use structured outputs and validated schemas.
+- Handle provider errors centrally.
+- Handle quota limits and external API failures.
+- Avoid unnecessary API calls and token consumption.
+- Do not expose prompts, CV contents or provider credentials in logs.
+- Keep matching rules and deterministic scoring separate from LLM calls.
+- Do not trust AI-generated output without validation.
+
+Do not introduce additional AI providers or frameworks without evaluating the existing implementation.
+
+## 8. Global Engineering Standards
+
+Prioritize:
+
+1. Correctness.
+2. Security.
+3. Maintainability.
+4. Reliability.
+5. Performance.
+6. Scalability.
+
+Development principles:
+
+- SOLID where appropriate.
+- DRY.
+- Separation of concerns.
+- Strong typing.
+- Reusable components.
+- Explicit error handling.
+- Minimal unnecessary abstractions.
+- Consistent naming conventions.
+- Backward compatibility.
+
+Avoid overengineering and premature optimization.
+
+## 9. Source of Truth
+
+The actual repository is the primary source of truth.
+
+When documentation conflicts with the implementation:
+
+- Inspect the actual code.
+- Identify the discrepancy.
+- Do not assume old documentation describes current functionality.
+- Do not recreate removed files or outdated architecture.
+- Do not assume a feature exists merely because it appears in a roadmap.
+- Update documentation only after verifying the implementation.
+
+Historical plans are references, not mandatory implementation instructions.
+
+## 10. AI Agent Working Rules
+
+Before implementing any change:
+
+1. Inspect relevant files.
+2. Understand the existing implementation.
+3. Trace dependencies and affected layers.
+4. Identify reusable functionality.
+5. Check related tests.
+6. Identify security and compatibility risks.
+
+During implementation:
+
+- Make focused changes.
+- Preserve existing behavior.
+- Follow established architecture.
+- Avoid unnecessary refactoring.
+- Do not introduce dependencies without justification.
+- Do not silently change API contracts or database structures.
+
+After implementation:
+
+1. Review the complete diff.
+2. Run relevant tests.
+3. Check for regressions.
+4. Verify error handling.
+5. Report actual test results.
+6. Summarize changes and remaining risks.
+
+## 11. Product Evolution
+
+Job Matcher is an actively evolving product.
+
+New features should be evaluated based on:
+
+- User value.
+- Technical feasibility.
+- Architectural compatibility.
+- Security.
+- Performance.
+- Maintainability.
+
+Do not restrict development to the historical roadmap.
+
+Do not implement speculative features without understanding their requirements.
+
+Prefer incremental improvements that build on the existing system.
+
+## 12. Final Principle
+
+Act as a Senior Software Engineer and AI Product Engineer working on a production application.
+
+Understand before changing.
+
+Plan before implementing.
+
+Validate before completing.
+
+Preserve what works.
+
+Build for the long term.

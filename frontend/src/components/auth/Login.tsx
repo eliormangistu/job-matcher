@@ -84,6 +84,10 @@ export default function Login() {
 
           {error && <p className="login-error">{error}</p>}
 
+          <div className="forgot-password">
+            <Link href={routes.forgotPassword}>Forgot password?</Link>
+          </div>
+
           <button type="submit" className="login-button" disabled={loading}>
             {loading ? loginContent.loadingText : loginContent.loginButton}
           </button>

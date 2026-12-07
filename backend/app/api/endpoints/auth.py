@@ -1,4 +1,3 @@
-import re
 from fastapi import APIRouter, Depends, Request, Response
 from sqlalchemy.orm import Session
 
@@ -9,8 +8,17 @@ from app.schemas.responses.base import BaseResponse
 from app.services.auth import verify_google_token, verify_access_token
 from app.services.user import delete_user, get_or_create_user, login_user
 from app.schemas.responses.auth import AuthDataResponse
-from app.schemas.requests.auth import LoginRequest, RegisterRequest
+from app.schemas.requests.auth import (
+    LoginRequest,
+    RegisterRequest,
+    ForgotPasswordRequest,
+    ResetPasswordRequest,
+)
 from app.services.user import register_user
+from app.services.password_reset import (
+    request_password_reset,
+    reset_password,
+)
 from app.middleware.rate_limit import is_login_allowed
 from app.core.security.cookies import (
     delete_access_token_cookie,
@@ -188,5 +196,50 @@ def delete_account(
         True,
         StatusCode.OK,
         SuccessMessage.ACCOUNT_DELETED,
+        None,
+    )
+
+
+@router.post("/forgot-password")
+def forgot_password(
+    request: ForgotPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    request_password_reset(
+        db=db,
+        email=request.email,
+    )
+
+    return BaseResponse(
+        True,
+        StatusCode.OK,
+        SuccessMessage.PASSWORD_RESET_REQUESTED,
+        None,
+    )
+
+
+@router.post("/reset-password")
+def confirm_password_reset(
+    request: ResetPasswordRequest,
+    db: Session = Depends(get_db),
+):
+    success = reset_password(
+        db=db,
+        token=request.token,
+        new_password=request.new_password,
+    )
+
+    if not success:
+        return BaseResponse(
+            False,
+            StatusCode.BAD_REQUEST,
+            ErrorMessage.INVALID_OR_EXPIRED_RESET_TOKEN,
+            None,
+        )
+
+    return BaseResponse(
+        True,
+        StatusCode.OK,
+        SuccessMessage.PASSWORD_RESET_SUCCESSFUL,
         None,
     )

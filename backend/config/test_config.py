@@ -20,6 +20,8 @@ DATABASE_URL = (
 REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
 REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
 
+REDIS_URL = os.getenv("REDIS_URL")
+
 # RATE LIMIT
 
 RATE_LIMIT = 1000
@@ -66,3 +68,105 @@ EDUCATION_WEIGHT = 5
 
 # CORS
 CORS_ORIGINS = os.getenv("CORS_ORIGINS", "").split(",")
+
+# AIRTABLE
+AIRTABLE_VIEW_URL = (
+    "https://airtable.com/embed/"
+    "appwewqLk7iUY4azc/"
+    "shrQBuWjXd0YgPqV6"
+    "?backgroundColor=cyan&viewControls=on"
+)
+
+# CONTENT
+SPACE_ID = os.getenv("SPACE_ID", "")
+ENTRY_ID = os.getenv("ENTRY_ID", "")
+ACCESS_TOKEN = os.getenv("ACCESS_TOKEN", "")
+
+# CONTENT CACHE
+CONTENT_CACHE_TTL_SECONDS = int(os.getenv("CONTENT_CACHE_TTL_SECONDS", "3600"))
+CONTENTFUL_WEBHOOK_SECRET = os.getenv("CONTENTFUL_WEBHOOK_SECRET", "")
+
+# JWT
+JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "")
+JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
+JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
+JWT_ISSUER = os.getenv(
+    "JWT_ISSUER",
+    "job-matcher",
+)
+
+# COOCKIES
+COOKIE_SECURE = os.getenv("COOKIE_SECURE", "false").lower() == "true"
+COOKIE_SAMESITE = os.getenv("COOKIE_SAMESITE", "lax")
+COOKIE_MAX_AGE = int(
+    os.getenv(
+        "COOKIE_MAX_AGE",
+        "3600",
+    )
+)
+
+# FILE
+MAX_CV_FILE_SIZE = int(os.getenv("MAX_CV_FILE_SIZE", str(5 * 1024 * 1024)))
+
+ALLOWED_CV_EXTENSIONS = {
+    extension.strip().lower()
+    for extension in os.getenv(
+        "ALLOWED_CV_EXTENSIONS",
+        ".pdf",
+    ).split(",")
+    if extension.strip()
+}
+
+ALLOWED_CV_CONTENT_TYPES = {
+    content_type.strip().lower()
+    for content_type in os.getenv(
+        "ALLOWED_CV_CONTENT_TYPES",
+        "application/pdf",
+    ).split(",")
+    if content_type.strip()
+}
+
+# HTTPS
+HSTS_ENABLED = (
+    os.getenv(
+        "HSTS_ENABLED",
+        "false",
+    ).lower()
+    == "true"
+)
+
+HSTS_MAX_AGE = int(
+    os.getenv(
+        "HSTS_MAX_AGE",
+        "31536000",
+    )
+)
+
+# ANALYTICS
+ANALYTICS_EXPERIENCE_TIERS = [
+    ("Junior (0-1 yrs)", 0.0, 1.0),
+    ("Mid (2-4 yrs)", 1.0, 4.0),
+    ("Senior (5+ yrs)", 4.0, None),
+]
+ANALYTICS_UNSPECIFIED_TIER = "Unspecified"
+
+ANALYTICS_TOP_FIELDS_LIMIT = 10
+ANALYTICS_TOP_SKILLS_LIMIT = 12
+ANALYTICS_TOP_MISSING_SKILLS_LIMIT = 10
+
+ANALYTICS_HIGH_MATCH_THRESHOLD_UNIT = 0.75
+ANALYTICS_HIGH_MATCH_THRESHOLD_PERCENT = 75.0
+ANALYTICS_CACHE_TTL_SECONDS = int(os.getenv("ANALYTICS_CACHE_TTL_SECONDS", "900"))
+
+# RESEND
+RESEND_API_KEY = os.getenv("RESEND_API_KEY")
+RESEND_FROM_EMAIL = os.getenv(
+    "RESEND_FROM_EMAIL",
+    "onboarding@resend.dev",
+)
+
+# FRONTEND
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:3000",
+)

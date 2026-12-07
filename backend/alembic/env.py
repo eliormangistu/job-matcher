@@ -6,9 +6,14 @@ from sqlalchemy import pool
 from alembic import context
 from app.core.config import DATABASE_URL
 from app.db.session import Base
-from app.models.job import Job
-from app.models.user import User
-from app.models.cv import CV
+from app.models import (
+    Job,
+    User,
+    CV,
+    CVMatch,
+    UserAuth,
+    PasswordResetToken,
+)
 
 config = context.config
 

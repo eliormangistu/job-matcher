@@ -28,9 +28,10 @@ def test_get_jobs(client, db):
     assert body["status_code"] == StatusCode.OK
     assert body["message"] == SuccessMessage.JOBS_RETRIEVED
 
-    jobs = body["data"]
+    jobs = body["data"]["items"]
 
     assert len(jobs) == 1
+    assert body["data"]["total"] == 1
     assert jobs[0]["title"] == "Test Developer"
 
 

@@ -8,6 +8,7 @@ class ErrorMessage:
     INVALID_TOKEN = "Invalid token"
     INVALID_CSRF_TOKEN = "Invalid csrf token"
     INVALID_FILE = "Invalid file"
+    INVALID_OR_EXPIRED_RESET_TOKEN = "Invalid or expired password reset link"
 
 
 class SuccessMessage:
@@ -25,3 +26,7 @@ class SuccessMessage:
     LOGOUT_SUCCESSFUL = "User logout successful"
     ACCOUNT_DELETED = "User account deleted successfully"
     ANALYTICS = "Market insights retrieved successfully"
+    PASSWORD_RESET_REQUESTED = (
+        "If the email exists, password reset instructions have been sent"
+    )
+    PASSWORD_RESET_SUCCESSFUL = "Password reset successfully"

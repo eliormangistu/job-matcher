@@ -3,7 +3,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from app.services.ai.cv_analyzer import analyze_cv_pdf
-
+from app.schemas.cv import CvCandidateProfile
 
 MOCK_CV_PATH = Path(__file__).parent.parent / "data" / "mock_cv_response.json"
 
@@ -16,12 +16,9 @@ def test_analyze_cv_pdf(tmp_path):
     with open(MOCK_CV_PATH, "r", encoding="utf-8") as file:
         mock_data = json.load(file)
 
-    mock_response = Mock()
-    mock_response.text = json.dumps(mock_data)
-
     with patch(
-        "app.services.ai.cv_analyzer.gemini_generate_content",
-        return_value=mock_response,
+        "app.services.ai.cv_analyzer.analyze_cv_with_gemini",
+        return_value=CvCandidateProfile(**mock_data),
     ):
         profile = analyze_cv_pdf(str(fake_pdf))
 
