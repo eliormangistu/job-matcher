@@ -17,3 +17,4 @@ requests==2.34.2
 resend==2.56.2
 SQLAlchemy==2.0.52
 uvicorn==0.52.4
+six==1.17.0
