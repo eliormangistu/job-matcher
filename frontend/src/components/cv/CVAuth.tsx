@@ -21,15 +21,17 @@ export default function CVAuth() {
   const { isAuthenticated, loading: authLoading } = useAuth();
   const [result, setResult] = useState<CVUploadData | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [replaceCompleted, setReplaceCompleted] = useState(false);
-  const { content, loading } = useContent();
+  const [replaceCompletion, setReplaceCompletion] = useState<{
+    mode: boolean;
+    completed: boolean;
+  }>({
+    mode: isReplaceMode,
+    completed: false,
+  });
 
-  // אם ה-URL משתנה שוב ל-?replace=1, מאפסים את דגל ההשלמה
-  useEffect(() => {
-    if (isReplaceMode) {
-      setReplaceCompleted(false);
-    }
-  }, [isReplaceMode]);
+  const replaceCompleted =
+    replaceCompletion.mode === isReplaceMode && replaceCompletion.completed;
+  const { content, loading } = useContent();
 
   useEffect(() => {
     if (!isAuthenticated) {
@@ -91,7 +93,10 @@ export default function CVAuth() {
           onUploadError={() => setIsUploading(false)}
           onUploadComplete={(data) => {
             setResult(data);
-            setReplaceCompleted(true);
+            setReplaceCompletion({
+              mode: isReplaceMode,
+              completed: true,
+            });
             setIsUploading(false);
           }}
         />

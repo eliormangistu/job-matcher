@@ -1,11 +1,8 @@
 "use client";
 
 import { useContent } from "@/hooks/content";
-
 import { JobDetailsProps } from "@/types/job";
-
 import { useEffect, useRef } from "react";
-
 import { handleDialogKeyDown } from "@/utils/accessibility";
 
 import "@/styles/components/job/_job-details.scss";
@@ -13,16 +10,14 @@ import "@/styles/components/job/_job-details.scss";
 export default function JobDetails({ job, onClose }: JobDetailsProps) {
   const { content, loading } = useContent();
 
-  if (loading || !content) {
-    return null;
-  }
-
-  const jobsContent = content.jobspage;
-
   const dialogRef = useRef<HTMLElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    if (loading || !content) {
+      return;
+    }
+
     const previousActiveElement = document.activeElement as HTMLElement | null;
 
     closeButtonRef.current?.focus();
@@ -41,10 +36,15 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-
       previousActiveElement?.focus();
     };
-  }, [onClose]);
+  }, [loading, content, onClose]);
+
+  if (loading || !content) {
+    return null;
+  }
+
+  const jobsContent = content.jobspage;
 
   return (
     <div
@@ -73,25 +73,31 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
         >
           <span aria-hidden="true">×</span>
         </button>
+
         <h1 id="job-details-title">{job.title}</h1>
         <h2>{job.company}</h2>
+
         <p>
           <strong>{jobsContent.locationLabel}</strong>{" "}
           {job.location?.join(", ") || jobsContent.locationNotSpecified}
         </p>
+
         <p>
           <strong>{jobsContent.workModeLabel}</strong>{" "}
           {job.remote ? jobsContent.remote : jobsContent.onSite}
         </p>
+
         <p>
           <strong>{jobsContent.fieldLabel}</strong> {job.field}
         </p>
+
         {job.min_experience != null && (
           <p>
             <strong>{jobsContent.minExperienceLabel}</strong>{" "}
             {job.min_experience}+ {jobsContent.yearsExperience}
           </p>
         )}
+
         {job.posted && (
           <p>
             <strong>
@@ -100,12 +106,14 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
             </strong>
           </p>
         )}
+
         {job.description && (
           <section>
             <h3>{jobsContent.aboutRoleTitle}</h3>
             <p>{job.description}</p>
           </section>
         )}
+
         {job.requirements && (
           <section>
             {(() => {
@@ -126,12 +134,14 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
             })()}
           </section>
         )}
+
         {job.required_skills?.length > 0 && (
           <section>
             <h3>{jobsContent.skillsTitle}</h3>
             <p>{job.required_skills.join(" · ")}</p>
           </section>
         )}
+
         {job.url && (
           <a
             className="job-details-external-link"

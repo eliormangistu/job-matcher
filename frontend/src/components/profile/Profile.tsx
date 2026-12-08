@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import CVMatcher from "@/components/cv/CVMatcher";
-import Loader from "@/components/ui/Loader";
 import Modal from "@/components/ui/Modal";
 
 import { useAuth } from "@/context/AuthContext";

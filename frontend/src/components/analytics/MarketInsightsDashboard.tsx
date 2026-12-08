@@ -8,15 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 import "@/styles/components/analytics/_market-insights.scss";
 import type { MarketInsightsData } from "@/types/analytics";
-
-function formatContent(
-  template: string,
-  values: Record<string, string | number>,
-): string {
-  return template.replace(/\{\{(\w+)\}\}/g, (_, key: string) =>
-    String(values[key] ?? ""),
-  );
-}
+import { formatContent } from "@/utils/helper";
 
 export default function MarketInsightsDashboard() {
   const [data, setData] = useState<MarketInsightsData | null>(null);
@@ -35,8 +27,6 @@ export default function MarketInsightsDashboard() {
     }
 
     let active = true;
-    setLoading(true);
-    setError(null);
 
     getMarketInsights({
       field: selectedField,
@@ -53,6 +43,7 @@ export default function MarketInsightsDashboard() {
         }
 
         setData(response.data);
+        setError(null);
         setLoading(false);
       })
       .catch((err: Error) => {

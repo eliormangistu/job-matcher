@@ -1,6 +1,5 @@
 "use client";
 
-import { RefObject } from "react";
 import Link from "next/link";
 
 import { routes } from "@/routes/routes";

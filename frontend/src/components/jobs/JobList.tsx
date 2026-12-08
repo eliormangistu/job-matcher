@@ -37,16 +37,23 @@ export default function JobList() {
   const { content, loading: isContentLoading } = useContent();
 
   useEffect(() => {
+    let active = true;
     const offset = (currentPage - 1) * pageSize;
-
-    setIsLoading(true);
 
     getJobs(pageSize, offset)
       .then((response) => {
+        if (!active) {
+          return;
+        }
+
         setJobs(response.data.items);
         setTotal(response.data.total);
       })
       .catch((error) => {
+        if (!active) {
+          return;
+        }
+
         console.error("Failed to load jobs:", error);
 
         setErrorState({
@@ -58,8 +65,14 @@ export default function JobList() {
         router.push(routes.error);
       })
       .finally(() => {
-        setIsLoading(false);
+        if (active) {
+          setIsLoading(false);
+        }
       });
+
+    return () => {
+      active = false;
+    };
   }, [currentPage, router]);
 
   if (isContentLoading || !content) {
@@ -100,7 +113,10 @@ export default function JobList() {
           <button
             type="button"
             disabled={currentPage === 1 || isLoading}
-            onClick={() => setCurrentPage((page) => page - 1)}
+            onClick={() => {
+              setIsLoading(true);
+              setCurrentPage((page) => page - 1);
+            }}
           >
             {jobsContent.previousButton}
           </button>
@@ -113,7 +129,10 @@ export default function JobList() {
           <button
             type="button"
             disabled={currentPage === totalPages || isLoading}
-            onClick={() => setCurrentPage((page) => page + 1)}
+            onClick={() => {
+              setIsLoading(true);
+              setCurrentPage((page) => page + 1);
+            }}
           >
             {jobsContent.nextButton}
           </button>
