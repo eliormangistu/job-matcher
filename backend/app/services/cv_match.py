@@ -66,47 +66,20 @@ def save_matches(
 
 
 def refresh_matches_for_cv(db: Session, cv_id: int) -> list[CVMatch]:
-    print("REFRESH 1 - getting CV")
-
     cv = get_by_id(db=db, cv_id=cv_id)
-
-    print("REFRESH 2 - CV:", cv)
 
     if cv is None:
         return []
 
-    print("REFRESH 3 - building candidate")
-
     candidate = build_candidate_profile(cv)
-
-    print("REFRESH 4 - candidate:", candidate)
-
-    print("REFRESH 5 - getting jobs")
-
     jobs = get_all_for_matching(db)
-
-    print("REFRESH 6 - jobs:", len(jobs))
-
-    print("REFRESH 7 - ranking")
-
-    try:
-        matches = rank_jobs(candidate, jobs)
-    except Exception as e:
-        print("REFRESH ERROR - ranking:", repr(e))
-        print("REFRESH ERROR TYPE:", type(e))
-        raise
-
-    print("REFRESH 8 - matches:", len(matches))
-
-    print("REFRESH 9 - saving")
+    matches = rank_jobs(candidate, jobs)
 
     saved_matches = save_matches(
         db=db,
         cv_id=cv.id,
         matches=matches,
     )
-
-    print("REFRESH 10 - saved:", len(saved_matches))
 
     return saved_matches
 

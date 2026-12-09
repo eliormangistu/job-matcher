@@ -5,6 +5,8 @@ from sqlalchemy.orm import Session
 
 from app.core import StatusCode, SuccessMessage
 from app.core.logger import ServiceLogger
+from app.core.security.cookies import get_access_token_cookie
+from app.core.security.token.jwt import decode_access_token
 from app.db.session import get_db
 from app.schemas import BaseResponse
 from app.schemas.responses.analytics import MarketInsightsResponse
@@ -26,9 +28,10 @@ router = APIRouter(
 def get_market_insights(
     field: Optional[str] = Query(default=None),
     remote_only: bool = Query(default=False),
-    user_id: Optional[int] = Query(default=None),
+    access_token: Optional[str] = Depends(get_access_token_cookie),
     db: Session = Depends(get_db),
 ) -> BaseResponse[MarketInsightsResponse]:
+    user_id = decode_access_token(access_token) if access_token else None
     user = get_current_user(db=db, user_id=user_id) if user_id is not None else None
     resolved_user_id = user.id if user else None
 
