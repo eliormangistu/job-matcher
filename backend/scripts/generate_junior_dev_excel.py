@@ -94,7 +94,7 @@ def _is_junior_dev_row(row: pd.Series) -> bool:
 
 def export_junior_dev_jobs_to_excel(
     table_name: str = "jobs",
-    output_path: str = "junior_dev_jobs.xlsx",
+    output_path: str = "reports/analytics/junior_dev_jobs.xlsx",
 ):
     if not DATABASE_URL:
         raise RuntimeError(

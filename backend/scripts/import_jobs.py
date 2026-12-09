@@ -9,7 +9,7 @@ from app.models.cv_match import CVMatch
 
 logger = ServiceLogger("job_import")
 
-INPUT_FILE = Path(__file__).resolve().parents[1] / "data" / "jobs.json"
+INPUT_FILE = Path(__file__).resolve().parents[1] / "data" / "exports" / "jobs.json"
 
 
 def import_jobs():

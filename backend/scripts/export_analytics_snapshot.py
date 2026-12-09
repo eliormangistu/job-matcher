@@ -13,5 +13,5 @@ print(df.isnull().sum())
 print("\nSample rows:")
 print(df.head(3).T)
 
-df.to_csv("jobs_raw_snapshot.csv", index=False, encoding="utf-8-sig")
-print("\nSaved to jobs_raw_snapshot.csv")
+df.to_csv("reports/analytics/jobs_raw_snapshot.csv", index=False, encoding="utf-8-sig")
+print("\nSaved to reports/analytics/jobs_raw_snapshot.csv")

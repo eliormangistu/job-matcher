@@ -1,10 +1,12 @@
-from app.schemas.job import JobAnalysisBatch
+from app.schemas.job import JobAnalysisBatch, JobAnalysisItem
 from app.schemas.requests.job import JobAnalysisRequest
 from app.core.logger import ServiceLogger
 from .gemini import gemini_generate_content
 
 
 logger = ServiceLogger("job_analyzer")
+
+BATCH_SIZE = 20
 
 
 def analyze_jobs(
@@ -14,26 +16,32 @@ def analyze_jobs(
         "Job AI analysis started",
         action="analyze_jobs",
         jobs_count=len(jobs),
+        batch_size=BATCH_SIZE,
     )
 
-    jobs_text = "\n\n".join(
-        f"""
+    all_results: list[JobAnalysisItem] = []
+
+    for start in range(0, len(jobs), BATCH_SIZE):
+        batch = jobs[start : start + BATCH_SIZE]
+
+        jobs_text = "\n\n".join(
+            f"""
 Job ID: {job.job_id}
 
 Job requirements:
 
 {job.requirements or ""}
 """
-        for job in jobs
-    )
+            for job in batch
+        )
 
-    logger.info(
-        "Job AI prompt prepared",
-        action="prepare_prompt",
-        jobs_count=len(jobs),
-    )
+        logger.info(
+            "Analyzing job batch",
+            action="analyze_job_batch",
+            batch_number=(start // BATCH_SIZE) + 1,
+            batch_jobs_count=len(batch),
+        )
 
-    try:
         response = gemini_generate_content(
             contents=[
                 f"""
@@ -70,20 +78,20 @@ Jobs:
         )
 
         result = JobAnalysisBatch.model_validate_json(response.text)
+        all_results.extend(result.jobs)
 
         logger.info(
-            "Job AI analysis completed",
-            action="analyze_jobs",
-            jobs_count=len(jobs),
+            "Job batch analysis completed",
+            action="analyze_job_batch",
+            batch_number=(start // BATCH_SIZE) + 1,
             results_count=len(result.jobs),
         )
 
-        return result
+    logger.info(
+        "Job AI analysis completed",
+        action="analyze_jobs",
+        jobs_count=len(jobs),
+        results_count=len(all_results),
+    )
 
-    except Exception:
-        logger.exception(
-            "Job AI analysis failed",
-            action="analyze_jobs",
-            jobs_count=len(jobs),
-        )
-        raise
+    return JobAnalysisBatch(jobs=all_results)

@@ -7,15 +7,15 @@ POSTGRES_USER = os.getenv("POSTGRES_USER")
 POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 POSTGRES_DB = os.getenv("POSTGRES_DB")
 
-# DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-DATABASE_URL = (
-    f"postgresql://"
-    f"{quote_plus(POSTGRES_USER or '')}:"
-    f"{quote_plus(POSTGRES_PASSWORD or '')}@"
-    f"localhost:5432/"
-    f"{POSTGRES_DB}"
-)
+# DATABASE_URL = (
+#     f"postgresql://"
+#     f"{quote_plus(POSTGRES_USER or '')}:"
+#     f"{quote_plus(POSTGRES_PASSWORD or '')}@"
+#     f"localhost:5432/"
+#     f"{POSTGRES_DB}"
+# )
 
 # REDIS
 

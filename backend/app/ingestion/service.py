@@ -6,10 +6,11 @@ from datetime import datetime, timedelta, timezone
 from app.ingestion.sources.airtable import AirtableSource
 from app.core.config import JOB_LOOKBACK_DAYS
 from app.core.logger import ServiceLogger
-from app.ingestion.filters import (
-    is_allowed_field,
-    is_allowed_experience,
-)
+
+# from app.ingestion.filters import (
+#     is_allowed_field,
+#     is_allowed_experience,
+# )
 from app.ingestion.mappers import (
     build_choice_maps,
     map_single,
@@ -20,7 +21,7 @@ from app.ingestion.fields import AirtableField
 
 logger = ServiceLogger("ingestion")
 
-OUTPUT_FILE = Path(__file__).parents[2] / "data" / "jobs.json"
+OUTPUT_FILE = Path(__file__).parents[2] / "data" / "exports" / "jobs.json"
 
 
 def ingest_jobs():
@@ -61,8 +62,8 @@ def ingest_jobs():
     skipped_no_posted = 0
     skipped_invalid_date = 0
     skipped_old = 0
-    skipped_field = 0
-    skipped_experience = 0
+    # skipped_field = 0
+    # skipped_experience = 0
 
     for row in rows:
         values = row.cellValuesByColumnId
@@ -91,15 +92,15 @@ def ingest_jobs():
             field_map,
         )
 
-        if not is_allowed_field(field):
-            skipped_field += 1
-            continue
+        # if not is_allowed_field(field):
+        #     skipped_field += 1
+        #     continue
 
         min_experience = values.get(AirtableField.MIN_EXPERIENCE)
 
-        if not is_allowed_experience(min_experience):
-            skipped_experience += 1
-            continue
+        # if not is_allowed_experience(min_experience):
+        #     skipped_experience += 1
+        #     continue
 
         job = map_job(
             row,
@@ -148,8 +149,8 @@ def ingest_jobs():
         skipped_no_posted=skipped_no_posted,
         skipped_invalid_date=skipped_invalid_date,
         skipped_old=skipped_old,
-        skipped_field=skipped_field,
-        skipped_experience=skipped_experience,
+        # skipped_field=skipped_field,
+        # skipped_experience=skipped_experience,
         output_file=str(OUTPUT_FILE),
     )
 
