@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import Request
 from redis.exceptions import RedisError
 
@@ -7,6 +9,7 @@ from app.core.logger import ServiceLogger
 from app.middleware.client_ip import get_client_ip
 
 logger = ServiceLogger("rate_limit")
+AuthRateLimitAction = Literal["login", "register", "forgot_password"]
 
 
 def is_allowed(client_id: str) -> bool:
@@ -47,7 +50,8 @@ def is_allowed(client_id: str) -> bool:
     return allowed
 
 
-def is_login_allowed(
+def _is_auth_action_allowed(
+    action: AuthRateLimitAction,
     request: Request,
     email: str,
     device_id: str,
@@ -56,9 +60,9 @@ def is_login_allowed(
     normalized_email = email.strip().lower()
 
     limits = [
-        (f"login:ip:{client_ip}", 5),
-        (f"login:email:{normalized_email}", 5),
-        (f"login:device:{device_id}", 10),
+        (f"{action}:ip:{client_ip}", 5),
+        (f"{action}:email:{normalized_email}", 5),
+        (f"{action}:device:{device_id}", 10),
     ]
 
     for key, limit in limits:
@@ -70,17 +74,46 @@ def is_login_allowed(
 
             if current_count > limit:
                 logger.warning(
-                    "Login rate limit exceeded",
-                    action="is_login_allowed",
+                    "Authentication rate limit exceeded",
+                    action="_is_auth_action_allowed",
+                    route=action,
                     limit=limit,
                 )
                 return False
 
         except RedisError:
             logger.warning(
-                "Redis unavailable, skipping login rate limit",
-                action="is_login_allowed",
+                "Redis unavailable, blocking authentication request",
+                action="_is_auth_action_allowed",
+                route=action,
             )
-            return True
+            return False
 
     return True
+
+
+def is_login_allowed(
+    request: Request,
+    email: str,
+    device_id: str,
+) -> bool:
+    return _is_auth_action_allowed(
+        action="login",
+        request=request,
+        email=email,
+        device_id=device_id,
+    )
+
+
+def is_auth_action_allowed(
+    action: Literal["register", "forgot_password"],
+    request: Request,
+    email: str,
+    device_id: str,
+) -> bool:
+    return _is_auth_action_allowed(
+        action=action,
+        request=request,
+        email=email,
+        device_id=device_id,
+    )
