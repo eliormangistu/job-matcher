@@ -14,7 +14,7 @@ from app.workers.job_repository import (
 
 logger = ServiceLogger("job_sync")
 
-INPUT_FILE = "data/jobs.json"
+INPUT_FILE = "data/exports/jobs.json"
 
 
 def sync_jobs():

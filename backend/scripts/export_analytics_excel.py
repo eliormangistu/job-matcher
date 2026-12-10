@@ -28,7 +28,7 @@ def _format_for_excel(val):
 
 def export_jobs_to_excel(
     table_name: str = "jobs",
-    output_path: str = "jobs_analytics_report.xlsx",
+    output_path: str = "reports/analytics/jobs_analytics_report.xlsx",
 ):
     if not DATABASE_URL:
         raise RuntimeError(
