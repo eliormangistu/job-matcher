@@ -9,6 +9,7 @@ import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import { useAuth } from "@/context/AuthContext";
 import { routes } from "@/routes/routes";
 import { useContent } from "@/hooks/content";
+import { ApiError } from "@/lib/api-error";
 
 import "@/styles/pages/_login.scss";
 
@@ -44,7 +45,11 @@ export default function Login() {
       router.push(routes.profile);
     } catch (error) {
       console.error("Login failed:", error);
-      setError("Invalid email or password.");
+      setError(
+        error instanceof ApiError && error.statusCode === 429
+          ? "Too many login attempts. Please try again later."
+          : "Invalid email or password.",
+      );
     } finally {
       setLoading(false);
     }

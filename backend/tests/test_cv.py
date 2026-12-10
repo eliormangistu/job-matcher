@@ -11,8 +11,10 @@ from app.schemas.cv import CvCandidateProfile
 from app.services.cv import process_cv
 
 
-CV_PATH = Path(__file__).parent.parent / "data" / "mock_cv.pdf"
-MOCK_RESPONSE_PATH = Path(__file__).parent.parent / "data" / "mock_cv_response.json"
+CV_PATH = Path(__file__).parent.parent / "data" / "mock" / "mock_cv.pdf"
+MOCK_RESPONSE_PATH = (
+    Path(__file__).parent.parent / "data" / "mock" / "mock_cv_response.json"
+)
 
 
 def test_upload_cv(authenticated_client):

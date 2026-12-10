@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from sqlalchemy.orm import Session
 
 from app.services.auth import verify_access_token
@@ -19,6 +19,7 @@ router = APIRouter(
     response_model=BaseResponse[UserData],
 )
 def get_user(
+    response: Response,
     user=Depends(verify_access_token),
     db: Session = Depends(get_db),
 ):
@@ -28,6 +29,7 @@ def get_user(
     )
 
     if current_user is None:
+        response.status_code = StatusCode.NOT_FOUND
         return BaseResponse[UserData](
             False,
             StatusCode.NOT_FOUND,

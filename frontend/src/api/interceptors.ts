@@ -28,26 +28,33 @@ export function requestInterceptor(
 export async function responseInterceptor(
   response: Response,
 ): Promise<Response> {
-  if (response.ok) {
+  let errorMessage = "Request failed";
+  let errorResponse:
+    | {
+        success?: unknown;
+        status_code?: number;
+        message?: string;
+      }
+    | undefined;
+
+  try {
+    errorResponse = await response.clone().json();
+  } catch {
+    if (response.ok) {
+      return response;
+    }
+  }
+
+  if (response.ok && errorResponse?.success !== false) {
     return response;
   }
 
-  let errorMessage = "Request failed";
-
-  try {
-    const errorResponse = await response.json();
-
-    errorMessage = errorResponse.message ?? errorMessage;
-
-    throw new ApiError(
-      errorResponse.status_code ?? response.status,
-      errorMessage,
-    );
-  } catch (error) {
-    if (error instanceof ApiError) {
-      throw error;
-    }
-
-    throw new ApiError(response.status, errorMessage);
+  if (errorResponse?.message) {
+    errorMessage = errorResponse.message;
   }
+
+  throw new ApiError(
+    errorResponse?.status_code ?? response.status,
+    errorMessage,
+  );
 }
