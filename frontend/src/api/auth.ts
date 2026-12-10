@@ -9,7 +9,10 @@ export function register(
 ): Promise<BaseResponse<AuthData>> {
   return apiClient<BaseResponse<AuthData>>("/auth/register", {
     method: "POST",
-    body: JSON.stringify(data),
+    body: JSON.stringify({
+      ...data,
+      device_id: getDeviceId(),
+    }),
   });
 }
 
@@ -53,7 +56,10 @@ export function requestPasswordReset(
 ): Promise<BaseResponse<null>> {
   return apiClient<BaseResponse<null>>("/auth/forgot-password", {
     method: "POST",
-    body: JSON.stringify({ email }),
+    body: JSON.stringify({
+      email,
+      device_id: getDeviceId(),
+    }),
   });
 }
 
