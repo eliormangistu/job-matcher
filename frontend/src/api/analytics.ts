@@ -6,13 +6,11 @@ import { MarketInsightsData } from "@/types/analytics";
 interface FetchMarketInsightsParams {
   field?: string | null;
   remoteOnly?: boolean;
-  userId?: number | null;
 }
 
 export function getMarketInsights({
   field,
   remoteOnly = false,
-  userId,
 }: FetchMarketInsightsParams = {}): Promise<BaseResponse<MarketInsightsData>> {
   const params = new URLSearchParams();
 
@@ -22,10 +20,6 @@ export function getMarketInsights({
 
   if (remoteOnly) {
     params.set("remote_only", "true");
-  }
-
-  if (userId !== null && userId !== undefined) {
-    params.set("user_id", String(userId));
   }
 
   const queryString = params.toString();

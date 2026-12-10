@@ -17,20 +17,13 @@ def validate_csrf_token(
 ) -> bool:
     csrf_cookie = request.cookies.get(CSRF_COOCKIE_NAME)
 
-    print("=== CSRF DEBUG ===")
-    print("COOKIE EXISTS:", bool(csrf_cookie))
-    print("HEADER EXISTS:", bool(csrf_header))
-
     if not csrf_cookie or not csrf_header:
-        print("CSRF RESULT: MISSING")
         return False
 
     is_valid = secrets.compare_digest(
         csrf_cookie,
         csrf_header,
     )
-
-    print("CSRF MATCH:", is_valid)
 
     return is_valid
 

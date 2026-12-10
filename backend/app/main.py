@@ -40,7 +40,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-print("CORS_ORIGINS:", CORS_ORIGINS)
 
 app.add_exception_handler(
     InvalidCSRFTokenException,

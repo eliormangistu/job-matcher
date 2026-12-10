@@ -31,7 +31,6 @@ export default function MarketInsightsDashboard() {
     getMarketInsights({
       field: selectedField,
       remoteOnly,
-      userId: user?.id,
     })
       .then((response) => {
         if (!active) {
@@ -61,7 +60,6 @@ export default function MarketInsightsDashboard() {
   }, [
     selectedField,
     remoteOnly,
-    user?.id,
     authLoading,
     contentLoading,
     loadErrorMessage,
