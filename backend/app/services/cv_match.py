@@ -1,15 +1,14 @@
 from sqlalchemy.orm import Session
 
+from app.core.logger import ServiceLogger
 from app.models.cv_match import CVMatch
-from app.repositories.cv_match import delete_by_cv_id, create_many, get_by_cv_id
-from app.repositories.cv import get_by_id, get_all
+from app.repositories.cv import get_all, get_by_id
+from app.repositories.cv_match import create_many, delete_by_cv_id, get_by_cv_id
 from app.repositories.job import get_all_for_matching
-from app.services.matching.matcher import rank_jobs
-from app.services.cv import build_candidate_profile
 from app.schemas.match import JobMatch
 from app.schemas.responses.job import JobResponse
-from app.core.logger import ServiceLogger
-
+from app.services.cv import build_candidate_profile
+from app.services.matching.matcher import rank_jobs
 
 logger = ServiceLogger("cv_match")
 
@@ -25,6 +24,9 @@ def save_matches(
         cv_id=cv_id,
         count=len(matches),
     )
+
+    # Flush analyzed job skills before match deletion commits.
+    db.flush()
 
     delete_by_cv_id(
         db=db,
