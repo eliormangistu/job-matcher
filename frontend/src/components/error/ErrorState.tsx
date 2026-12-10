@@ -1,11 +1,12 @@
 import { ErrorStateProps } from "@/types/base";
+import { CommonMessage } from "@/constants/messages";
 
 import "@/styles/components/error/_error-state.scss";
 
 export default function ErrorState({
   title,
   message,
-  retryLabel = "Try again",
+  retryLabel = CommonMessage.TRY_AGAIN,
   onRetry,
 }: ErrorStateProps) {
   return (
