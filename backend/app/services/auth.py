@@ -29,9 +29,6 @@ def verify_google_token(
         action="verify_google_token",
     )
 
-    print("GOOGLE CLIENT ID:", CLIENT_ID)
-    print("GOOGLE TOKEN RECEIVED:", bool(token))
-
     try:
         idinfo = id_token.verify_oauth2_token(
             token,
@@ -45,13 +42,7 @@ def verify_google_token(
             user_id=idinfo.get("sub"),
         )
 
-    except ValueError as exc:
-        print(
-            "GOOGLE TOKEN ERROR:",
-            type(exc).__name__,
-            str(exc),
-        )
-
+    except ValueError:
         logger.warning(
             "Invalid Google token",
             action="verify_google_token",
