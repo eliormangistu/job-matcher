@@ -33,6 +33,8 @@ JOBS_CACHE_TTL = 900
 # AI
 
 GEMINI_MODELS = [
+    "gemini-3.5-flash",
+    "gemini-2.5-flash",
     "gemini-3.5-flash-lite",
 ]
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
