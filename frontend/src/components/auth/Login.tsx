@@ -10,6 +10,7 @@ import { useAuth } from "@/context/AuthContext";
 import { routes } from "@/routes/routes";
 import { useContent } from "@/hooks/content";
 import { ApiError } from "@/lib/api-error";
+import { ErrorMessage } from "@/constants/messages";
 
 import "@/styles/pages/_login.scss";
 
@@ -45,11 +46,17 @@ export default function Login() {
       router.push(routes.profile);
     } catch (error) {
       console.error("Login failed:", error);
-      setError(
-        error instanceof ApiError && error.statusCode === 429
-          ? "Too many login attempts. Please try again later."
-          : "Invalid email or password.",
-      );
+      if (error instanceof ApiError && error.statusCode === 429) {
+        setError(error.message);
+      } else if (error instanceof ApiError && error.statusCode === 401) {
+        setError(loginContent.invalidCredentials);
+      } else {
+        setError(
+          error instanceof ApiError
+            ? error.message
+            : ErrorMessage.REQUEST_FAILED,
+        );
+      }
     } finally {
       setLoading(false);
     }
