@@ -1,15 +1,13 @@
+from app.core.logger import ServiceLogger
 from app.models import Job
-from app.schemas.responses.job import JobResponse
-from app.schemas.requests.job import JobAnalysisRequest
-from app.schemas.match import JobMatch
 from app.schemas.cv import CvCandidateProfile
-
+from app.schemas.job import JobAnalysisItem
+from app.schemas.match import JobMatch
+from app.schemas.requests.job import JobAnalysisRequest
+from app.schemas.responses.job import JobResponse
+from app.services.ai.job_analyzer import analyze_jobs
 from app.services.matching import rules
 from app.services.matching.scorer import score
-from app.services.ai.job_analyzer import analyze_jobs
-
-from app.core.logger import ServiceLogger
-
 
 logger = ServiceLogger("matcher")
 
@@ -90,44 +88,50 @@ def rank_jobs(
 
         return []
 
-    job_inputs = [
-        JobAnalysisRequest(
-            job_id=job.id,
-            requirements=job.requirements or "",
+    jobs_to_analyze = [job for job in eligible_jobs if not job.required_skills]
+
+    analyses_by_job_id: dict[int, JobAnalysisItem] = {}
+
+    if jobs_to_analyze:
+        job_inputs = [
+            JobAnalysisRequest(
+                job_id=job.id,
+                requirements=job.requirements or "",
+            )
+            for job in jobs_to_analyze
+        ]
+
+        logger.info(
+            "Job AI analysis started",
+            action="analyze_jobs",
+            jobs_count=len(jobs_to_analyze),
         )
-        for job in eligible_jobs
-    ]
 
-    logger.info(
-        "Job AI analysis started",
-        action="analyze_jobs",
-        eligible_jobs_count=len(eligible_jobs),
-    )
+        job_analyses = analyze_jobs(job_inputs)
 
-    job_analyses = analyze_jobs(job_inputs)
+        logger.info(
+            "Job AI analysis completed",
+            action="analyze_jobs",
+            results_count=len(job_analyses.jobs),
+        )
 
-    logger.info(
-        "Job AI analysis completed",
-        action="analyze_jobs",
-        results_count=len(job_analyses.jobs),
-    )
-
-    analyses_by_job_id = {item.job_id: item for item in job_analyses.jobs}
+        analyses_by_job_id = {item.job_id: item for item in job_analyses.jobs}
 
     matches = []
 
     for job in eligible_jobs:
-        analysis = analyses_by_job_id.get(job.id)
+        if not job.required_skills:
+            analysis = analyses_by_job_id.get(job.id)
 
-        if analysis is None:
-            logger.warning(
-                "Job analysis missing",
-                action="process_analysis",
-                job_id=job.id,
-            )
-            continue
+            if analysis is None:
+                logger.warning(
+                    "Job analysis missing",
+                    action="process_analysis",
+                    job_id=job.id,
+                )
+                continue
 
-        job.required_skills = analysis.required_skills
+            job.required_skills = analysis.required_skills
 
         result = match(candidate, job)
 
