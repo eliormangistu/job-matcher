@@ -16,7 +16,7 @@ export default function MarketInsightsDashboard() {
   const [remoteOnly, setRemoteOnly] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  const { loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const { content, loading: contentLoading } = useContent();
   const marketInsightsDashboardContent = content?.marketinsightspage;
   const loadErrorMessage = marketInsightsDashboardContent?.loadError;
