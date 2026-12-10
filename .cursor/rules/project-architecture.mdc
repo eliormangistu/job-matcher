@@ -1,24 +1,52 @@
-Project: Job Matcher
+---
+description: Current Job Matcher application architecture and data flows.
+alwaysApply: true
+---
 
-Architecture:
-Client
-→ FastAPI
-→ AI Service
-→ Gemini
-→ CVProfile
-→ PostgreSQL
+# Job Matcher Architecture
 
-Jobs:
-Airtable
-→ Import/ETL
-→ PostgreSQL
-→ FastAPI
-→ Redis
+## Job ingestion and discovery
 
-Important rules:
-- Environment configuration is handled only by app/core/config.py
-- AI integrations belong under app/services/ai/
-- API endpoints should not contain business logic
-- Database access belongs in repositories
-- Business logic belongs in services
-- Do not expose API keys
+```text
+Airtable → backend ingestion → PostgreSQL → FastAPI → Next.js frontend
+                                      ↕
+                                    Redis
+```
+
+Redis is used for application caching and rate limiting. Preserve the existing
+cache and rate-limit policies; do not make Redis failures affect unrelated
+public API routes.
+
+## CV analysis and matching
+
+```text
+Browser → FastAPI CV endpoints → validation/services
+                                → AI analysis (Gemini)
+                                → candidate profile and matching
+                                → PostgreSQL / API response → Browser
+```
+
+Keep provider-specific AI code under `backend/app/services/ai/`. Validate
+external and model-generated data before using it.
+
+## Authentication
+
+The application supports Google authentication and email/password flows,
+including registration and password reset. Access authentication uses secure
+cookies according to environment configuration; state-changing cookie-auth
+requests use CSRF protection. Do not assume Google is the only auth provider.
+
+## Layer boundaries
+
+- `backend/app/api/endpoints/`: HTTP contracts, dependencies and response status.
+- `backend/app/services/`: business logic and orchestration.
+- `backend/app/repositories/`: reusable database query/access patterns.
+- `backend/app/models/` and `backend/app/schemas/`: persistence and API types.
+- `backend/app/core/`: configuration, security, messages, exceptions and shared
+  infrastructure.
+- `frontend/src/app/`: routes and layouts.
+- `frontend/src/api/`: typed API calls through the shared client.
+- `frontend/src/components/`: reusable UI.
+
+Inspect the current implementation before changing these boundaries; the
+repository and tests take precedence over older diagrams.

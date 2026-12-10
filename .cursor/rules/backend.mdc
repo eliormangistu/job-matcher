@@ -1,0 +1,29 @@
+---
+description: Backend-specific implementation, security, and validation rules.
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Backend Rules
+
+- Read the endpoint, service, schema, repository, and related tests before
+  changing behavior.
+- Keep endpoints focused on HTTP concerns. Put reusable business logic in
+  services and database access in repositories, following nearby code.
+- Load application settings through `app.core.config`; do not read environment
+  variables throughout application code.
+- Preserve the `BaseResponse` shape and centralized status/message conventions
+  unless the task explicitly changes the API contract.
+- Preserve route-specific security behavior. Authentication, cookie handling,
+  CSRF checks, and rate limits must be tested at the HTTP boundary.
+- Never log passwords, tokens, cookies, CV contents, secrets, request bodies, or
+  other sensitive personal data. Use the existing `ServiceLogger` conventions.
+- Keep external integrations (Contentful, Gemini, Google auth, email, Airtable)
+  behind their existing service boundaries and mock them in deterministic tests.
+- Database schema changes require a reviewed migration; never make manual
+  production database changes.
+- Add focused pytest cases for new behavior. Run the narrowest relevant tests
+  first; run integration tests only when explicitly needed and credentials or
+  services are configured.
+- Do not run destructive data scripts, database resets, or migrations unless
+  the task explicitly requires and authorizes them.
