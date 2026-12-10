@@ -6,6 +6,8 @@ import Link from "next/link";
 
 import { resetPassword } from "@/api/auth";
 import { routes } from "@/routes/routes";
+import { ErrorMessage } from "@/constants/messages";
+import { ApiError } from "@/lib/api-error";
 
 import "@/styles/pages/_login.scss";
 
@@ -20,6 +22,7 @@ export default function ResetPassword() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,24 +30,27 @@ export default function ResetPassword() {
     setError("");
 
     if (!token) {
-      setError("Invalid or missing reset link.");
+      setError(ErrorMessage.INVALID_OR_MISSING_RESET_LINK);
       return;
     }
 
     if (password !== confirmPassword) {
-      setError("Passwords do not match.");
+      setError(ErrorMessage.PASSWORDS_DO_NOT_MATCH);
       return;
     }
 
     setLoading(true);
 
     try {
-      await resetPassword(token, password);
+      const response = await resetPassword(token, password);
+      setSuccessMessage(response.message);
       setSuccess(true);
     } catch (error) {
       console.error("Password reset failed:", error);
       setError(
-        "The reset link is invalid or expired. Please request a new one.",
+        error instanceof ApiError
+          ? error.message
+          : ErrorMessage.PASSWORD_RESET_REQUEST_FAILED,
       );
     } finally {
       setLoading(false);
@@ -58,7 +64,7 @@ export default function ResetPassword() {
 
         {success ? (
           <>
-            <p>Your password has been successfully updated.</p>
+            <p>{successMessage}</p>
 
             <button
               type="button"

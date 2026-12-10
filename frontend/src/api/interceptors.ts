@@ -1,4 +1,6 @@
 import { ApiError } from "@/lib/api-error";
+import { BaseResponse } from "@/types/base";
+import { ErrorMessage } from "@/constants/messages";
 
 export function requestInterceptor(
   endpoint: string,
@@ -28,26 +30,32 @@ export function requestInterceptor(
 export async function responseInterceptor(
   response: Response,
 ): Promise<Response> {
-  if (response.ok) {
+  let errorMessage: string = ErrorMessage.REQUEST_FAILED;
+  let errorResponse:
+    | Partial<Pick<BaseResponse<unknown>, "success" | "status_code" | "message">>
+    | undefined;
+
+  try {
+    const body: unknown = await response.clone().json();
+    if (typeof body === "object" && body !== null) {
+      errorResponse = body;
+    }
+  } catch {
+    if (response.ok) {
+      return response;
+    }
+  }
+
+  if (response.ok && errorResponse?.success !== false) {
     return response;
   }
 
-  let errorMessage = "Request failed";
-
-  try {
-    const errorResponse = await response.json();
-
-    errorMessage = errorResponse.message ?? errorMessage;
-
-    throw new ApiError(
-      errorResponse.status_code ?? response.status,
-      errorMessage,
-    );
-  } catch (error) {
-    if (error instanceof ApiError) {
-      throw error;
-    }
-
-    throw new ApiError(response.status, errorMessage);
+  if (errorResponse?.message) {
+    errorMessage = errorResponse.message;
   }
+
+  throw new ApiError(
+    errorResponse?.status_code ?? response.status,
+    errorMessage,
+  );
 }

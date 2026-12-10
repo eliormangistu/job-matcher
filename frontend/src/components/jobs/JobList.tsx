@@ -20,6 +20,8 @@ import { routes } from "@/routes/routes";
 
 import { setErrorState } from "@/lib/api-error";
 
+import { ErrorMessage } from "@/constants/messages";
+
 import "@/styles/shared/_jobs-layout.scss";
 
 export default function JobList() {
@@ -57,9 +59,8 @@ export default function JobList() {
         console.error("Failed to load jobs:", error);
 
         setErrorState({
-          title: "Could not load jobs",
-          message:
-            "We couldn't load the jobs right now. Please try again later.",
+          title: ErrorMessage.JOBS_LOAD_TITLE,
+          message: ErrorMessage.JOBS_LOAD_DESCRIPTION,
         });
 
         router.push(routes.error);

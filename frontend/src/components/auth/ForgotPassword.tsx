@@ -5,6 +5,8 @@ import Link from "next/link";
 
 import { requestPasswordReset } from "@/api/auth";
 import { routes } from "@/routes/routes";
+import { ErrorMessage } from "@/constants/messages";
+import { ApiError } from "@/lib/api-error";
 
 import "@/styles/pages/_login.scss";
 
@@ -13,6 +15,7 @@ export default function ForgotPassword() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [successMessage, setSuccessMessage] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,11 +24,16 @@ export default function ForgotPassword() {
     setLoading(true);
 
     try {
-      await requestPasswordReset(email);
+      const response = await requestPasswordReset(email);
+      setSuccessMessage(response.message);
       setSuccess(true);
     } catch (error) {
       console.error("Password reset request failed:", error);
-      setError("Something went wrong. Please try again.");
+      setError(
+        error instanceof ApiError
+          ? error.message
+          : ErrorMessage.PASSWORD_RESET_REQUEST_FAILED,
+      );
     } finally {
       setLoading(false);
     }
@@ -38,10 +46,7 @@ export default function ForgotPassword() {
 
         {success ? (
           <>
-            <p>
-              If an account exists for this email, you will receive a password
-              reset link shortly.
-            </p>
+            <p>{successMessage}</p>
 
             <Link href={routes.login} className="register-link">
               Back to login

@@ -85,6 +85,7 @@ def login(
         email=request.email,
         device_id=request.device_id,
     ):
+        response.status_code = StatusCode.TOO_MANY_REQUESTS
         return BaseResponse(
             False,
             StatusCode.TOO_MANY_REQUESTS,
@@ -221,6 +222,7 @@ def forgot_password(
 @router.post("/reset-password")
 def confirm_password_reset(
     request: ResetPasswordRequest,
+    response: Response,
     db: Session = Depends(get_db),
 ):
     success = reset_password(
@@ -230,6 +232,7 @@ def confirm_password_reset(
     )
 
     if not success:
+        response.status_code = StatusCode.BAD_REQUEST
         return BaseResponse(
             False,
             StatusCode.BAD_REQUEST,
