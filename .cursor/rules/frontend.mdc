@@ -1,0 +1,25 @@
+---
+description: Frontend-specific Next.js, API, security, and validation rules.
+globs: frontend/src/**
+alwaysApply: false
+---
+
+# Frontend Rules
+
+- Follow `frontend/AGENTS.md` and the installed Next.js documentation when
+  changing Next.js behavior. Check the installed version before using APIs.
+- Keep route-specific UI in `src/app/`, reusable UI in `src/components/`, typed
+  backend calls in `src/api/`, shared types in `src/types/`, and messages in
+  `src/constants/messages.ts`, following existing patterns.
+- Use the shared `apiClient`; it includes credentials and attaches the CSRF
+  header for state-changing requests. Do not bypass these behaviors casually.
+- Keep request/response types aligned with backend schemas. Treat HTTP status
+  and `BaseResponse.success` consistently through the shared interceptors.
+- Never persist passwords, access tokens, or secrets in browser storage, URLs,
+  analytics, or console logs. A password in the browser's own Network inspector
+  is expected for a login request; production API traffic must use HTTPS.
+- Preserve user-facing messages and error handling through the existing
+  centralized `src/constants/messages.ts` utilities rather than scattering
+  duplicate copy.
+- Validate changes with `pnpm lint`; run `pnpm build` when changes affect
+  routing, rendering, or production compilation.

@@ -1,457 +1,149 @@
-# Job Matcher — Backend
+# Job Matcher Backend
 
-Backend service for the Job Matcher application, built with **FastAPI, PostgreSQL, Redis, and Gemini**.
+The backend is a FastAPI service for job discovery, authentication, CV analysis,
+matching, and content delivery.
 
-The backend handles job data, CV processing, authentication, AI-powered job analysis, and job matching.
+## Stack
 
-## Tech Stack
+- Python 3.12+
+- FastAPI and Pydantic
+- SQLAlchemy and PostgreSQL
+- Redis for caching and rate limiting
+- Gemini for CV and job analysis
+- Pytest and Ruff
 
-* Python 3.12
-* FastAPI
-* SQLAlchemy
-* PostgreSQL 16
-* Redis 7
-* Gemini
-* Pydantic
-* Uvicorn
-* Docker / Docker Compose
-* Pytest
-* DBeaver
-
-## Features
-
-* REST API built with FastAPI
-* Job listing and pagination
-* Job data ingestion
-* PostgreSQL persistence
-* Redis caching and rate limiting
-* Google authentication
-* CV upload and processing
-* CV profile extraction
-* AI-powered job requirement analysis
-* Job matching based on:
-
-  * Skills
-  * Experience
-  * Job roles
-  * Languages
-  * Education
-  * Industries
-* Structured API responses
-* Request validation
-* Centralized error handling
-* Automated tests
-
-## Project Structure
+## Structure
 
 ```text
 backend/
 ├── app/
-│   ├── api/
-│   │   ├── endpoints/       # API endpoints
-│   │   └── router.py        # API router
-│   │
-│   ├── cache/               # Redis integration
-│   ├── core/                # Application messages and status codes
-│   ├── db/                  # Database session and configuration
-│   ├── ingestion/           # Job data ingestion
-│   ├── middleware/          # Request and rate-limit middleware
-│   ├── models/              # SQLAlchemy models
-│   ├── repositories/        # Database access layer
-│   ├── schemas/             # Request and response schemas
-│   ├── services/
-│   │   ├── ai/              # Gemini and AI services
-│   │   ├── auth.py          # Authentication
-│   │   └── job.py           # Job business logic
-│   └── main.py              # FastAPI application
-│
-├── config/
-│   ├── dev_config.py
-│   └── test_config.py
-│
-├── tests/
-├── data/
-├── docker-compose.yml
-├── requirements.txt
-└── README.md
+│   ├── api/endpoints/   HTTP routes and request handling
+│   ├── cache/           Redis-backed caches
+│   ├── core/            Settings, security, messages and exceptions
+│   ├── db/              SQLAlchemy engine and sessions
+│   ├── ingestion/       Airtable ingestion and job normalization
+│   ├── middleware/      Request logging, IDs and rate limiting
+│   ├── models/          SQLAlchemy models
+│   ├── repositories/    Database access
+│   ├── schemas/         Request and response schemas
+│   └── services/        Auth, CV, matching, analytics and integrations
+├── alembic/             Database migration environment and revisions
+├── config/              dev, test and prod settings
+├── data/                Mock and local data
+├── scripts/             Data and maintenance scripts
+└── tests/               Pytest suite
 ```
 
-## Requirements
+## Local setup
 
-Make sure the following are installed:
-
-* Python 3.12+
-* Docker Desktop
-* Git
-
-## Environment Variables
-
-Create the required environment configuration according to the project's environment setup.
-
-The backend requires configuration for:
-
-* PostgreSQL
-* Redis
-* Gemini
-* Google authentication
-* CORS
-* Application environment
-
-Do not commit `.env` files or secrets to the repository.
-
-## Database and Redis
-
-The project uses Docker Compose for local PostgreSQL and Redis services.
-
-Start the services with:
+From the repository root, copy and edit the example settings:
 
 ```bash
-docker compose up -d postgres redis
+cp backend/.env.example backend/.env
 ```
 
-Check running containers:
+In PowerShell, use:
+
+```powershell
+Copy-Item backend\.env.example backend\.env
+```
+
+Replace the Contentful and other integration placeholders with valid
+development credentials. The backend reads `backend/.env`, then optionally
+loads `backend/env/.env.<APP_ENV>` with override precedence. Never commit a
+real `.env` file or production credentials.
+
+Start local PostgreSQL and Redis from the repository root:
 
 ```bash
-docker ps
+docker compose --env-file backend/.env up -d postgres redis
 ```
 
-Stop the services with:
+Create a Python environment and install development dependencies:
 
 ```bash
-docker compose down
-```
-
-## Database Management with DBeaver
-
-The PostgreSQL database can be inspected and managed locally using **DBeaver**.
-
-The PostgreSQL Docker container exposes port `5432`.
-
-Use the following connection settings:
-
-```text
-Host: localhost
-Port: 5432
-Database: <POSTGRES_DB>
-Username: <POSTGRES_USER>
-Password: <POSTGRES_PASSWORD>
-```
-
-The database credentials are configured through the backend environment variables.
-
-### Connecting from DBeaver
-
-1. Start the PostgreSQL container:
-
-```bash
-docker compose up -d postgres
-```
-
-2. Open DBeaver.
-3. Create a new PostgreSQL connection.
-4. Enter the connection details from your environment configuration.
-5. Test the connection.
-6. Connect to inspect the database tables and data.
-
-DBeaver can be used during development to inspect jobs, candidate data, and other PostgreSQL records without accessing the database directly through the API.
-
-## Python Environment
-
-Create a virtual environment:
-
-```bash
+cd backend
 python -m venv .venv
 ```
 
-Activate it on Windows:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
+Activate the environment (`.\.venv\Scripts\Activate.ps1` in PowerShell or
+`source .venv/bin/activate` on macOS/Linux), then run:
 
 ```bash
-pip install -r requirements.txt
-```
-
-## Running the API
-
-Start the FastAPI development server:
-
-```bash
+pip install -r requirements-dev.txt
 uvicorn app.main:app --reload
 ```
 
-The API will be available at:
+The API is served at `http://127.0.0.1:8000`; interactive documentation is at
+`/docs` and `/redoc`.
 
-```text
-http://127.0.0.1:8000
-```
+## Configuration
 
-FastAPI provides interactive API documentation at:
+`APP_ENV` selects `dev`, `test`, or `prod`. Application code should read
+configuration through `app.core.config`.
 
-```text
-http://127.0.0.1:8000/docs
-```
+Important settings in `.env`:
 
-and:
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | SQLAlchemy PostgreSQL connection |
+| `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` | Local Compose database |
+| `REDIS_URL` | Redis connection for cache and rate limits |
+| `SPACE_ID`, `ACCESS_TOKEN` | Contentful client configuration |
+| `GEMINI_API_KEY` | Gemini-powered analysis |
+| `CLIENT_ID`, `CLIENT_SECRET` | Google authentication configuration |
+| `JWT_SECRET_KEY` | Signing key for access tokens; must be set in production |
+| `CORS_ORIGINS`, `FRONTEND_URL` | Browser and email-link configuration |
+| `RESEND_API_KEY` | Optional password-reset email delivery |
 
-```text
-http://127.0.0.1:8000/redoc
-```
+The Contentful client is initialized while the application modules load, so
+valid Contentful configuration and network access may be required even when
+working on another API area. Do not use production credentials for local
+development or tests.
 
-## Main API Areas
+## API areas
 
-### Jobs
+- `/jobs`: paginated job listings and job details.
+- `/auth`: Google login, email/password login and registration, logout, and
+  password reset.
+- `/users`: authenticated user data.
+- `/cv`: CV upload and candidate/match data.
+- `/analytics`: public market insights and authenticated personal insights.
+- `/content`: Contentful-backed page content and its webhook.
 
-The jobs API provides access to available job positions, including pagination and job details.
+Responses follow the shared `BaseResponse` contract. Cookie-authenticated
+state-changing requests use the CSRF cookie/header pair. Authentication
+rate-limits fail closed when Redis is unavailable; the global limiter remains
+fail open so Redis outages do not block unrelated browsing.
 
-Example:
+## Database changes
 
-```text
-GET /jobs
-```
+Alembic revisions belong in `alembic/versions`. Inspect the current migration
+configuration and schema before changing models or applying a migration. Do not
+use local initialization or reset scripts against a shared or production
+database.
 
-### CV
+## Tests and lint
 
-The CV endpoint accepts an uploaded CV and processes it for matching.
-
-Example:
-
-```text
-POST /cv/upload_cv
-```
-
-The CV flow includes:
-
-```text
-CV Upload
-    ↓
-CV Validation
-    ↓
-CV Parsing
-    ↓
-Candidate Profile
-    ↓
-Job Matching
-    ↓
-Ranked Matches
-```
-
-### Authentication
-
-Protected endpoints use authentication through Google credentials.
-
-Authentication information is validated before accessing protected resources.
-
-## AI Job Analysis
-
-Gemini is used to analyze job requirements and extract structured information such as required skills.
-
-The AI layer is separated from the application business logic under:
-
-```text
-app/services/ai/
-```
-
-This keeps AI-specific functionality isolated from the rest of the application.
-
-## Job Matching
-
-The matching system compares the candidate profile against job requirements.
-
-Matching considers multiple factors, including:
-
-```text
-Candidate Profile
-       │
-       ├── Skills
-       ├── Experience
-       ├── Roles
-       ├── Languages
-       ├── Education
-       └── Industries
-              │
-              ↓
-        Job Requirements
-              │
-              ↓
-        Matching Score
-              │
-              ↓
-        Ranked Jobs
-```
-
-## Data Flow
-
-The general backend flow is:
-
-```text
-Job Sources
-    ↓
-Ingestion
-    ↓
-Validation / Mapping
-    ↓
-PostgreSQL
-    ↓
-Job API
-    ↓
-Frontend
-```
-
-For CV matching:
-
-```text
-CV
- ↓
-CV Upload API
- ↓
-CV Processing
- ↓
-Candidate Profile
- ↓
-AI / Matching Services
- ↓
-Ranked Job Matches
- ↓
-Frontend
-```
-
-## Automation
-
-The backend includes an automated daily job synchronization process.
-
-### Daily Job Sync
-
-A Windows Task Scheduler task runs the job synchronization process automatically every day at **07:00**.
-
-The automated workflow:
-
-```text
-Airtable
-   ↓
-Job Ingestion
-   ↓
-Data Processing
-   ↓
-PostgreSQL
-```
-
-The sync process:
-
-* Fetches job data from Airtable
-* Applies the configured ingestion filters
-* Imports jobs into PostgreSQL
-* Creates new jobs
-* Updates existing jobs
-* Removes jobs that are no longer available, when applicable
-* Writes execution logs to:
-
-```text
-backend/logs/sync_jobs.log
-```
-
-### Task Scheduler
-
-Task name:
-
-```text
-Job Matcher - Daily Job Sync
-```
-
-Schedule:
-
-```text
-Daily at 07:00
-```
-
-The task is configured to run the backend job synchronization script automatically without manual intervention.
-
-### Monitoring
-
-The latest synchronization status can be checked using the log file:
-
-```powershell
-Get-Content "backend\logs\sync_jobs.log" -Tail 15
-```
-
-A successful run ends with:
-
-```text
-Job sync completed successfully.
-```
-
-The Windows Task Scheduler status can also be checked with:
-
-```powershell
-Get-ScheduledTask |
-    Where-Object {$_.TaskName -eq "Job Matcher - Daily Job Sync"} |
-    Get-ScheduledTaskInfo
-```
-
-A successful execution returns:
-
-```text
-LastTaskResult : 0
-```
-
-## Testing
-
-Run the test suite with:
+Run non-integration tests from `backend/`:
 
 ```bash
-pytest
+pytest -m "not integration"
 ```
 
-For a more detailed output:
+Run integration tests separately only when the required services, network
+access, and credentials are available:
 
 ```bash
-pytest -v
+pytest -m integration
 ```
 
-Integration tests that require external AI services can be run separately according to the project's test configuration.
+Lint Python code with:
 
-## API Architecture
-
-The backend follows a layered architecture:
-
-```text
-API Endpoints
-      ↓
-Services
-      ↓
-Repositories
-      ↓
-Database
+```bash
+ruff check app tests
 ```
 
-AI functionality is isolated in:
-
-```text
-Services
-   └── AI
-       ├── Gemini
-       └── Job Analyzer
-```
-
-Schemas are used to define structured request and response data between application layers.
-
-## Development
-
-The project is organized to keep responsibilities separated between:
-
-* API endpoints
-* Business logic
-* Data access
-* AI services
-* Database models
-* Request/response schemas
-* Infrastructure services
-
-This structure makes the backend easier to test, maintain, and extend.
-
-## License
-
-This project is currently developed as a personal portfolio project.
+The test fixtures use an in-memory SQLite database for request tests. Some
+application imports initialize external clients; configure safe test
+credentials and avoid sending real CVs or secrets to external services.

@@ -168,6 +168,8 @@ Security requirements:
 
 - Never expose passwords, tokens or API keys.
 - Never log authentication headers or sensitive information.
+- A password appearing in the browser's own login request payload is expected;
+  protect it in transit with HTTPS and never persist or log it.
 - Validate authentication and authorization on protected endpoints.
 - Protect state-changing requests against CSRF.
 - Validate and sanitize external inputs.
