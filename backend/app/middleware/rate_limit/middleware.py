@@ -4,7 +4,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.middleware.rate_limit import is_allowed
 from app.core.status_codes import StatusCode
-from app.core.messages import ErrorMessage
+from app.core import ErrorMessage
 from app.core.logger import ServiceLogger
 from app.middleware.client_ip import get_client_ip
 

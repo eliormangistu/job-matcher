@@ -7,15 +7,15 @@ POSTGRES_USER = os.getenv("POSTGRES_USER")
 POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 POSTGRES_DB = os.getenv("POSTGRES_DB")
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+# DATABASE_URL = os.getenv("DATABASE_URL")
 
-# DATABASE_URL = (
-#     f"postgresql://"
-#     f"{quote_plus(POSTGRES_USER or '')}:"
-#     f"{quote_plus(POSTGRES_PASSWORD or '')}@"
-#     f"localhost:5432/"
-#     f"{POSTGRES_DB}"
-# )
+DATABASE_URL = (
+    f"postgresql://"
+    f"{quote_plus(POSTGRES_USER or '')}:"
+    f"{quote_plus(POSTGRES_PASSWORD or '')}@"
+    f"localhost:5432/"
+    f"{POSTGRES_DB}"
+)
 
 # REDIS
 
@@ -174,3 +174,28 @@ FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
     "http://localhost:3000",
 )
+
+# CLOUDINARY_URL
+CLOUDINARY_URL = os.getenv("CLOUDINARY_URL")
+CLOUDINARY_AVATAR_UPLOAD_PRESET = os.getenv("CLOUDINARY_AVATAR_UPLOAD_PRESET")
+CLOUDINARY_AVATAR_FOLDER = os.getenv(
+    "CLOUDINARY_AVATAR_FOLDER",
+    "job-matcher/avatars",
+)
+
+# AVATAR
+
+MAX_AVATAR_FILE_SIZE = int(os.getenv("MAX_AVATAR_FILE_SIZE", str(5 * 1024 * 1024)))
+
+ALLOWED_AVATAR_EXTENSIONS = {
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".webp",
+}
+
+ALLOWED_AVATAR_CONTENT_TYPES = {
+    "image/jpeg",
+    "image/png",
+    "image/webp",
+}

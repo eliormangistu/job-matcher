@@ -202,3 +202,41 @@ def delete(
         )
 
         raise
+
+
+def update(
+    db: Session,
+    user: User,
+    **kwargs,
+) -> User:
+    logger.info(
+        "Updating user",
+        action="update_user",
+        user_id=user.id,
+    )
+
+    try:
+        for key, value in kwargs.items():
+            setattr(user, key, value)
+
+        db.commit()
+        db.refresh(user)
+
+        logger.info(
+            "User updated",
+            action="update_user",
+            user_id=user.id,
+        )
+
+        return user
+
+    except Exception:
+        db.rollback()
+
+        logger.exception(
+            "Failed to update user",
+            action="update_user",
+            user_id=user.id,
+        )
+
+        raise

@@ -1,3 +1,4 @@
+import jwt
 from fastapi import Depends
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
@@ -7,7 +8,7 @@ from google.oauth2 import id_token
 
 from app.core.config import CLIENT_ID, APP_ENV
 from app.core.exceptions import AuthenticationException
-from app.core.messages import ErrorMessage
+from app.core import ErrorMessage
 from app.core.logger import ServiceLogger
 from app.db.session import get_db
 from app.core.security.token.jwt import decode_access_token
@@ -82,7 +83,11 @@ def verify_access_token(
     if access_token is None:
         raise AuthenticationException(ErrorMessage.INVALID_TOKEN)
 
-    user_id = decode_access_token(access_token)
+    try:
+        user_id = decode_access_token(access_token)
+
+    except jwt.ExpiredSignatureError:
+        raise AuthenticationException(ErrorMessage.ACCESS_TOKEN_EXPIRED)
 
     if user_id is None:
         raise AuthenticationException(ErrorMessage.INVALID_TOKEN)

@@ -135,23 +135,23 @@ export default function CVAuth() {
     return (
       <>
         <CVMatcher matches={result.matches} />
-        {(result.profile.summary || result.profile.skills.length > 0) && (
-          <section className="cv-profile" aria-labelledby="cv-profile-title">
-            <h2 id="cv-profile-title">CV profile</h2>
-            {result.profile.summary && (
-              <div>
-                <h3>Summary</h3>
-                <p>{result.profile.summary}</p>
-              </div>
-            )}
-            {result.profile.skills.length > 0 && (
-              <div>
-                <h3>Skills</h3>
-                <p>{result.profile.skills.join(" · ")}</p>
-              </div>
-            )}
-          </section>
-        )}
+        {/* {(result.profile.summary || result.profile.skills.length > 0) && (
+            <section className="cv-profile" aria-labelledby="cv-profile-title">
+              <h2 id="cv-profile-title">CV profile</h2>
+              {result.profile.summary && (
+                <div>
+                  <h3>Summary</h3>
+                  <p>{result.profile.summary}</p>
+                </div>
+              )}
+              {result.profile.skills.length > 0 && (
+                <div>
+                  <h3>Skills</h3>
+                  <p>{result.profile.skills.join(" · ")}</p>
+                </div>
+              )}
+            </section>
+          )} */}
       </>
     );
   }

@@ -4,10 +4,12 @@ from app.core import ErrorMessage, StatusCode
 from app.core.logger import ServiceLogger
 
 from google import genai
-from app.schemas.cv import CvCandidateProfile
 from google.genai import types
 from google.genai.errors import ClientError, ServerError
+
+from app.schemas.cv import CvCandidateProfile
 from app.services.prompts.cv import CV_ANALYSIS_PROMPT
+
 
 logger = ServiceLogger("gemini")
 
@@ -57,11 +59,10 @@ def gemini_generate_content(contents, response_schema):
             if status_code == StatusCode.TOO_MANY_REQUESTS:
                 continue
 
-            # Errors such as 400, 401, 403 should not blindly
-            # trigger fallback to another model.
+            # Do not retry non-retryable client errors.
             raise GeminiException(
-                "Gemini request failed.",
-                StatusCode.INTERNAL_SERVER_ERROR,
+                message=ErrorMessage.GEMINI_REQUEST_FAILED,
+                status_code=StatusCode.BAD_GATEWAY,
             ) from exc
 
         except ServerError as exc:
@@ -75,7 +76,6 @@ def gemini_generate_content(contents, response_schema):
                 attempt=attempt,
             )
 
-            # Try the next model.
             continue
 
         except Exception as exc:
@@ -87,8 +87,8 @@ def gemini_generate_content(contents, response_schema):
             )
 
             raise GeminiException(
-                "Gemini service is temporarily unavailable.",
-                StatusCode.INTERNAL_SERVER_ERROR,
+                message=ErrorMessage.AI_SERVICE_UNAVAILABLE,
+                status_code=StatusCode.BAD_GATEWAY,
             ) from exc
 
     logger.error(
@@ -99,8 +99,8 @@ def gemini_generate_content(contents, response_schema):
     )
 
     raise GeminiException(
-        ErrorMessage.AI_SERVICE_UNAVAILABLE,
-        StatusCode.SERVICE_UNAVAILABLE,
+        message=ErrorMessage.AI_SERVICE_UNAVAILABLE,
+        status_code=StatusCode.SERVICE_UNAVAILABLE,
     )
 
 

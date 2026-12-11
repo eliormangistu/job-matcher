@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import CVMatcher from "@/components/cv/CVMatcher";
+import ProfileDetails from "@/components/profile/ProfileDetails";
 import Modal from "@/components/ui/Modal";
 
 import { useAuth } from "@/context/AuthContext";
@@ -26,6 +27,7 @@ export default function Profile() {
   const [matches, setMatches] = useState<MatchResult[]>([]);
   const [loading, setLoading] = useState(true);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isProfileDetailsOpen, setIsProfileDetailsOpen] = useState(false);
 
   useEffect(() => {
     async function loadProfile() {
@@ -78,6 +80,14 @@ export default function Profile() {
 
           <h2>{profile.yourDetailsTitle}</h2>
 
+          <div className="profile-account-avatar">
+            {user?.avatar_url ? (
+              <img src={user.avatar_url} alt="Profile picture" />
+            ) : (
+              <span>{user?.name?.charAt(0).toUpperCase() || "?"}</span>
+            )}
+          </div>
+
           <div className="profile-details">
             <div>
               <span>{profile.nameLabel}</span>
@@ -89,6 +99,14 @@ export default function Profile() {
               <strong>{user?.email || "—"}</strong>
             </div>
           </div>
+
+          <button
+            type="button"
+            className="profile-cv-button"
+            onClick={() => setIsProfileDetailsOpen(true)}
+          >
+            Edit Profile
+          </button>
         </article>
 
         <article className="profile-card">
@@ -163,6 +181,10 @@ export default function Profile() {
         cancelLabel={profile.deleteModalCancel}
         onCancel={() => setIsDeleteModalOpen(false)}
         onConfirm={handleDeleteAccount}
+      />
+      <ProfileDetails
+        isOpen={isProfileDetailsOpen}
+        onClose={() => setIsProfileDetailsOpen(false)}
       />
     </main>
   );

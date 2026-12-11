@@ -83,6 +83,13 @@ def decode_access_token(token: str) -> int | None:
 
         return user_id
 
+    except jwt.ExpiredSignatureError:
+        logger.warning(
+            "Access token expired",
+            action="decode_access_token",
+        )
+        raise
+
     except (jwt.InvalidTokenError, ValueError):
         logger.warning(
             "Invalid access token",

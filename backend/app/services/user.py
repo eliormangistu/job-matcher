@@ -1,6 +1,6 @@
 from app.core.security.password import hash_password, verify_password
 from sqlalchemy.orm import Session
-
+from fastapi import UploadFile
 from app.models import User, UserAuth
 from app.core.logger import ServiceLogger
 from app.repositories.user import (
@@ -10,12 +10,21 @@ from app.repositories.user import (
     get_by_google_id,
     get_by_id,
     create,
+    update as update_user,
 )
-
 from app.repositories.user_auth import (
     add as add_user_auth,
 )
-from app.core.exceptions import AuthenticationException, UserAlreadyExistsException
+from app.services.avatar import (
+    upload_avatar,
+    delete_avatar,
+    extract_avatar_public_id,
+)
+from app.core.exceptions import (
+    AuthenticationException,
+    UserAlreadyExistsException,
+    InvalidUserNameException,
+)
 from app.repositories.user_auth import get_by_user_id
 
 logger = ServiceLogger("user_service")
@@ -233,3 +242,116 @@ def delete_user(
         action="delete_user",
         user_id=user.id,
     )
+
+
+def update_user_profile(
+    db: Session,
+    user: User,
+    name: str | None = None,
+    avatar_file: UploadFile | None = None,
+) -> User:
+    logger.info(
+        "Updating user profile",
+        action="update_user_profile",
+        user_id=user.id,
+    )
+
+    update_data = {}
+
+    if name is not None:
+        name = name.strip()
+
+        if not name:
+            raise InvalidUserNameException("Name cannot be empty")
+
+        update_data["name"] = name
+
+    new_avatar = None
+    old_avatar_public_id = None
+
+    if avatar_file is not None:
+        old_avatar_public_id = extract_avatar_public_id(user.avatar_url)
+
+        new_avatar = upload_avatar(avatar_file)
+        update_data["avatar_url"] = new_avatar["url"]
+
+    if not update_data:
+        return user
+
+    try:
+        user = update_user(
+            db=db,
+            user=user,
+            **update_data,
+        )
+
+    except Exception:
+        if new_avatar:
+            try:
+                delete_avatar(new_avatar["public_id"])
+            except Exception:
+                logger.exception(
+                    "Failed to delete newly uploaded avatar",
+                    action="cleanup_avatar",
+                    user_id=user.id,
+                )
+
+        raise
+
+    if old_avatar_public_id:
+        try:
+            delete_avatar(old_avatar_public_id)
+        except Exception:
+            logger.exception(
+                "Failed to delete previous avatar",
+                action="delete_previous_avatar",
+                user_id=user.id,
+            )
+
+    logger.info(
+        "User profile updated",
+        action="update_user_profile",
+        user_id=user.id,
+    )
+
+    return user
+
+
+def remove_user_avatar(
+    db: Session,
+    user: User,
+) -> User:
+    logger.info(
+        "Removing user avatar",
+        action="remove_user_avatar",
+        user_id=user.id,
+    )
+
+    if not user.avatar_url:
+        return user
+
+    public_id = extract_avatar_public_id(user.avatar_url)
+
+    user = update_user(
+        db=db,
+        user=user,
+        avatar_url=None,
+    )
+
+    if public_id:
+        try:
+            delete_avatar(public_id)
+        except Exception:
+            logger.exception(
+                "Failed to delete avatar from Cloudinary",
+                action="remove_user_avatar",
+                user_id=user.id,
+            )
+
+    logger.info(
+        "User avatar removed",
+        action="remove_user_avatar",
+        user_id=user.id,
+    )
+
+    return user
