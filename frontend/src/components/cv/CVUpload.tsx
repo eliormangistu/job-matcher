@@ -97,7 +97,7 @@ export default function CVUpload({
         <input
           id="cv-file"
           type="file"
-          accept=".pdf,.doc,.docx"
+          accept=".pdf"
           onChange={handleUpload}
           className="cv-upload-input"
         />
