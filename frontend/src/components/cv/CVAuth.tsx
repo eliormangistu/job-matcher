@@ -12,7 +12,7 @@ import Loader from "@/components/ui/Loader";
 import { useContent } from "@/hooks/content";
 import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import { useAuth } from "@/context/AuthContext";
-import { getCVMatches } from "@/api/cv";
+import { getCV, getCVMatches } from "@/api/cv";
 
 export default function CVAuth() {
   const searchParams = useSearchParams();
@@ -21,6 +21,7 @@ export default function CVAuth() {
   const { isAuthenticated, loading: authLoading } = useAuth();
   const [result, setResult] = useState<CVUploadData | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [hasLoadedSavedData, setHasLoadedSavedData] = useState(false);
   const [replaceCompletion, setReplaceCompletion] = useState<{
     mode: boolean;
     completed: boolean;
@@ -43,29 +44,49 @@ export default function CVAuth() {
       return;
     }
 
-    getCVMatches()
-      .then((response) => {
-        if (response.data.length === 0) {
+    let active = true;
+
+    Promise.all([getCV(), getCVMatches()])
+      .then(([cvResponse, matchesResponse]) => {
+        if (!active) {
+          return;
+        }
+
+        const cv = cvResponse.data;
+        if (!cv) {
+          setResult(null);
           return;
         }
 
         setResult({
-          filename: "",
+          filename: cv.filename,
           profile: {
-            summary: null,
-            skills: [],
-            roles: [],
-            years_of_experience: null,
-            education: [],
-            languages: [],
-            industries: [],
+            summary: cv.summary,
+            skills: cv.skills,
+            roles: cv.job_titles,
+            years_of_experience: cv.years_of_experience,
+            education: cv.education,
+            languages: cv.languages,
+            industries: cv.industries,
           },
-          matches: response.data,
+          matches: matchesResponse.data,
         });
       })
-      .catch(() => {
-        setResult(null);
+      .catch((error: unknown) => {
+        console.error("Failed to load saved CV:", error);
+        if (active) {
+          setResult(null);
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setHasLoadedSavedData(true);
+        }
       });
+
+    return () => {
+      active = false;
+    };
   }, [isAuthenticated, isReplaceMode, replaceCompleted]);
 
   if (loading || !content) {
@@ -83,27 +104,56 @@ export default function CVAuth() {
       return <Loader text={content.loaderpage.loadingText} />;
     }
 
-    const showUpload = (isReplaceMode && !replaceCompleted) || !result;
+    const uploadView = (
+      <CVUpload
+        mode={isReplaceMode ? "update" : "upload"}
+        onUploadStart={() => setIsUploading(true)}
+        onUploadError={() => setIsUploading(false)}
+        onUploadComplete={(data) => {
+          setResult(data);
+          setReplaceCompletion({
+            mode: isReplaceMode,
+            completed: true,
+          });
+          setIsUploading(false);
+        }}
+      />
+    );
 
-    if (showUpload) {
-      return (
-        <CVUpload
-          mode={isReplaceMode ? "update" : "upload"}
-          onUploadStart={() => setIsUploading(true)}
-          onUploadError={() => setIsUploading(false)}
-          onUploadComplete={(data) => {
-            setResult(data);
-            setReplaceCompletion({
-              mode: isReplaceMode,
-              completed: true,
-            });
-            setIsUploading(false);
-          }}
-        />
-      );
+    if (isReplaceMode && !replaceCompleted) {
+      return uploadView;
     }
 
-    return <CVMatcher matches={result.matches} />;
+    if (!hasLoadedSavedData) {
+      return <Loader text={content.loaderpage.loadingText} />;
+    }
+
+    if (!result) {
+      return uploadView;
+    }
+
+    return (
+      <>
+        <CVMatcher matches={result.matches} />
+        {(result.profile.summary || result.profile.skills.length > 0) && (
+          <section className="cv-profile" aria-labelledby="cv-profile-title">
+            <h2 id="cv-profile-title">CV profile</h2>
+            {result.profile.summary && (
+              <div>
+                <h3>Summary</h3>
+                <p>{result.profile.summary}</p>
+              </div>
+            )}
+            {result.profile.skills.length > 0 && (
+              <div>
+                <h3>Skills</h3>
+                <p>{result.profile.skills.join(" · ")}</p>
+              </div>
+            )}
+          </section>
+        )}
+      </>
+    );
   }
 
   return (
