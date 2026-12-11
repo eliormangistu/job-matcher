@@ -4,12 +4,18 @@ from fastapi import Request
 from redis.exceptions import RedisError
 
 from app.cache.redis import redis_client
-from app.core.config import RATE_LIMIT, RATE_LIMIT_WINDOW_SECONDS
+from app.core.config import (
+    AI_ACTION_LIMIT,
+    AI_ACTION_WINDOW_SECONDS,
+    RATE_LIMIT,
+    RATE_LIMIT_WINDOW_SECONDS,
+)
 from app.core.logger import ServiceLogger
 from app.middleware.client_ip import get_client_ip
 
 logger = ServiceLogger("rate_limit")
 AuthRateLimitAction = Literal["login", "register", "forgot_password"]
+AIAction = Literal["cv_upload", "cv_refresh"]
 
 
 def is_allowed(client_id: str) -> bool:
@@ -117,3 +123,41 @@ def is_auth_action_allowed(
         email=email,
         device_id=device_id,
     )
+
+
+def is_ai_action_allowed(
+    action: AIAction,
+    request: Request,
+    user_id: int,
+) -> bool:
+    client_ip = get_client_ip(request)
+    limits = [
+        (f"{action}:ip:{client_ip}", AI_ACTION_LIMIT),
+        (f"{action}:user:{user_id}", AI_ACTION_LIMIT),
+    ]
+
+    for key, limit in limits:
+        try:
+            current_count = redis_client.incr(key)
+
+            if current_count == 1:
+                redis_client.expire(key, AI_ACTION_WINDOW_SECONDS)
+
+            if current_count > limit:
+                logger.warning(
+                    "AI action rate limit exceeded",
+                    action="is_ai_action_allowed",
+                    route=action,
+                    limit=limit,
+                )
+                return False
+
+        except RedisError:
+            logger.warning(
+                "Redis unavailable, blocking AI action",
+                action="is_ai_action_allowed",
+                route=action,
+            )
+            return False
+
+    return True

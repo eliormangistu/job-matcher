@@ -3,13 +3,13 @@ import json
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
-from starlette.datastructures import Headers
-from fastapi import UploadFile
 
-from app.core import SuccessMessage, StatusCode
+from fastapi import UploadFile
+from starlette.datastructures import Headers
+
+from app.core import StatusCode, SuccessMessage
 from app.schemas.cv import CvCandidateProfile
 from app.services.cv import process_cv
-
 
 CV_PATH = Path(__file__).parent.parent / "data" / "mock" / "mock_cv.pdf"
 MOCK_RESPONSE_PATH = (
@@ -17,11 +17,16 @@ MOCK_RESPONSE_PATH = (
 )
 
 
-def test_upload_cv(authenticated_client):
+def test_upload_cv(authenticated_client, monkeypatch):
     with open(MOCK_RESPONSE_PATH, "r", encoding="utf-8") as file:
         mock_data = json.load(file)
 
     mock_profile = CvCandidateProfile(**mock_data)
+
+    monkeypatch.setattr(
+        "app.api.endpoints.cv.is_ai_action_allowed",
+        lambda **kwargs: True,
+    )
 
     with patch(
         "app.api.endpoints.cv.process_cv",
