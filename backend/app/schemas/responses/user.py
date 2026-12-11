@@ -8,6 +8,7 @@ class UserResponse(BaseModel):
     google_id: str | None
     email: str
     name: str
+    avatar_url: str | None
     created_at: datetime
     updated_at: datetime
 

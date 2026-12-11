@@ -13,6 +13,7 @@ class Job(Base):
     job_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     title: Mapped[str] = mapped_column(String(255))
+
     company: Mapped[str] = mapped_column(String(255))
 
     location: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
