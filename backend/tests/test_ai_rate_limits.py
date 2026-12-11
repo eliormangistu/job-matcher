@@ -53,6 +53,9 @@ def test_ai_action_uses_separate_ip_and_user_keys(monkeypatch):
             self.expirations.append((key, seconds))
             return True
 
+        def ttl(self, key):
+            return -1
+
     fake_redis = CounterRedis()
     monkeypatch.setattr(limiter, "redis_client", fake_redis)
 

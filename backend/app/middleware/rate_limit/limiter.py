@@ -18,15 +18,21 @@ AuthRateLimitAction = Literal["login", "register", "forgot_password"]
 AIAction = Literal["cv_upload", "cv_refresh"]
 
 
+def _increment_with_expiry(key: str, window_seconds: int) -> int:
+    current_count = redis_client.incr(key)
+
+    if current_count == 1 or redis_client.ttl(key) == -1:
+        redis_client.expire(key, window_seconds)
+
+    return current_count
+
+
 def is_allowed(client_id: str) -> bool:
 
     key = f"rate_limit:{client_id}"
 
     try:
-        current_count = redis_client.incr(key)
-
-        if current_count == 1:
-            redis_client.expire(key, RATE_LIMIT_WINDOW_SECONDS)
+        current_count = _increment_with_expiry(key, RATE_LIMIT_WINDOW_SECONDS)
 
     except RedisError:
         logger.warning(
@@ -73,10 +79,7 @@ def _is_auth_action_allowed(
 
     for key, limit in limits:
         try:
-            current_count = redis_client.incr(key)
-
-            if current_count == 1:
-                redis_client.expire(key, 60)
+            current_count = _increment_with_expiry(key, 60)
 
             if current_count > limit:
                 logger.warning(
@@ -138,10 +141,7 @@ def is_ai_action_allowed(
 
     for key, limit in limits:
         try:
-            current_count = redis_client.incr(key)
-
-            if current_count == 1:
-                redis_client.expire(key, AI_ACTION_WINDOW_SECONDS)
+            current_count = _increment_with_expiry(key, AI_ACTION_WINDOW_SECONDS)
 
             if current_count > limit:
                 logger.warning(
