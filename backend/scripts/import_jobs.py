@@ -2,10 +2,11 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from app.cache.jobs import delete_cached_jobs
 from app.core.logger import ServiceLogger
 from app.db.session import SessionLocal
-from app.models.job import Job
 from app.models.cv_match import CVMatch
+from app.models.job import Job
 
 logger = ServiceLogger("job_import")
 
@@ -124,6 +125,7 @@ def import_jobs():
                 db.delete(job)
 
         db.commit()
+        delete_cached_jobs()
 
         logger.info(
             "Job import completed",
