@@ -15,10 +15,18 @@ REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
 
 REDIS_URL = os.getenv("REDIS_URL")
 
+# TRUSTED PROXIES
+
+TRUSTED_PROXY_IPS = [
+    ip.strip() for ip in os.getenv("TRUSTED_PROXY_IPS", "").split(",") if ip.strip()
+]
+
 # RATE LIMIT
 
 RATE_LIMIT = 100
 RATE_LIMIT_WINDOW_SECONDS = 60
+AI_ACTION_LIMIT = int(os.getenv("AI_ACTION_LIMIT", "5"))
+AI_ACTION_WINDOW_SECONDS = int(os.getenv("AI_ACTION_WINDOW_SECONDS", "3600"))
 
 # CACHE
 
