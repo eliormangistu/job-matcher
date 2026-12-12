@@ -182,10 +182,12 @@ export default function Profile() {
         onCancel={() => setIsDeleteModalOpen(false)}
         onConfirm={handleDeleteAccount}
       />
-      <ProfileDetails
-        isOpen={isProfileDetailsOpen}
-        onClose={() => setIsProfileDetailsOpen(false)}
-      />
+      {isProfileDetailsOpen && (
+        <ProfileDetails
+          isOpen={isProfileDetailsOpen}
+          onClose={() => setIsProfileDetailsOpen(false)}
+        />
+      )}
     </main>
   );
 }

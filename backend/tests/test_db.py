@@ -1,4 +1,9 @@
+import pytest
+
 from app.db.session import engine
 
-with engine.connect() as connection:
-    print("Database connection successful!")
+
+@pytest.mark.integration
+def test_database_connection():
+    with engine.connect() as connection:
+        assert connection is not None
