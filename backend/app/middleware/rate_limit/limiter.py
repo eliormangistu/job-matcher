@@ -34,10 +34,12 @@ def is_allowed(client_id: str) -> bool:
     try:
         current_count = _increment_with_expiry(key, RATE_LIMIT_WINDOW_SECONDS)
 
-    except RedisError:
-        logger.warning(
-            "Redis unavailable, skipping rate limit",
-            action="is_allowed",
+    except RedisError as exc:
+        logger.exception(
+        "Redis operation failed",
+        action="is_allowed",
+        error_type=type(exc).__name__,
+        error=str(exc),
         )
         return True
 
@@ -90,13 +92,15 @@ def _is_auth_action_allowed(
                 )
                 return False
 
-        except RedisError:
-            logger.warning(
-                "Redis unavailable, blocking authentication request",
-                action="_is_auth_action_allowed",
-                route=action,
-            )
-            return False
+        except RedisError as exc:
+           logger.exception(
+        "Redis operation failed",
+        action="_is_auth_action_allowed",
+        route=action,
+        error_type=type(exc).__name__,
+        error=str(exc),
+           )
+           return False
 
     return True
 
@@ -152,12 +156,14 @@ def is_ai_action_allowed(
                 )
                 return False
 
-        except RedisError:
-            logger.warning(
-                "Redis unavailable, blocking AI action",
-                action="is_ai_action_allowed",
-                route=action,
-            )
-            return False
+        except RedisError as exc:
+           logger.exception(
+        "Redis operation failed",
+        action="is_ai_action_allowed",
+        route=action,
+        error_type=type(exc).__name__,
+        error=str(exc),
+           )
+           return False
 
     return True
