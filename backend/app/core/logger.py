@@ -30,11 +30,13 @@ def configure_logging() -> None:
         backupCount=30,
         encoding="utf-8",
     )
-
     file_handler.setFormatter(formatter)
 
-    logger.addHandler(file_handler)
+    console_handler = logging.StreamHandler()
+    console_handler.setFormatter(formatter)
 
+    logger.addHandler(file_handler)
+    logger.addHandler(console_handler)
 
 class ServiceLogger:
     def __init__(self, service: str):
