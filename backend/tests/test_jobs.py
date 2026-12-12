@@ -7,7 +7,13 @@ from app.models.job import Job
 from scripts import import_jobs as import_jobs_script
 
 
-def test_get_jobs(client, db):
+def test_get_jobs(client, db, monkeypatch):
+    monkeypatch.setattr(jobs_cache, "get_cached_jobs", lambda limit, offset: None)
+    monkeypatch.setattr(
+        jobs_cache,
+        "set_cached_jobs",
+        lambda jobs, limit, offset: None,
+    )
 
     job = Job(
         airtable_id="test-job-1",

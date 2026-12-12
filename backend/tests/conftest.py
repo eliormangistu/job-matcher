@@ -1,25 +1,28 @@
 import os
+from unittest.mock import patch
+
+os.environ["APP_ENV"] = "test"
+
 import pytest
+from contentful import Client
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from fastapi.testclient import TestClient
 from sqlalchemy.pool import StaticPool
-from app.models.user import User
-from app.core.security.token.jwt import create_access_token
-from app.core.security.csrf import generate_csrf_token
+
 from app.core.security.cookies import (
     ACCESS_TOKEN_COOKIE,
     CSRF_TOKEN_COOKIE,
 )
-from app.middleware.rate_limit import is_allowed
+from app.core.security.csrf import generate_csrf_token
+from app.core.security.token.jwt import create_access_token
+from app.db.session import Base, get_db
+from app.models.user import User
 
-os.environ["APP_ENV"] = "test"
+patch.object(Client, "content_types", return_value=[]).start()
 
 from app.main import app
-from app.db.session import Base, get_db
-from app.cache.redis import redis_client
 from app.services.auth import verify_google_token
-
 
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
 

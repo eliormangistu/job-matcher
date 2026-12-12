@@ -27,7 +27,7 @@ export default function ProfileDetails({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const avatarInputRef = useRef<HTMLInputElement>(null);
 
-  const [name, setName] = useState("");
+  const [name, setName] = useState(user?.name ?? "");
   const [selectedAvatar, setSelectedAvatar] = useState<File | null>(null);
   const [removeAvatar, setRemoveAvatar] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -35,37 +35,16 @@ export default function ProfileDetails({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  // Initialize form when the dialog opens
+  // Release the previous preview URL when a new one is selected or the dialog closes.
   useEffect(() => {
-    if (!isOpen) {
+    if (!previewUrl) {
       return;
     }
-
-    setName(user?.name ?? "");
-    setSelectedAvatar(null);
-    setRemoveAvatar(false);
-    setError("");
-
-    if (avatarInputRef.current) {
-      avatarInputRef.current.value = "";
-    }
-  }, [isOpen, user]);
-
-  // Create and clean up avatar preview
-  useEffect(() => {
-    if (!selectedAvatar) {
-      setPreviewUrl(null);
-      return;
-    }
-
-    const objectUrl = URL.createObjectURL(selectedAvatar);
-
-    setPreviewUrl(objectUrl);
 
     return () => {
-      URL.revokeObjectURL(objectUrl);
+      URL.revokeObjectURL(previewUrl);
     };
-  }, [selectedAvatar]);
+  }, [previewUrl]);
 
   // Manage keyboard navigation and focus
   useEffect(() => {
@@ -106,6 +85,7 @@ export default function ProfileDetails({
       return;
     }
 
+    setPreviewUrl(URL.createObjectURL(file));
     setSelectedAvatar(file);
     setRemoveAvatar(false);
     setError("");
@@ -113,6 +93,7 @@ export default function ProfileDetails({
 
   function handleAvatarRemoval() {
     setSelectedAvatar(null);
+    setPreviewUrl(null);
     setRemoveAvatar(true);
 
     if (avatarInputRef.current) {
@@ -168,7 +149,9 @@ export default function ProfileDetails({
 
   const currentAvatar = removeAvatar
     ? null
-    : previewUrl || user?.avatar_url || null;
+    : selectedAvatar
+      ? previewUrl
+      : user?.avatar_url || null;
 
   return (
     <div
