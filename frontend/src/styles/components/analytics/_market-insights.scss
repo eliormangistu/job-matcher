@@ -20,13 +20,6 @@
   margin: 0 auto var(--space-xl);
   padding: var(--space-xl);
 
-  background: var(--color-cream);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
-
-  box-shadow: var(--shadow-retro);
-
   h1 {
     margin: 0;
 
@@ -96,16 +89,10 @@
     background-size: 0.35rem 0.35rem, 0.35rem 0.35rem;
     background-repeat: no-repeat;
   
-    border: var(--border-thick);
-    border-radius: var(--radius-small);
-  
-    font-family: var(--font-display);
     font-size: 0.875rem;
     font-weight: 900;
   
     box-shadow: var(--shadow-small);
-    cursor: pointer;
-  
     transition:
       transform 0.15s ease,
       box-shadow 0.15s ease,
@@ -120,11 +107,6 @@
     &:active {
       transform: translate(0.1875rem, 0.1875rem);
       box-shadow: none;
-    }
-  
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-orange);
-      outline-offset: 0.125rem;
     }
   
     option {
@@ -201,9 +183,6 @@
 
   background: var(--color-light-cream);
 
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
-
   box-shadow: var(--shadow-small);
 
   span {
@@ -270,9 +249,6 @@
   padding: var(--space-xl);
 
   background: var(--color-light-cream);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
 
   box-shadow: var(--shadow-small);
 
@@ -409,10 +385,6 @@
     margin-bottom: var(--space-2xl);
     padding: var(--space-xl);
   
-    background: var(--color-cream);
-    border: var(--border-thick);
-    border-radius: var(--radius-large);
-    box-shadow: var(--shadow-retro);
   }
   
   .analytics-personal-header {

@@ -16,6 +16,7 @@ import { CVResponse } from "@/types/cv";
 
 import { deleteAccount } from "@/api/auth";
 import { getCV, getCVMatches } from "@/api/cv";
+import { Button, Card } from "@/features/ui";
 
 import "@/styles/pages/_profile.scss";
 
@@ -61,7 +62,7 @@ export default function Profile() {
 
   return (
     <main className="profile-page">
-      <section className="profile-header">
+      <Card as="section" className="profile-header" variant="retro">
         <div>
           <p className="profile-eyebrow">{profile.profileEyebrow}</p>
 
@@ -72,10 +73,10 @@ export default function Profile() {
 
           <p className="profile-subtitle">{profile.subtitle}</p>
         </div>
-      </section>
+      </Card>
 
       <section className="profile-info">
-        <article className="profile-card">
+        <Card as="article" className="profile-card">
           <p className="profile-eyebrow">{profile.accountEyebrow}</p>
 
           <h2>{profile.yourDetailsTitle}</h2>
@@ -100,16 +101,16 @@ export default function Profile() {
             </div>
           </div>
 
-          <button
+          <Button
             type="button"
             className="profile-cv-button"
             onClick={() => setIsProfileDetailsOpen(true)}
           >
             Edit Profile
-          </button>
-        </article>
+          </Button>
+        </Card>
 
-        <article className="profile-card">
+        <Card as="article" className="profile-card">
           <p className="profile-eyebrow">{profile.cvEyebrow}</p>
 
           <h2>{profile.cvTitle}</h2>
@@ -124,7 +125,7 @@ export default function Profile() {
           >
             {cv ? profile.updateCVButton : profile.uploadCVButton}
           </Link>
-        </article>
+        </Card>
       </section>
 
       <section className="profile-matches">
@@ -143,7 +144,7 @@ export default function Profile() {
         {matches.length > 0 ? (
           <CVMatcher matches={matches} />
         ) : (
-          <div className="profile-empty">
+          <Card className="profile-empty">
             <h3>{profile.noMatchesTitle}</h3>
 
             <p>{profile.noMatchesText}</p>
@@ -151,7 +152,7 @@ export default function Profile() {
             <Link href={routes.cv} className="profile-cv-button">
               {profile.uploadCVButton}
             </Link>
-          </div>
+          </Card>
         )}
       </section>
 
@@ -164,13 +165,13 @@ export default function Profile() {
           <p>{profile.deleteAccountMessage}</p>
         </div>
 
-        <button
+        <Button
           type="button"
           className="profile-delete-button"
           onClick={() => setIsDeleteModalOpen(true)}
         >
           {profile.deleteAccountButton}
-        </button>
+        </Button>
       </section>
 
       <Modal

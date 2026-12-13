@@ -4,6 +4,7 @@ import { useContent } from "@/hooks/content";
 import { JobDetailsProps } from "@/types/job";
 import { useEffect, useRef } from "react";
 import { handleDialogKeyDown } from "@/utils/accessibility";
+import { Button, Card } from "@/features/ui";
 
 import "@/styles/components/job/_job-details.scss";
 
@@ -56,7 +57,8 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
         }
       }}
     >
-      <article
+      <Card
+        as="article"
         ref={dialogRef}
         className="job-details"
         role="dialog"
@@ -64,7 +66,7 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
         aria-labelledby="job-details-title"
         tabIndex={-1}
       >
-        <button
+        <Button
           ref={closeButtonRef}
           type="button"
           className="job-details-close"
@@ -72,7 +74,7 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
           aria-label={jobsContent.closeLabel}
         >
           <span aria-hidden="true">×</span>
-        </button>
+        </Button>
 
         <h1 id="job-details-title">{job.title}</h1>
         <h2>{job.company}</h2>
@@ -152,7 +154,7 @@ export default function JobDetails({ job, onClose }: JobDetailsProps) {
             {jobsContent.viewOriginalJob}
           </a>
         )}
-      </article>
+      </Card>
     </div>
   );
 }

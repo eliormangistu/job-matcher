@@ -6,6 +6,7 @@ import { getMarketInsights } from "@/api/analytics";
 import Loader from "@/components/ui/Loader";
 import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
+import { Button, Card } from "@/features/ui";
 import "@/styles/components/analytics/_market-insights.scss";
 import type { MarketInsightsData } from "@/types/analytics";
 import { formatContent } from "@/utils/helper";
@@ -81,7 +82,7 @@ export default function MarketInsightsDashboard() {
 
   return (
     <main className="analytics-page">
-      <header className="analytics-header">
+      <Card as="header" className="analytics-header" variant="retro">
         <div>
           <p className="analytics-eyebrow">
             {marketInsightsDashboardContent.eyebrow}
@@ -109,7 +110,7 @@ export default function MarketInsightsDashboard() {
             ))}
           </select>
 
-          <button
+          <Button
             type="button"
             onClick={() => setRemoteOnly((prev) => !prev)}
             className={`analytics-toggle-button ${remoteOnly ? "is-active" : ""}`}
@@ -117,17 +118,19 @@ export default function MarketInsightsDashboard() {
             {remoteOnly
               ? marketInsightsDashboardContent.remoteOnlyOn
               : marketInsightsDashboardContent.remoteOnly}
-          </button>
+          </Button>
         </div>
-      </header>
+      </Card>
 
       {error && <div className="analytics-error">{error}</div>}
 
       {data && (
         <div className="analytics-content">
           {data.personal ? (
-            <section
+            <Card
+              as="section"
               className="analytics-personal-section"
+              variant="retro"
               aria-label={
                 marketInsightsDashboardContent.personalSectionAriaLabel
               }
@@ -154,7 +157,7 @@ export default function MarketInsightsDashboard() {
               </div>
 
               <div className="analytics-personal-kpis">
-                <div className="analytics-kpi-card is-personal">
+                <Card className="analytics-kpi-card is-personal">
                   <span>
                     {marketInsightsDashboardContent.yourAvgMatchScore}
                   </span>
@@ -172,9 +175,9 @@ export default function MarketInsightsDashboard() {
                         )}
                       </small>
                     )}
-                </div>
+                </Card>
 
-                <div className="analytics-kpi-card is-personal">
+                <Card className="analytics-kpi-card is-personal">
                   <span>
                     {marketInsightsDashboardContent.experienceVsMarket}
                   </span>
@@ -196,9 +199,9 @@ export default function MarketInsightsDashboard() {
                       )}
                     </small>
                   )}
-                </div>
+                </Card>
 
-                <div className="analytics-kpi-card is-personal">
+                <Card className="analytics-kpi-card is-personal">
                   <span>{marketInsightsDashboardContent.highFitRoles}</span>
                   <strong>{data.personal.personal_high_match_rate_pct}%</strong>
                   <small>
@@ -210,11 +213,11 @@ export default function MarketInsightsDashboard() {
                       },
                     )}
                   </small>
-                </div>
+                </Card>
               </div>
 
               <div className="analytics-grid">
-                <div className="analytics-card">
+                <Card className="analytics-card">
                   <h2>{marketInsightsDashboardContent.yourTopSkillGaps}</h2>
                   {data.personal.top_personal_missing_skills.length === 0 ? (
                     <p className="analytics-empty-text">
@@ -256,9 +259,9 @@ export default function MarketInsightsDashboard() {
                       })}
                     </div>
                   )}
-                </div>
+                </Card>
 
-                <div className="analytics-card">
+                <Card className="analytics-card">
                   <h2>
                     {marketInsightsDashboardContent.yourStrongestMatchingFields}
                   </h2>
@@ -286,9 +289,9 @@ export default function MarketInsightsDashboard() {
                       ))}
                     </div>
                   )}
-                </div>
+                </Card>
               </div>
-            </section>
+            </Card>
           ) : (
             <div className="analytics-snapshot">
               <strong>{marketInsightsDashboardContent.personalInsights}</strong>{" "}
@@ -302,21 +305,21 @@ export default function MarketInsightsDashboard() {
             className="analytics-kpis"
             aria-label={marketInsightsDashboardContent.keyPerformanceIndicators}
           >
-            <div className="analytics-kpi-card">
+            <Card className="analytics-kpi-card">
               <span>{marketInsightsDashboardContent.totalJobs}</span>
               <strong>{data.kpis.total_jobs.toLocaleString()}</strong>
-            </div>
+            </Card>
 
-            <div className="analytics-kpi-card">
+            <Card className="analytics-kpi-card">
               <span>{marketInsightsDashboardContent.avgMinExperience}</span>
               <strong>
                 {data.kpis.avg_min_experience !== null
                   ? `${data.kpis.avg_min_experience} ${marketInsightsDashboardContent.yearsUnit}`
                   : marketInsightsDashboardContent.notAvailable}
               </strong>
-            </div>
+            </Card>
 
-            <div className="analytics-kpi-card">
+            <Card className="analytics-kpi-card">
               <span>{marketInsightsDashboardContent.remoteShare}</span>
               <strong>{data.kpis.remote_share_pct}%</strong>
               <small>
@@ -324,15 +327,15 @@ export default function MarketInsightsDashboard() {
                   count: data.kpis.remote_jobs.toLocaleString(),
                 })}
               </small>
-            </div>
+            </Card>
 
-            <div className="analytics-kpi-card">
+            <Card className="analytics-kpi-card">
               <span>{marketInsightsDashboardContent.leadingField}</span>
               <strong>
                 {data.kpis.top_field ||
                   marketInsightsDashboardContent.notAvailable}
               </strong>
-            </div>
+            </Card>
           </section>
 
           <div className="analytics-snapshot">
@@ -366,7 +369,7 @@ export default function MarketInsightsDashboard() {
           </div>
 
           <section className="analytics-grid">
-            <div className="analytics-card">
+            <Card className="analytics-card">
               <h2>{marketInsightsDashboardContent.demandByField}</h2>
               {data.by_field.length === 0 ? (
                 <p className="analytics-empty-text">
@@ -398,9 +401,9 @@ export default function MarketInsightsDashboard() {
                   })}
                 </div>
               )}
-            </div>
+            </Card>
 
-            <div className="analytics-card">
+            <Card className="analytics-card">
               <h2>{marketInsightsDashboardContent.experienceTiers}</h2>
               {data.by_experience.length === 0 ? (
                 <p className="analytics-empty-text">
@@ -426,11 +429,11 @@ export default function MarketInsightsDashboard() {
                   ))}
                 </div>
               )}
-            </div>
+            </Card>
           </section>
 
           <section className="analytics-grid">
-            <div className="analytics-card">
+            <Card className="analytics-card">
               <h2>{marketInsightsDashboardContent.topRequiredSkills}</h2>
               {data.top_skills.length === 0 ? (
                 <p className="analytics-empty-text">
@@ -462,9 +465,9 @@ export default function MarketInsightsDashboard() {
                   })}
                 </div>
               )}
-            </div>
+            </Card>
 
-            <div className="analytics-card">
+            <Card className="analytics-card">
               <div className="analytics-card-header">
                 <h2>{marketInsightsDashboardContent.cvSkillGaps}</h2>
                 {data.match_summary && data.match_summary.total_matches > 0 && (
@@ -513,7 +516,7 @@ export default function MarketInsightsDashboard() {
                   })}
                 </div>
               )}
-            </div>
+            </Card>
           </section>
         </div>
       )}

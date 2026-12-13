@@ -8,6 +8,7 @@ import { resetPassword } from "@/api/auth";
 import { routes } from "@/routes/routes";
 import { ErrorMessage } from "@/constants/messages";
 import { ApiError } from "@/lib/api-error";
+import { Button, Card, Input } from "@/features/ui";
 
 import "@/styles/pages/_login.scss";
 
@@ -59,20 +60,20 @@ export default function ResetPassword() {
 
   return (
     <main className="login-page">
-      <section className="login-card">
+      <Card as="section" className="login-card" variant="retro">
         <h1>Reset Password</h1>
 
         {success ? (
           <>
             <p>{successMessage}</p>
 
-            <button
+            <Button
               type="button"
-              className="login-button"
+              variant="primary"
               onClick={() => router.push(routes.login)}
             >
               Back to login
-            </button>
+            </Button>
           </>
         ) : (
           <>
@@ -81,7 +82,7 @@ export default function ResetPassword() {
             <form onSubmit={handleSubmit} className="login-form">
               <label htmlFor="password">New password</label>
 
-              <input
+              <Input
                 id="password"
                 type="password"
                 value={password}
@@ -93,7 +94,7 @@ export default function ResetPassword() {
 
               <label htmlFor="confirmPassword">Confirm new password</label>
 
-              <input
+              <Input
                 id="confirmPassword"
                 type="password"
                 value={confirmPassword}
@@ -105,13 +106,13 @@ export default function ResetPassword() {
 
               {error && <p className="login-error">{error}</p>}
 
-              <button
+              <Button
                 type="submit"
-                className="login-button"
+                variant="primary"
                 disabled={loading || !token}
               >
                 {loading ? "Updating..." : "Update password"}
-              </button>
+              </Button>
             </form>
 
             <Link href={routes.forgotPassword} className="register-link">
@@ -119,7 +120,7 @@ export default function ResetPassword() {
             </Link>
           </>
         )}
-      </section>
+      </Card>
     </main>
   );
 }

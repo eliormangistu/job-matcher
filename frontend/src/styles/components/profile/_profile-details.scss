@@ -24,12 +24,6 @@
 
   padding: var(--space-xl);
 
-  color: var(--color-brown);
-  background: var(--color-cream);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
-
   box-shadow: 0.625rem 0.625rem 0 var(--color-brown);
 
   h2 {
@@ -54,24 +48,15 @@
   color: var(--color-brown);
   background: var(--color-mustard);
 
-  border: var(--border-thick);
-  border-radius: var(--radius-small);
-
   font-size: 1.5rem;
   font-weight: 900;
   line-height: 1;
-
-  cursor: pointer;
 
   &:hover {
     color: var(--color-cream);
     background: var(--color-orange);
   }
 
-  &:focus-visible {
-    outline: 0.125rem solid var(--color-orange);
-    outline-offset: 0.125rem;
-  }
 }
 
 .profile-details-form {
@@ -175,31 +160,6 @@
 
   text-transform: uppercase;
 
-  input {
-    width: 100%;
-
-    padding: 0.75rem;
-
-    color: var(--color-brown);
-    background: #fffaf0;
-
-    border: var(--border-thick);
-    border-radius: var(--radius-small);
-
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 700;
-
-    &:focus {
-      outline: 0.125rem solid var(--color-orange);
-      outline-offset: 0.125rem;
-    }
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-  }
 }
 
 .profile-details-error {
@@ -221,13 +181,7 @@
   button {
     padding: 0.625rem 1rem;
 
-    border: var(--border-thick);
-    border-radius: var(--radius-small);
-
-    font-family: var(--font-display);
     font-weight: 900;
-
-    cursor: pointer;
 
     box-shadow: var(--shadow-small);
 
@@ -239,11 +193,6 @@
     &:active:not(:disabled) {
       transform: translate(0.1875rem, 0.1875rem);
       box-shadow: none;
-    }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-orange);
-      outline-offset: 0.125rem;
     }
 
     &:disabled {

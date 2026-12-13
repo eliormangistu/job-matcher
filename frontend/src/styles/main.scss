@@ -1,5 +1,7 @@
 @use "./abstracts/variables";
 
+@use "../features/ui/primitives";
+
 @use "./base/reset";
 @use "./base/typography";
 @use "./base/globals";

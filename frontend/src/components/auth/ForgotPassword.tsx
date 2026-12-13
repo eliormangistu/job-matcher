@@ -7,6 +7,7 @@ import { requestPasswordReset } from "@/api/auth";
 import { routes } from "@/routes/routes";
 import { ErrorMessage } from "@/constants/messages";
 import { ApiError } from "@/lib/api-error";
+import { Button, Card, Input } from "@/features/ui";
 
 import "@/styles/pages/_login.scss";
 
@@ -41,7 +42,7 @@ export default function ForgotPassword() {
 
   return (
     <main className="login-page">
-      <section className="login-card">
+      <Card as="section" className="login-card" variant="retro">
         <h1>Forgot Password?</h1>
 
         {success ? (
@@ -59,7 +60,7 @@ export default function ForgotPassword() {
             <form onSubmit={handleSubmit} className="login-form">
               <label htmlFor="email">Email</label>
 
-              <input
+              <Input
                 id="email"
                 type="email"
                 value={email}
@@ -70,9 +71,9 @@ export default function ForgotPassword() {
 
               {error && <p className="login-error">{error}</p>}
 
-              <button type="submit" className="login-button" disabled={loading}>
+              <Button type="submit" variant="primary" disabled={loading}>
                 {loading ? "Sending..." : "Send reset link"}
-              </button>
+              </Button>
             </form>
 
             <Link href={routes.login} className="register-link">
@@ -80,7 +81,7 @@ export default function ForgotPassword() {
             </Link>
           </>
         )}
-      </section>
+      </Card>
     </main>
   );
 }

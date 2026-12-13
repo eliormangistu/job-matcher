@@ -5,6 +5,7 @@ import Link from "next/link";
 import { routes } from "@/routes/routes";
 
 import { MobileNavProps } from "@/types/navbar";
+import { Button } from "@/features/ui";
 
 export default function MobileNav({
   header,
@@ -18,7 +19,7 @@ export default function MobileNav({
   return (
     <>
       <div ref={menuRef}>
-        <button
+        <Button
           type="button"
           className="mobile-menu-button"
           onClick={() => setIsOpen(!isOpen)}
@@ -26,7 +27,7 @@ export default function MobileNav({
           aria-expanded={isOpen}
         >
           ☰
-        </button>
+        </Button>
 
         {isOpen && (
           <nav className="mobile-nav" aria-label="Mobile navigation">
@@ -72,13 +73,13 @@ export default function MobileNav({
                   Profile
                 </Link>
 
-                <button
+                <Button
                   type="button"
                   className="mobile-nav-link"
                   onClick={onLogout}
                 >
                   Logout
-                </button>
+                </Button>
               </>
             ) : (
               <Link

@@ -15,13 +15,6 @@
   margin: 0 auto var(--space-xl);
   padding: var(--space-xl);
 
-  background: var(--color-cream);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
-
-  box-shadow: var(--shadow-retro);
-
   h1 {
     margin: 0;
 
@@ -78,9 +71,6 @@
   padding: var(--space-xl);
 
   background: #fffaf0;
-
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
 
   box-shadow: var(--shadow-small);
 
@@ -147,10 +137,6 @@
   color: var(--color-brown);
   background: var(--color-mustard);
 
-  border: var(--border-thick);
-  border-radius: var(--radius-small);
-
-  font-family: var(--font-display);
   font-weight: 900;
 
   text-align: center;
@@ -235,9 +221,6 @@
 
   background: #fffaf0;
 
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
-
   box-shadow: var(--shadow-retro);
 
   text-align: center;
@@ -318,8 +301,6 @@
   font-weight: 900;
 
   text-transform: uppercase;
-
-  cursor: pointer;
 
   box-shadow: var(--shadow-small);
 

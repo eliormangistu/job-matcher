@@ -15,6 +15,7 @@ import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import { useAuth } from "@/context/AuthContext";
 
 import { useContent } from "@/hooks/content";
+import { Button, Card, Input } from "@/features/ui";
 
 import "@/styles/pages/_register.scss";
 
@@ -68,13 +69,13 @@ export default function Register() {
 
   return (
     <main className="register-page">
-      <section className="register-card">
+      <Card as="section" className="register-card" variant="retro">
         <h1>{registerContent.title}</h1>
 
         <form onSubmit={handleSubmit} className="register-form">
           <label htmlFor="name">{registerContent.nameLabel}</label>
 
-          <input
+          <Input
             id="name"
             type="text"
             value={name}
@@ -85,7 +86,7 @@ export default function Register() {
 
           <label htmlFor="email">{registerContent.emailLabel}</label>
 
-          <input
+          <Input
             id="email"
             type="email"
             value={email}
@@ -96,7 +97,7 @@ export default function Register() {
 
           <label htmlFor="password">{registerContent.passwordLabel}</label>
 
-          <input
+          <Input
             id="password"
             type="password"
             value={password}
@@ -108,11 +109,11 @@ export default function Register() {
 
           {error && <p className="register-error">{error}</p>}
 
-          <button type="submit" className="register-button" disabled={loading}>
+          <Button type="submit" variant="primary" disabled={loading}>
             {loading
               ? registerContent.loadingText
               : registerContent.registerButton}
-          </button>
+          </Button>
         </form>
 
         <div className="register-divider">
@@ -128,7 +129,7 @@ export default function Register() {
         <Link href="/login" className="login-link">
           {registerContent.loginLink}
         </Link>
-      </section>
+      </Card>
     </main>
   );
 }

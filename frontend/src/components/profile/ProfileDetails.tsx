@@ -9,6 +9,7 @@ import { updateUserProfile, deleteUserAvatar } from "@/api/user";
 import { handleDialogKeyDown } from "@/utils/accessibility";
 
 import { Trash2 } from "lucide-react";
+import { Button, Card, Input } from "@/features/ui";
 
 import "@/styles/components/profile/_profile-details.scss";
 
@@ -180,7 +181,8 @@ export default function ProfileDetails({
         }
       }}
     >
-      <article
+      <Card
+        as="article"
         ref={dialogRef}
         className="profile-details-dialog"
         role="dialog"
@@ -188,7 +190,7 @@ export default function ProfileDetails({
         aria-labelledby="profile-details-title"
         tabIndex={-1}
       >
-        <button
+        <Button
           ref={closeButtonRef}
           type="button"
           className="profile-details-close"
@@ -197,14 +199,14 @@ export default function ProfileDetails({
           aria-label="Close profile editor"
         >
           <span aria-hidden="true">×</span>
-        </button>
+        </Button>
 
         <h2 id="profile-details-title">Edit Profile</h2>
 
         <div className="profile-details-form">
           <div className="profile-details-avatar">
             <div className="profile-avatar-wrapper">
-              <button
+              <Button
                 type="button"
                 className="profile-avatar"
                 onClick={() => avatarInputRef.current?.click()}
@@ -218,10 +220,10 @@ export default function ProfileDetails({
                     {name.charAt(0).toUpperCase() || "?"}
                   </span>
                 )}
-              </button>
+              </Button>
 
               {(user?.avatar_url || selectedAvatar) && !removeAvatar && (
-                <button
+                <Button
                   type="button"
                   className="profile-avatar-remove-button"
                   onClick={handleAvatarRemoval}
@@ -229,7 +231,7 @@ export default function ProfileDetails({
                   aria-label="Remove profile picture"
                 >
                   <Trash2 size={16} strokeWidth={2} />
-                </button>
+                </Button>
               )}
             </div>
 
@@ -246,8 +248,9 @@ export default function ProfileDetails({
 
           <label className="profile-details-label" htmlFor="profile-name">
             Name
-            <input
+            <Input
               id="profile-name"
+              variant="profile"
               type="text"
               value={name}
               onChange={(event) => {
@@ -268,25 +271,25 @@ export default function ProfileDetails({
         </div>
 
         <div className="profile-details-actions">
-          <button
+          <Button
             type="button"
             className="profile-details-cancel"
             onClick={onClose}
             disabled={saving}
           >
             Cancel
-          </button>
+          </Button>
 
-          <button
+          <Button
             type="button"
             className="profile-details-save"
             onClick={handleSave}
             disabled={saving}
           >
             {saving ? "Saving..." : "Save Changes"}
-          </button>
+          </Button>
         </div>
-      </article>
+      </Card>
     </div>
   );
 }

@@ -13,6 +13,7 @@ import { useContent } from "@/hooks/content";
 import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import { useAuth } from "@/context/AuthContext";
 import { getCV, getCVMatches } from "@/api/cv";
+import { Card } from "@/features/ui";
 
 export default function CVAuth() {
   const searchParams = useSearchParams();
@@ -158,7 +159,7 @@ export default function CVAuth() {
 
   return (
     <main className="cv-auth" aria-labelledby="cv-auth-title">
-      <div className="cv-auth-card">
+      <Card className="cv-auth-card">
         <h1 id="cv-auth-title">{cvContent.title}</h1>
 
         <p className="cv-auth-subtitle">{cvContent.subtitle}</p>
@@ -166,7 +167,7 @@ export default function CVAuth() {
         <div className="cv-auth-login" aria-label="Google authentication">
           <GoogleLoginButton onLoginSuccess={() => window.location.reload()} />
         </div>
-      </div>
+      </Card>
     </main>
   );
 }

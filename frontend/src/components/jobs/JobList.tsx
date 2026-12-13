@@ -19,6 +19,7 @@ import Loader from "../ui/Loader";
 import { routes } from "@/routes/routes";
 
 import { setErrorState } from "@/lib/api-error";
+import { Button } from "@/features/ui";
 
 import { ErrorMessage } from "@/constants/messages";
 
@@ -111,7 +112,7 @@ export default function JobList() {
         </div>
 
         <nav className="jobs-pagination" aria-label="Jobs pagination">
-          <button
+          <Button
             type="button"
             disabled={currentPage === 1 || isLoading}
             onClick={() => {
@@ -120,14 +121,14 @@ export default function JobList() {
             }}
           >
             {jobsContent.previousButton}
-          </button>
+          </Button>
 
           <span aria-live="polite">
             {jobsContent.pageLabel} {currentPage} {jobsContent.ofLabel}{" "}
             {totalPages}
           </span>
 
-          <button
+          <Button
             type="button"
             disabled={currentPage === totalPages || isLoading}
             onClick={() => {
@@ -136,7 +137,7 @@ export default function JobList() {
             }}
           >
             {jobsContent.nextButton}
-          </button>
+          </Button>
         </nav>
       </div>
 
