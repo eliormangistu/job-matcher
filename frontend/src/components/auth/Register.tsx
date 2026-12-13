@@ -17,7 +17,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 import { Button, Card, Input } from "@/features/ui";
 
-import "@/styles/pages/_register.scss";
+import "@/styles/features/auth/_register.scss";
 
 export default function Register() {
   const router = useRouter();

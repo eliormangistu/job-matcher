@@ -5,9 +5,10 @@ import { useEffect } from "react";
 import { handleEscape } from "@/utils/accessibility";
 
 import { ModalProps } from "@/types/modal";
-import { Button, Card } from "@/features/ui";
+import Button from "./Button";
+import Card from "./Card";
 
-import "@/styles/components/ui/_modal.scss";
+import "@/styles/features/ui/_modal.scss";
 
 export default function Modal({
   isOpen,

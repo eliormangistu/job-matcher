@@ -5,8 +5,6 @@ import Link from "next/link";
 
 import CVMatcher from "@/components/cv/CVMatcher";
 import ProfileDetails from "@/components/profile/ProfileDetails";
-import Modal from "@/components/ui/Modal";
-
 import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 
@@ -16,9 +14,9 @@ import { CVResponse } from "@/types/cv";
 
 import { deleteAccount } from "@/api/auth";
 import { getCV, getCVMatches } from "@/api/cv";
-import { Button, Card } from "@/features/ui";
+import { Button, Card, Modal } from "@/features/ui";
 
-import "@/styles/pages/_profile.scss";
+import "@/styles/features/profile/_profile.scss";
 
 export default function Profile() {
   const { user, logout } = useAuth();

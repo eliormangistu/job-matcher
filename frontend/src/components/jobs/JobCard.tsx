@@ -5,7 +5,7 @@ import { useContent } from "@/hooks/content";
 import { JobCardProps } from "@/types/job";
 import { Button, Card } from "@/features/ui";
 
-import "@/styles/components/job/_job-card.scss";
+import "@/styles/features/jobs/_job-card.scss";
 
 export default function JobCard({ job, onClick }: JobCardProps) {
   const { content, loading } = useContent();

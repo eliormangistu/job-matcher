@@ -16,7 +16,7 @@ import { routes } from "@/routes/routes";
 
 import { useContent } from "@/hooks/content";
 
-import "@/styles/components/cv/_cv-upload.scss";
+import "@/styles/features/cv/_cv-upload.scss";
 
 interface CVUploadComponentProps extends CVUploadProps {
   mode?: "upload" | "update";

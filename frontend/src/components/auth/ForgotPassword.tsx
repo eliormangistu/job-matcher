@@ -9,8 +9,6 @@ import { ErrorMessage } from "@/constants/messages";
 import { ApiError } from "@/lib/api-error";
 import { Button, Card, Input } from "@/features/ui";
 
-import "@/styles/pages/_login.scss";
-
 export default function ForgotPassword() {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);

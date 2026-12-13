@@ -11,7 +11,7 @@ import { handleDialogKeyDown } from "@/utils/accessibility";
 import { Trash2 } from "lucide-react";
 import { Button, Card, Input } from "@/features/ui";
 
-import "@/styles/components/profile/_profile-details.scss";
+import "@/styles/features/profile/_profile-details.scss";
 
 interface ProfileDetailsProps {
   isOpen: boolean;

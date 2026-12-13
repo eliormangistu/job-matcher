@@ -1,4 +1,4 @@
-import "@/styles/shared/_loader.scss";
+import "@/styles/features/ui/_loader.scss";
 import { LoaderProps } from "@/types/loader";
 
 export default function Loader({ text = "Loading..." }: LoaderProps) {

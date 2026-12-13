@@ -13,8 +13,6 @@ import { ApiError } from "@/lib/api-error";
 import { ErrorMessage } from "@/constants/messages";
 import { Button, Card, Input } from "@/features/ui";
 
-import "@/styles/pages/_login.scss";
-
 export default function Login() {
   const router = useRouter();
   const { refreshUser } = useAuth();

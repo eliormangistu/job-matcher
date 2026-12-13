@@ -4,7 +4,7 @@ import { useContent } from "@/hooks/content";
 
 import { MatchInfoProps } from "@/types/match";
 
-import "@/styles/components/cv/_match-info.scss";
+import "@/styles/features/cv/_match-info.scss";
 
 export default function MatchInfo({ match }: MatchInfoProps) {
   const { content, loading } = useContent();

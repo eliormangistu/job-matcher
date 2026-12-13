@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import "@/styles/main.scss";
+import "@/styles/features/main.scss";
 
 import Header from "./layout/Header";
 import Footer from "./layout/Footer";

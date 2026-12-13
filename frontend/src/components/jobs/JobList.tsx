@@ -23,8 +23,6 @@ import { Button } from "@/features/ui";
 
 import { ErrorMessage } from "@/constants/messages";
 
-import "@/styles/shared/_jobs-layout.scss";
-
 export default function JobList() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [selectedJob, setSelectedJob] = useState<Job | null>(null);

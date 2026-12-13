@@ -7,7 +7,7 @@ import Loader from "@/components/ui/Loader";
 import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 import { Button, Card } from "@/features/ui";
-import "@/styles/components/analytics/_market-insights.scss";
+import "@/styles/features/analytics/_market-insights.scss";
 import type { MarketInsightsData } from "@/types/analytics";
 import { formatContent } from "@/utils/helper";
 

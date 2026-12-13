@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation";
 import DesktopNav from "@/components/navigation/DesktopNav";
 import MobileNav from "@/components/navigation/MobileNav";
 
-import "@/styles/layout/_header.scss";
+import "@/styles/features/layout/_header.scss";
 
 export default function Header() {
   const router = useRouter();
