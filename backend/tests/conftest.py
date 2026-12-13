@@ -11,6 +11,7 @@ from app.core.security.cookies import (
     ACCESS_TOKEN_COOKIE,
     CSRF_TOKEN_COOKIE,
 )
+
 from app.middleware.rate_limit import is_allowed
 
 os.environ["APP_ENV"] = "test"
@@ -19,9 +20,10 @@ from app.main import app
 from app.db.session import Base, get_db
 from app.cache.redis import redis_client
 from app.services.auth import verify_google_token
+from app.core.config import DATABASE_URL
 
 
-SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
+SQLALCHEMY_DATABASE_URL = DATABASE_URL
 
 engine = create_engine(
     SQLALCHEMY_DATABASE_URL,

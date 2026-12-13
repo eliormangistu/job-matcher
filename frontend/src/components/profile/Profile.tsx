@@ -114,6 +114,22 @@ export default function Profile() {
 
           <h2>{profile.cvTitle}</h2>
 
+          {cv ? (
+            <section className=".profile-cv" aria-labelledby="profile-cv">
+              {cv.summary && (
+                <div>
+                  <h3>Summary</h3>
+                  <p>{cv.summary}</p>
+                </div>
+              )}
+              {cv.skills.length > 0 && (
+                <div>
+                  <h3>Skills</h3>
+                  <p>{cv.skills.join(" · ")}</p>
+                </div>
+              )}
+            </section>) : ("")}
+
           <p className="profile-card-text">
             {cv ? cv.filename : profile.noCVText}
           </p>

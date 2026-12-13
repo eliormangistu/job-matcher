@@ -3,7 +3,10 @@ from urllib.parse import urlparse, unquote
 import cloudinary
 
 from app.core.config import CLOUDINARY_URL
+from app.core.logger import ServiceLogger
 
+
+logger = ServiceLogger("cloudinary")
 
 if not CLOUDINARY_URL:
     raise RuntimeError("CLOUDINARY_URL is not configured")

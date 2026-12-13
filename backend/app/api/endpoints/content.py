@@ -10,6 +10,7 @@ from app.schemas import BaseResponse
 from app.schemas.responses.content import ContentResponse
 from app.core import SuccessMessage, StatusCode, ErrorMessage
 from app.core.exceptions import AuthenticationException
+from app.integrations.contentful.client import get_all_content
 
 router = APIRouter()
 
@@ -27,7 +28,7 @@ def get_content() -> BaseResponse[ContentResponse]:
         success=True,
         status_code=StatusCode.OK,
         message=SuccessMessage.CONTENT,
-        data=get_content_from_cache(),
+        data=get_content_from_cache(get_all_content),
     )
 
 

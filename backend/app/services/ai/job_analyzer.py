@@ -1,7 +1,7 @@
 from app.schemas.job import JobAnalysisBatch, JobAnalysisItem
 from app.schemas.requests.job import JobAnalysisRequest
 from app.core.logger import ServiceLogger
-from .gemini import gemini_generate_content
+from app.integrations.gemini.client import gemini_generate_content
 
 
 logger = ServiceLogger("job_analyzer")

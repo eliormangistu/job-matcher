@@ -16,7 +16,7 @@ from app.ingestion.mappers import (
     map_single,
     map_job,
 )
-from app.ingestion.fields import AirtableField
+from app.constants.airtable import AirtableField
 
 
 logger = ServiceLogger("ingestion")

@@ -2,7 +2,7 @@ from google.genai import types
 
 from app.schemas.cv import CvCandidateProfile
 from app.core.logger import ServiceLogger
-from .gemini import analyze_cv_with_gemini
+from app.services.ai.gemini import analyze_cv_with_gemini
 
 
 logger = ServiceLogger("cv_analyzer")

@@ -14,3 +14,4 @@ class ErrorMessage:
     INVALID_OR_EXPIRED_RESET_TOKEN = "Invalid or expired password reset link"
     GEMINI_REQUEST_FAILED = "Gemini request failed"
     ACCESS_TOKEN_EXPIRED = "Access token expired"
+    HIBP_SERVICE_UNAVAILABLE = "HIBP service is unavailable"

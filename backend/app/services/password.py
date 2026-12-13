@@ -8,24 +8,24 @@ from sqlalchemy.orm import Session
 from app.core.config import FRONTEND_URL
 from app.core.logger import ServiceLogger
 from app.core.security.password import hash_password
-from app.models.password_reset_token import PasswordResetToken
+from app.models.password import PasswordResetToken
 from app.repositories.user import get_by_email
 from app.repositories.user_auth import (
     get_by_user_id,
     add as add_user_auth,
 )
-from app.repositories.password_reset_token import (
+from app.repositories.password import (
     add,
     get_by_token_hash,
     delete_by_user_id,
 )
 from app.services.email import send_email
 from app.models.user_auth import UserAuth
+from app.constants.auth import (
+    TOKEN_EXPIRATION_MINUTES
+)
 
-
-logger = ServiceLogger("password_reset")
-
-TOKEN_EXPIRATION_MINUTES = 10
+logger = ServiceLogger("password")
 
 
 def hash_reset_token(token: str) -> str:
@@ -161,16 +161,21 @@ def reset_password(
         )
         return False
 
+    # Preserve user_id before deleting the reset token.
+    user_id = reset_token.user_id
+
     user_auth = get_by_user_id(
         db=db,
-        user_id=reset_token.user_id,
+        user_id=user_id,
     )
 
     try:
+        password_hash = hash_password(new_password)
+
         if user_auth is None:
             user_auth = UserAuth(
-                user_id=reset_token.user_id,
-                password_hash=hash_password(new_password),
+                user_id=user_id,
+                password_hash=password_hash,
             )
 
             add_user_auth(
@@ -178,11 +183,11 @@ def reset_password(
                 user_auth=user_auth,
             )
         else:
-            user_auth.password_hash = hash_password(new_password)
+            user_auth.password_hash = password_hash
 
         delete_by_user_id(
             db=db,
-            user_id=reset_token.user_id,
+            user_id=user_id,
         )
 
         db.commit()
@@ -193,14 +198,14 @@ def reset_password(
         logger.exception(
             "Password reset failed",
             action="reset_password",
-            user_id=reset_token.user_id,
+            user_id=user_id,
         )
         raise
 
     logger.info(
         "Password reset completed successfully",
         action="reset_password",
-        user_id=reset_token.user_id,
+        user_id=user_id,
     )
 
     return True

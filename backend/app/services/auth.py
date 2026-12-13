@@ -1,100 +1,83 @@
 import jwt
-from fastapi import Depends
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 
-from google.auth.transport import requests
-from google.oauth2 import id_token
-
-from app.core.config import CLIENT_ID, APP_ENV
-from app.core.exceptions import AuthenticationException
 from app.core import ErrorMessage
+from app.core.config import APP_ENV
+from app.core.exceptions import AuthenticationException
 from app.core.logger import ServiceLogger
-from app.db.session import get_db
 from app.core.security.token.jwt import decode_access_token
-from .user import get_or_create_user, get_current_user
-from app.core.security.cookies import get_access_token_cookie
+
+from app.integrations.google.client import verify_google_token
+from app.services.user import get_or_create_user, get_current_user
 
 logger = ServiceLogger("auth")
 
-security = HTTPBearer()
 
-
-def verify_google_token(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
-):
-    token = credentials.credentials
-
+def authenticate_google_user(token: str, db: Session):
     logger.info(
         "Google authentication started",
-        action="verify_google_token",
+        action="authenticate_google_user",
+        environment=APP_ENV,
     )
 
     try:
-        idinfo = id_token.verify_oauth2_token(
-            token,
-            requests.Request(),
-            CLIENT_ID,
-        )
-
-        logger.info(
-            "Google authentication successful",
-            action="verify_google_token",
-            user_id=idinfo.get("sub"),
-        )
+        idinfo = verify_google_token(token)
 
     except ValueError:
         logger.warning(
             "Invalid Google token",
-            action="verify_google_token",
+            action="authenticate_google_user",
         )
-
         raise AuthenticationException(ErrorMessage.INVALID_TOKEN)
 
-    return idinfo
-
-
-def verify_user(
-    credentials: HTTPAuthorizationCredentials = Depends(security),
-    db: Session = Depends(get_db),
-):
     logger.info(
-        "User authentication requested",
-        action="verify_user",
-        environment=APP_ENV,
+        "Google authentication successful",
+        action="authenticate_google_user",
+        user_id=idinfo.get("sub"),
     )
 
-    idinfo = verify_google_token(credentials)
-
-    user = get_or_create_user(
+    return get_or_create_user(
         db=db,
         google_id=idinfo["sub"],
         email=idinfo["email"],
         name=idinfo.get("name", ""),
     )
 
-    return user
 
-
-def verify_access_token(
-    access_token: str | None = Depends(get_access_token_cookie),
-    db: Session = Depends(get_db),
-):
-    if access_token is None:
-        raise AuthenticationException(ErrorMessage.INVALID_TOKEN)
+def authenticate_access_token(access_token: str, db: Session):
+    logger.info(
+        "Access token authentication started",
+        action="authenticate_access_token",
+    )
 
     try:
         user_id = decode_access_token(access_token)
 
     except jwt.ExpiredSignatureError:
+        logger.warning(
+            "Access token expired",
+            action="authenticate_access_token",
+        )
         raise AuthenticationException(ErrorMessage.ACCESS_TOKEN_EXPIRED)
 
     if user_id is None:
+        logger.warning(
+            "Invalid access token",
+            action="authenticate_access_token",
+        )
         raise AuthenticationException(ErrorMessage.INVALID_TOKEN)
 
-    user = get_current_user(db=db, user_id=user_id)
+    user = get_current_user(
+        db=db,
+        user_id=user_id,
+    )
 
     if user is None:
+        logger.warning(
+            "User not found for access token",
+            action="authenticate_access_token",
+            user_id=user_id,
+        )
         raise AuthenticationException(ErrorMessage.INVALID_TOKEN)
 
     return user

@@ -8,7 +8,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 import "@/styles/components/analytics/_market-insights.scss";
 import type { MarketInsightsData } from "@/types/analytics";
-import { formatContent } from "@/utils/helper";
+import { formatContent } from "@/utils/formatter";
 
 export default function MarketInsightsDashboard() {
   const [data, setData] = useState<MarketInsightsData | null>(null);
@@ -115,7 +115,7 @@ export default function MarketInsightsDashboard() {
             className={`analytics-toggle-button ${remoteOnly ? "is-active" : ""}`}
           >
             {remoteOnly
-              ? marketInsightsDashboardContent.remoteOnlyOn
+              ? "ON SITE"
               : marketInsightsDashboardContent.remoteOnly}
           </button>
         </div>

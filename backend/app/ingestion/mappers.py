@@ -1,7 +1,7 @@
 from typing import Any
 
 from app.schemas.responses.airtable import AirtableRow, AirtableColumn
-from app.ingestion.fields import AirtableField
+from app.constants.airtable import AirtableField
 from app.core.logger import ServiceLogger
 
 

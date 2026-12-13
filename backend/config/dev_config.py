@@ -1,6 +1,9 @@
 import os
 from urllib.parse import quote_plus
 
+#MAIN
+APP_TITLE = os.getenv("APP_TITLE", "JOB MATCHER")
+
 # DATABASE
 
 POSTGRES_USER = os.getenv("POSTGRES_USER")
