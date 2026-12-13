@@ -9,7 +9,7 @@ import { updateUserProfile, deleteUserAvatar } from "@/api/user";
 import { handleDialogKeyDown } from "@/utils/accessibility";
 
 import { Trash2 } from "lucide-react";
-import { Button, Card, Input } from "@/features/ui";
+import { Button, Card, Image, Input } from "@/features/ui";
 
 import "@/styles/features/profile/_profile-details.scss";
 
@@ -214,7 +214,13 @@ export default function ProfileDetails({
                 aria-label="Choose profile picture"
               >
                 {currentAvatar ? (
-                  <img src={currentAvatar} alt="" />
+                  <Image
+                    src={currentAvatar}
+                    alt=""
+                    width={128}
+                    height={128}
+                    className="ui-image--avatar"
+                  />
                 ) : (
                   <span className="profile-avatar-placeholder">
                     {name.charAt(0).toUpperCase() || "?"}

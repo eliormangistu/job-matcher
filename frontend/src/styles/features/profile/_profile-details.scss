@@ -82,8 +82,8 @@
 
 .profile-avatar-wrapper {
   position: relative;
-  width: 7rem;
-  height: 7rem;
+  width: 8rem;
+  height: 8rem;
 }
 
 .profile-avatar {
@@ -98,12 +98,6 @@
   border: var(--border-thick);
   border-radius: 50%;
   cursor: pointer;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 }
 
 .profile-avatar-placeholder {
@@ -134,17 +128,6 @@
 
 .profile-avatar-input {
   display: none;
-}
-
-.profile-avatar{
-  height: 8rem;
-  width: 8rem;
-
-  img {
-  border-radius: 50%;
-    height: 100%;
-    width: 100%;
-  }
 }
 
 .profile-details-label {

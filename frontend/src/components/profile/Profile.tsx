@@ -14,7 +14,7 @@ import { CVResponse } from "@/types/cv";
 
 import { deleteAccount } from "@/api/auth";
 import { getCV, getCVMatches } from "@/api/cv";
-import { Button, Card, Modal } from "@/features/ui";
+import { Button, Card, Image, Modal } from "@/features/ui";
 
 import "@/styles/features/profile/_profile.scss";
 
@@ -81,7 +81,13 @@ export default function Profile() {
 
           <div className="profile-account-avatar">
             {user?.avatar_url ? (
-              <img src={user.avatar_url} alt="Profile picture" />
+              <Image
+                src={user.avatar_url}
+                alt="Profile picture"
+                width={88}
+                height={88}
+                className="ui-image--avatar"
+              />
             ) : (
               <span>{user?.name?.charAt(0).toUpperCase() || "?"}</span>
             )}
