@@ -101,12 +101,12 @@ valid Contentful configuration and network access may be required even when
 working on another API area. Do not use production credentials for local
 development or tests.
 
-## Daily Airtable job sync
+## Hourly Airtable job sync
 
-The `Daily Airtable jobs sync` GitHub Actions workflow runs the existing
-`scripts.sync_jobs` entrypoint daily at 05:00 UTC. It can also be started
-manually from the Actions tab. The job syncs Airtable jobs into PostgreSQL and
-refreshes CV matches; it does not run database migrations.
+The `Hourly Airtable jobs sync` GitHub Actions workflow runs the existing
+`scripts.sync_jobs` entrypoint at the start of every hour (UTC). It can also be
+started manually from the Actions tab. The job syncs Airtable jobs into
+PostgreSQL and refreshes CV matches; it does not run database migrations.
 
 Before enabling it, add these Actions secrets in the repository's
 **Settings > Secrets and variables > Actions**:
@@ -125,6 +125,11 @@ reachability before starting the sync. Airtable data is read from the existing
 public shared view, so no Airtable API key is needed. Redis cache invalidation
 is best effort; a sync failure, including a failed CV match refresh, fails the
 Actions run.
+
+The production config reads `DATABASE_URL` from the process environment.
+`APP_ENV=prod` selects that config, but GitHub Actions does not inherit
+environment variables or secrets from Render; provide the external URL as the
+`DATABASE_URL` Actions secret.
 
 ## API areas
 

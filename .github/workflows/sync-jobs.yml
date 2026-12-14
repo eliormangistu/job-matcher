@@ -1,15 +1,15 @@
-name: Daily Airtable jobs sync
+name: Hourly Airtable jobs sync
 
 on:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: daily-airtable-jobs-sync
+  group: hourly-airtable-jobs-sync
   cancel-in-progress: false
 
 jobs:
