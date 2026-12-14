@@ -15,3 +15,4 @@ class ErrorMessage:
     GEMINI_REQUEST_FAILED = "Gemini request failed"
     ACCESS_TOKEN_EXPIRED = "Access token expired"
     HIBP_SERVICE_UNAVAILABLE = "HIBP service is unavailable"
+    COMPROMISED_PASSWORD = "This password has appeared in a data breach. Please choose another password."

@@ -20,12 +20,13 @@ from app.schemas.requests.auth import (
 )
 from app.schemas.responses.auth import AuthDataResponse
 from app.schemas.responses.base import BaseResponse
+from app.models.user import User
 from ..dependencies.auth import verify_access_token, verify_google_token
 from app.services.password import (
     request_password_reset,
     reset_password,
 )
-from app.services.user import delete_user, get_or_create_user, login_user, register_user
+from app.services.user import delete_user, login_user, register_user
 
 router = APIRouter(
     prefix="/auth",
@@ -36,39 +37,19 @@ router = APIRouter(
 @router.post("/google_login")
 def google_login(
     response: Response,
-    idinfo=Depends(verify_google_token),
-    db: Session = Depends(get_db),
+    user: User = Depends(verify_google_token),
 ):
-    user = get_or_create_user(
-        db=db,
-        google_id=idinfo["sub"],
-        email=idinfo["email"],
-        name=idinfo.get("name", ""),
-    )
-
-    access_token = create_access_token(
-        user_id=user.id,
-    )
-
+    access_token = create_access_token(user_id=user.id)
     csrf_token = generate_csrf_token()
 
-    set_access_token_cookie(
-        response=response,
-        access_token=access_token,
-    )
-
-    set_csrf_token_cookie(
-        response=response,
-        csrf_token=csrf_token,
-    )
+    set_access_token_cookie(response=response, access_token=access_token)
+    set_csrf_token_cookie(response=response, csrf_token=csrf_token)
 
     return BaseResponse[AuthDataResponse](
         True,
         StatusCode.OK,
         SuccessMessage.LOGIN_SUCCESSFUL,
-        AuthDataResponse(
-            token_type="bearer",
-        ),
+        AuthDataResponse(token_type="bearer"),
     )
 
 

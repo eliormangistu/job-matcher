@@ -37,10 +37,11 @@ def authenticate_google_user(token: str, db: Session):
     )
 
     return get_or_create_user(
-        db=db,
-        google_id=idinfo["sub"],
-        email=idinfo["email"],
-        name=idinfo.get("name", ""),
+      db=db,
+      google_id=idinfo["sub"],
+      email=idinfo["email"],
+      name=idinfo.get("name", ""),
+      email_verified=idinfo.get("email_verified") is True,
     )
 
 

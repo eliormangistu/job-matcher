@@ -26,6 +26,8 @@ from app.core.exceptions import (
     InvalidUserNameException,
 )
 from app.repositories.user_auth import get_by_user_id
+from app.services.password import verify_password_security
+from app.core.error_messages import ErrorMessage
 
 logger = ServiceLogger("user_service")
 
@@ -35,6 +37,7 @@ def get_or_create_user(
     google_id: str,
     email: str,
     name: str,
+    email_verified: bool,
 ) -> User:
     logger.info(
         "Getting or creating user",
@@ -42,6 +45,7 @@ def get_or_create_user(
         google_id=google_id,
     )
 
+    # Check whether this Google account is already linked.
     user = get_by_google_id(
         db=db,
         google_id=google_id,
@@ -49,12 +53,38 @@ def get_or_create_user(
 
     if user:
         logger.info(
-            "Existing user found",
+            "Existing Google user found",
             action="get_or_create_user",
             user_id=user.id,
         )
         return user
 
+    # Check whether a user with this email already exists.
+    user = get_by_email(
+        db=db,
+        email=email,
+    )
+
+    if user:
+        if not email_verified:
+            raise AuthenticationException(ErrorMessage.INVALID_TOKEN)
+
+        if user.google_id and user.google_id != google_id:
+            raise AuthenticationException(ErrorMessage.INVALID_TOKEN)
+
+        user.google_id = google_id
+        db.commit()
+        db.refresh(user)
+
+        logger.info(
+            "Google account linked to existing user",
+            action="get_or_create_user",
+            user_id=user.id,
+        )
+
+        return user
+
+    # Create a new user if no matching account exists.
     user = User(
         google_id=google_id,
         email=email,
@@ -106,6 +136,7 @@ def register_user(
     name: str,
     password: str,
 ) -> User:
+    verify_password_security(password)
     logger.info(
         "Registering new user",
         action="register_user",

@@ -199,3 +199,7 @@ ALLOWED_AVATAR_CONTENT_TYPES = {
     "image/png",
     "image/webp",
 }
+
+#HIBP
+
+HIBP_URL=os.getenv("HIBP_URL","https://api.pwnedpasswords.com/range/")

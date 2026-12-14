@@ -64,3 +64,7 @@ class CloudinaryException(ExternalServiceException):
 
 class HIBPUnavailableException(ExternalServiceException):
     default_message = ErrorMessage.HIBP_SERVICE_UNAVAILABLE
+
+class CompromisedPasswordException(AppException):
+    status_code = StatusCode.BAD_REQUEST
+    default_message = ErrorMessage.COMPROMISED_PASSWORD 
