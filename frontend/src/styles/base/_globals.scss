@@ -3,13 +3,11 @@
   isolation: isolate;
 
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
 
   display: flex;
   flex-direction: column;
-
-  overflow: hidden;
 
   background:
     radial-gradient(ellipse at 12% 8%, var(--color-ai-soft), transparent 32%),
@@ -42,9 +40,6 @@
 
 .app-content {
   flex: 1;
-  min-height: 0;
 
   display: flex;
-
-  overflow: auto;
 }
