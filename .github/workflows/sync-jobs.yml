@@ -1,0 +1,53 @@
+name: Daily Airtable jobs sync
+
+on:
+  schedule:
+    - cron: "0 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-airtable-jobs-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_ENV: prod
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      REDIS_URL: ${{ secrets.REDIS_URL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      JWT_SECRET_KEY: ${{ secrets.SYNC_JWT_SECRET_KEY }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: python -m pip install -r requirements.txt
+
+      - name: Check PostgreSQL connectivity
+        working-directory: backend
+        run: |
+          python - <<'PY'
+          from sqlalchemy import text
+
+          from app.db.session import engine
+
+          with engine.connect() as connection:
+              connection.execute(text("SELECT 1"))
+          PY
+
+      - name: Sync Airtable jobs
+        working-directory: backend
+        run: python -u -m scripts.sync_jobs
