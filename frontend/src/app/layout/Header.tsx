@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { Moon, Sun } from "lucide-react";
 
 import { routes } from "@/routes/routes";
 import { useAuth } from "@/context/AuthContext";
@@ -11,6 +12,7 @@ import { useRouter } from "next/navigation";
 
 import DesktopNav from "@/components/navigation/DesktopNav";
 import MobileNav from "@/components/navigation/MobileNav";
+import { Button } from "@/features/ui";
 
 import "@/styles/layout/_header.scss";
 
@@ -25,6 +27,16 @@ export default function Header() {
   const { content, loading } = useContent();
 
   useEffect(() => {
+    const savedTheme = window.localStorage.getItem("job-matcher-theme");
+    const initialTheme =
+      savedTheme === "light" || savedTheme === "dark"
+        ? savedTheme
+        : window.matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+
+    document.documentElement.dataset.theme = initialTheme;
+
     function handleDocumentClick(event: MouseEvent) {
       const target = event.target as Node;
 
@@ -68,6 +80,15 @@ export default function Header() {
     router.push(routes.login);
   }
 
+  function toggleTheme() {
+    const currentTheme =
+      document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("job-matcher-theme", nextTheme);
+  }
+
   return (
     <header className="site-header">
       <Link href={routes.home} className="logo">
@@ -84,6 +105,18 @@ export default function Header() {
         onLogout={handleLogout}
         userMenuRef={userMenuRef}
       />
+
+      <Button
+        type="button"
+        className="theme-toggle"
+        onClick={toggleTheme}
+        aria-label="Toggle between dark and light mode"
+        title="Toggle between dark and light mode"
+      >
+        <Sun size={17} aria-hidden="true" />
+        <span aria-hidden="true">/</span>
+        <Moon size={17} aria-hidden="true" />
+      </Button>
 
       <MobileNav
         header={header}

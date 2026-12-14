@@ -7,7 +7,7 @@
 
   padding: 1.25rem;
 
-  background: var(--color-cream);
+  background: transparent;
 }
 
 .register-card {
@@ -16,6 +16,8 @@
   height: fit-content;
 
   padding: var(--space-xl);
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
 }
 
 .register-card h1 {

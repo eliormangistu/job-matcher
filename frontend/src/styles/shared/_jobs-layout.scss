@@ -37,12 +37,15 @@
 
   padding: var(--space-lg);
 
-  background: var(--color-mustard);
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--color-ai-soft), transparent 36%),
+    var(--color-surface);
 
-  border: var(--border-thick);
+  border: var(--border-thin);
   border-radius: var(--radius-large);
 
   box-shadow: var(--shadow-retro);
+  backdrop-filter: blur(16px);
 
   overflow: hidden;
 }
@@ -75,20 +78,20 @@
   overflow-x: hidden;
 
   scrollbar-width: thin;
-  scrollbar-color: var(--color-brown) var(--color-cream);
+  scrollbar-color: var(--color-ai) transparent;
 
   &::-webkit-scrollbar {
     width: 0.875rem;
   }
 
   &::-webkit-scrollbar-track {
-    background: var(--color-cream);
-    border-left: var(--border-thick);
+    background: rgba(48, 37, 34, 0.06);
+    border-left: var(--border-thin);
   }
 
   &::-webkit-scrollbar-thumb {
-    background: var(--color-brown);
-    border: 0.1875rem solid var(--color-cream);
+    background: var(--color-ai);
+    border: 0.1875rem solid transparent;
     border-radius: 0.625rem;
 
     &:hover {
@@ -125,7 +128,7 @@
     text-transform: uppercase;
 
     &:hover:not(:disabled) {
-      color: var(--color-cream);
+      color: var(--color-on-accent);
       background: var(--color-orange);
     }
 

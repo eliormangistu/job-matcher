@@ -7,7 +7,7 @@
 
   padding: 2.5rem 1.5rem;
 
-  background: var(--color-cream);
+  background: transparent;
 }
 
 .error-page-card {
@@ -21,5 +21,13 @@
 
   text-align: center;
 
-  box-shadow: 0.875rem 0.875rem 0 var(--color-brown);
+  padding: var(--space-2xl);
+
+  background:
+    radial-gradient(ellipse at 100% 0%, var(--color-orange-soft), transparent 42%),
+    var(--color-surface);
+  border: var(--border-thin);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-retro);
+  backdrop-filter: blur(18px);
 }

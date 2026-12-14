@@ -7,7 +7,7 @@
 
   padding: 2.5rem 1.25rem;
 
-  background: var(--color-cream);
+  background: transparent;
 }
 
 .login-card {
@@ -16,6 +16,8 @@
   height: fit-content;
 
   padding: var(--space-xl);
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
 }
 
 .login-card h1 {

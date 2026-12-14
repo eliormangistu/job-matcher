@@ -1,8 +1,10 @@
 .ui-card {
   color: var(--color-brown);
-  background: var(--color-cream);
-  border: var(--border-thick);
+  background: var(--color-surface);
+  border: var(--border-thin);
   border-radius: var(--radius-large);
+  box-shadow: var(--shadow-small);
+  backdrop-filter: blur(18px);
 }
 
 .ui-card--square {
@@ -11,6 +13,7 @@
 
 .ui-card--retro {
   box-shadow: var(--shadow-retro);
+  border-color: rgba(217, 105, 63, 0.2);
 }
 
 .ui-image--avatar {
@@ -25,19 +28,23 @@
   padding: 0.6875rem 0.75rem;
 
   color: var(--color-brown);
-  background: #fffaf0;
+  background: var(--color-surface-solid);
 
-  border: var(--border-thick);
+  border: var(--border-thin);
   border-radius: var(--radius-small);
 
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 400;
   outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 
   &:focus {
-    border-color: var(--color-orange);
-    box-shadow: 0.1875rem 0.1875rem 0 var(--color-orange);
+    border-color: var(--color-ai);
+    box-shadow: 0 0 0 0.22rem rgba(92, 159, 150, 0.18);
   }
 
   &:disabled {
@@ -55,15 +62,18 @@
 }
 
 .ui-button {
-  border: var(--border-thick);
+  border: var(--border-thin);
   border-radius: var(--radius-small);
   font-family: var(--font-display);
   font-weight: bold;
   cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 
   &:focus-visible {
-    outline: 0.125rem solid var(--color-orange);
-    outline-offset: 0.125rem;
+    outline-color: var(--color-ai);
   }
 }
 
@@ -74,23 +84,25 @@
   padding: 0.75rem;
 
   color: var(--color-light-cream);
-  background: var(--color-dark-orange);
+  background: linear-gradient(125deg, var(--color-dark-orange), var(--color-orange));
 
   font-size: 1.125rem;
 
-  box-shadow: var(--shadow-small);
+  box-shadow: 0 0.75rem 1.75rem rgba(157, 75, 49, 0.22);
 
   transition:
     transform 0.15s ease,
-    box-shadow 0.15s ease;
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
 
   &:hover:not(:disabled) {
-    transform: translate(0.125rem, 0.125rem);
-    box-shadow: 0.125rem 0.125rem 0 var(--color-brown);
+    transform: translateY(-0.125rem);
+    box-shadow: 0 1rem 2rem rgba(157, 75, 49, 0.28);
+    filter: saturate(1.08);
   }
 
   &:active:not(:disabled) {
-    transform: translate(0.25rem, 0.25rem);
+    transform: translateY(0);
     box-shadow: none;
   }
 

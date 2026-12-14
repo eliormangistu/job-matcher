@@ -10,10 +10,16 @@
 }
 
 .profile-header {
+  position: relative;
+  overflow: hidden;
+
   width: min(68.75rem, 100%);
 
   margin: 0 auto var(--space-xl);
   padding: var(--space-xl);
+  background:
+    radial-gradient(ellipse at 92% 8%, var(--color-ai-soft), transparent 38%),
+    var(--color-surface);
 
   h1 {
     margin: 0;
@@ -26,7 +32,7 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
 
-    text-shadow: 0.25rem 0.25rem 0 var(--color-mustard);
+    text-shadow: 0 0.75rem 1.5rem rgba(217, 105, 63, 0.12);
   }
 }
 
@@ -70,7 +76,7 @@
 .profile-card {
   padding: var(--space-xl);
 
-  background: #fffaf0;
+  background: var(--color-surface-solid);
 
   box-shadow: var(--shadow-small);
 
@@ -167,7 +173,7 @@
 
   &:hover {
     background: var(--color-orange);
-    color: var(--color-cream);
+    color: var(--color-on-accent);
 
     transform: translate(0.125rem, 0.125rem);
 
@@ -234,7 +240,7 @@
 .profile-empty {
   padding: var(--space-2xl);
 
-  background: #fffaf0;
+  background: var(--color-surface-solid);
 
   box-shadow: var(--shadow-retro);
 
@@ -274,7 +280,7 @@
   margin: var(--space-2xl) auto var(--space-xl);
   padding: var(--space-lg);
 
-  background: #fffaf0;
+  background: var(--color-surface-solid);
 
   border: 0.125rem solid var(--color-orange);
   border-radius: var(--radius-large);
@@ -306,7 +312,7 @@
 
   padding: 0.625rem 1rem;
 
-  color: var(--color-cream);
+  color: var(--color-on-accent);
   background: var(--color-orange);
 
   border: var(--border-thick);
@@ -325,7 +331,7 @@
     background 0.15s ease;
 
   &:hover {
-    background: var(--color-brown);
+    background: var(--color-dark-orange);
 
     transform: translate(0.125rem, 0.125rem);
 

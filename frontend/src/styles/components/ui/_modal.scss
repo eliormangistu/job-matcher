@@ -11,7 +11,8 @@
   
     padding: var(--space-lg);
   
-    background: rgba(59, 41, 33, 0.65);
+    background: rgba(48, 37, 34, 0.46);
+    backdrop-filter: blur(10px);
   }
   
   .modal {
@@ -19,7 +20,11 @@
   
     padding: var(--space-xl);
   
-    box-shadow: 0.625rem 0.625rem 0 var(--color-brown);
+    background: var(--color-surface);
+    border: var(--border-thin);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-retro);
+    backdrop-filter: blur(18px);
   
     h2 {
       margin: 0;
@@ -76,11 +81,11 @@
   }
   
   .modal-confirm-button {
-    color: var(--color-cream);
+    color: var(--color-on-accent);
     background: var(--color-orange);
   
     &:hover {
-      background: var(--color-brown);
+      background: var(--color-dark-orange);
     }
   }
   

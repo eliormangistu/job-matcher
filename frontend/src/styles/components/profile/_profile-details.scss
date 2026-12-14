@@ -12,7 +12,8 @@
 
   padding: var(--space-lg);
 
-  background: rgba(59, 41, 33, 0.65);
+  background: rgba(48, 37, 34, 0.46);
+  backdrop-filter: blur(10px);
 }
 
 .profile-details-dialog {
@@ -24,7 +25,11 @@
 
   padding: var(--space-xl);
 
-  box-shadow: 0.625rem 0.625rem 0 var(--color-brown);
+  background: var(--color-surface);
+  border: var(--border-thin);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-retro);
+  backdrop-filter: blur(18px);
 
   h2 {
     margin: 0 2rem var(--space-xl) 0;
@@ -46,14 +51,14 @@
   height: 2rem;
 
   color: var(--color-brown);
-  background: var(--color-mustard);
+  background: linear-gradient(145deg, var(--color-mustard), var(--color-orange));
 
   font-size: 1.5rem;
   font-weight: 900;
   line-height: 1;
 
   &:hover {
-    color: var(--color-cream);
+    color: var(--color-on-accent);
     background: var(--color-orange);
   }
 
@@ -115,14 +120,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-cream);
+  color: var(--color-on-accent);
   background: var(--color-orange);
   border: var(--border-thick);
   border-radius: 50%;
   cursor: pointer;
 
   &:hover {
-    background: var(--color-brown);
+    background: var(--color-dark-orange);
   }
 }
 
@@ -195,11 +200,11 @@
 }
 
 .profile-details-save {
-  color: var(--color-cream);
+  color: var(--color-on-accent);
   background: var(--color-orange);
 
   &:hover:not(:disabled) {
-    background: var(--color-brown);
+    background: var(--color-dark-orange);
   }
 }
 

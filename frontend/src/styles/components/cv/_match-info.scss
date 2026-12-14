@@ -6,10 +6,10 @@
   margin-bottom: -0.5rem;
   padding: 0.65rem var(--space-md);
 
-  color: var(--color-cream);
-  background: var(--color-olive);
+  color: var(--color-light-cream);
+  background: linear-gradient(115deg, var(--color-olive), var(--color-ai));
 
-  border: var(--border-thick);
+  border: var(--border-thin);
   border-bottom: none;
   border-radius: var(--radius-large) var(--radius-large) 0 0;
 

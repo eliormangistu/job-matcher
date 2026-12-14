@@ -1,12 +1,12 @@
 .site-footer {
-  zoom: .80;
   padding: var(--space-md);
 
-  border-top: var(--border-thick);
+  border-top: 1px solid rgba(92, 159, 150, 0.34);
 
-  background: var(--color-brown);
-  color: var(--color-cream);
+  background: var(--color-footer-surface);
+  color: var(--color-footer-text);
 
+  backdrop-filter: blur(18px);
   text-align: center;
 
   p {
