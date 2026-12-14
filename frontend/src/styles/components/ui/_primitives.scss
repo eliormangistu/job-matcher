@@ -32,23 +32,12 @@
 
   font-family: var(--font-body);
   font-size: 1rem;
+  font-weight: 400;
   outline: none;
 
   &:focus {
     border-color: var(--color-orange);
     box-shadow: 0.1875rem 0.1875rem 0 var(--color-orange);
-  }
-}
-
-.ui-input--profile {
-  padding: 0.75rem;
-  font-family: inherit;
-  font-weight: 700;
-
-  &:focus {
-    outline: 0.125rem solid var(--color-orange);
-    outline-offset: 0.125rem;
-    box-shadow: none;
   }
 
   &:disabled {

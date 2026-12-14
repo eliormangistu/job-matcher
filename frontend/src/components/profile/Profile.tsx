@@ -16,8 +16,6 @@ import { deleteAccount } from "@/api/auth";
 import { getCV, getCVMatches } from "@/api/cv";
 import { Button, Card, Image, Modal } from "@/features/ui";
 
-import "@/styles/features/profile/_profile.scss";
-
 export default function Profile() {
   const { user, logout } = useAuth();
   const { content, loading: contentLoading } = useContent();

@@ -8,7 +8,7 @@ import { ModalProps } from "@/types/modal";
 import Button from "./Button";
 import Card from "./Card";
 
-import "@/styles/features/ui/_modal.scss";
+import "@/styles/components/ui/_modal.scss";
 
 export default function Modal({
   isOpen,

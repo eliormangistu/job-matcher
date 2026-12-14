@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
 import { handleDialogKeyDown } from "@/utils/accessibility";
 import { Button, Card } from "@/features/ui";
 
-import "@/styles/features/jobs/_job-details.scss";
+import "@/styles/components/job/_job-details.scss";
 
 export default function JobDetails({ job, onClose }: JobDetailsProps) {
   const { content, loading } = useContent();

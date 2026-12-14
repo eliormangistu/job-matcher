@@ -11,7 +11,7 @@ import { handleDialogKeyDown } from "@/utils/accessibility";
 import { Trash2 } from "lucide-react";
 import { Button, Card, Image, Input } from "@/features/ui";
 
-import "@/styles/features/profile/_profile-details.scss";
+import "@/styles/components/profile/_profile-details.scss";
 
 interface ProfileDetailsProps {
   isOpen: boolean;
@@ -256,7 +256,6 @@ export default function ProfileDetails({
             Name
             <Input
               id="profile-name"
-              variant="profile"
               type="text"
               value={name}
               onChange={(event) => {

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 import CVMatcher from "@/components/cv/CVMatcher";
-import "@/styles/features/cv/_cv-auth.scss";
+import "@/styles/components/cv/_cv-auth.scss";
 
 import { CVUploadData } from "@/types/cv";
 import CVUpload from "@/components/cv/CVUpload";

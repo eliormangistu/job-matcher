@@ -2,7 +2,7 @@ import { ErrorStateProps } from "@/types/base";
 import { CommonMessage } from "@/constants/messages";
 import { Button, Card } from "@/features/ui";
 
-import "@/styles/features/error/_error-state.scss";
+import "@/styles/components/error/_error-state.scss";
 
 export default function ErrorState({
   title,
