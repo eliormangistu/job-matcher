@@ -24,6 +24,8 @@ from app.models.user_auth import UserAuth
 from app.constants.auth import (
     TOKEN_EXPIRATION_MINUTES
 )
+from app.core.exceptions import CompromisedPasswordException
+from app.integrations.haveibeenpwned.client import HIBPClient
 
 logger = ServiceLogger("password")
 
@@ -168,6 +170,8 @@ def reset_password(
         db=db,
         user_id=user_id,
     )
+    
+    verify_password_security(new_password)
 
     try:
         password_hash = hash_password(new_password)
@@ -209,3 +213,9 @@ def reset_password(
     )
 
     return True
+
+
+def verify_password_security(password: str) -> None:
+    with HIBPClient() as hibp:
+        if hibp.is_password_pwned(password):
+            raise CompromisedPasswordException()
