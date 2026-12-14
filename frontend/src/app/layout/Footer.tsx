@@ -20,7 +20,6 @@ export default function Footer() {
       <p>
         {footer.copyright}
 
-        <Image src="/icon.svg" alt="icon" width={24} height={24} />
       </p>
     </footer>
   );

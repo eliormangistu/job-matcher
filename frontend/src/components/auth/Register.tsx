@@ -15,19 +15,11 @@ import GoogleLoginButton from "@/components/auth/GoogleLoginButton";
 import { useAuth } from "@/context/AuthContext";
 
 import { useContent } from "@/hooks/content";
+import { Button, Card, Input } from "@/features/ui";
 
 import PasswordRequirements from "@/components/auth/PasswordRequirements";
-
-import {
-  isPasswordValid,
-} from "@/validations/password";
-
-import {
-  MIN_PASSWORD_LENGTH,
-  MAX_PASSWORD_LENGTH
-} from "@/constants/password"
-
-import "@/styles/pages/_register.scss";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@/constants/password";
+import { isPasswordValid } from "@/validations/password";
 
 export default function Register() {
   const router = useRouter();
@@ -84,13 +76,13 @@ export default function Register() {
 
   return (
     <main className="register-page">
-      <section className="register-card">
+      <Card as="section" className="register-card" variant="retro">
         <h1>{registerContent.title}</h1>
 
         <form onSubmit={handleSubmit} className="register-form">
           <label htmlFor="name">{registerContent.nameLabel}</label>
 
-          <input
+          <Input
             id="name"
             type="text"
             value={name}
@@ -101,7 +93,7 @@ export default function Register() {
 
           <label htmlFor="email">{registerContent.emailLabel}</label>
 
-          <input
+          <Input
             id="email"
             type="email"
             value={email}
@@ -112,7 +104,7 @@ export default function Register() {
 
           <label htmlFor="password">{registerContent.passwordLabel}</label>
 
-          <input
+          <Input
             id="password"
             type="password"
             value={password}
@@ -130,15 +122,15 @@ export default function Register() {
 
           {error && <p className="register-error">{error}</p>}
 
-          <button
+          <Button
             type="submit"
-            className="register-button"
+            variant="primary"
             disabled={loading || !passwordValid}
           >
             {loading
               ? registerContent.loadingText
               : registerContent.registerButton}
-          </button>
+          </Button>
         </form>
 
         <div className="register-divider">
@@ -154,7 +146,7 @@ export default function Register() {
         <Link href="/login" className="login-link">
           {registerContent.loginLink}
         </Link>
-      </section>
+      </Card>
     </main>
   );
 }

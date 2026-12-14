@@ -26,7 +26,7 @@ backend/
 │   ├── models/          SQLAlchemy models
 │   ├── repositories/    Database access
 │   ├── schemas/         Request and response schemas
-│   └── services/        Auth, CV, matching, analytics and integrations
+│   └── services/        Auth, CV, matching, insights and integrations
 ├── alembic/             Database migration environment and revisions
 ├── config/              dev, test and prod settings
 ├── data/                Mock and local data
@@ -138,7 +138,7 @@ environment variables or secrets from Render; provide the external URL as the
   password reset.
 - `/users`: authenticated user data.
 - `/cv`: CV upload and candidate/match data.
-- `/analytics`: public market insights and authenticated personal insights.
+- `/insights`: public market insights and authenticated personal insights.
 - `/content`: Contentful-backed page content and its webhook.
 
 Responses follow the shared `BaseResponse` contract. Cookie-authenticated

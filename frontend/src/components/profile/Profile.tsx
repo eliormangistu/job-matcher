@@ -5,8 +5,6 @@ import Link from "next/link";
 
 import CVMatcher from "@/components/cv/CVMatcher";
 import ProfileDetails from "@/components/profile/ProfileDetails";
-import Modal from "@/components/ui/Modal";
-
 import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 
@@ -16,8 +14,7 @@ import { CVResponse } from "@/types/cv";
 
 import { deleteAccount } from "@/api/auth";
 import { getCV, getCVMatches } from "@/api/cv";
-
-import "@/styles/pages/_profile.scss";
+import { Button, Card, Image, Modal } from "@/features/ui";
 
 export default function Profile() {
   const { user, logout } = useAuth();
@@ -61,7 +58,7 @@ export default function Profile() {
 
   return (
     <main className="profile-page">
-      <section className="profile-header">
+      <Card as="section" className="profile-header" variant="retro">
         <div>
           <p className="profile-eyebrow">{profile.profileEyebrow}</p>
 
@@ -72,17 +69,23 @@ export default function Profile() {
 
           <p className="profile-subtitle">{profile.subtitle}</p>
         </div>
-      </section>
+      </Card>
 
       <section className="profile-info">
-        <article className="profile-card">
+        <Card as="article" className="profile-card">
           <p className="profile-eyebrow">{profile.accountEyebrow}</p>
 
           <h2>{profile.yourDetailsTitle}</h2>
 
           <div className="profile-account-avatar">
             {user?.avatar_url ? (
-              <img src={user.avatar_url} alt="Profile picture" />
+              <Image
+                src={user.avatar_url}
+                alt="Profile picture"
+                width={88}
+                height={88}
+                className="ui-image--avatar"
+              />
             ) : (
               <span>{user?.name?.charAt(0).toUpperCase() || "?"}</span>
             )}
@@ -100,22 +103,22 @@ export default function Profile() {
             </div>
           </div>
 
-          <button
+          <Button
             type="button"
             className="profile-cv-button"
             onClick={() => setIsProfileDetailsOpen(true)}
           >
             Edit Profile
-          </button>
-        </article>
+          </Button>
+        </Card>
 
-        <article className="profile-card">
+        <Card as="article" className="profile-card">
           <p className="profile-eyebrow">{profile.cvEyebrow}</p>
 
           <h2>{profile.cvTitle}</h2>
 
-          {cv ? (
-            <section className=".profile-cv" aria-labelledby="profile-cv">
+          {cv && (cv.summary || cv.skills.length > 0) ? (
+            <section className="profile-cv" aria-label="CV summary and skills">
               {cv.summary && (
                 <div>
                   <h3>Summary</h3>
@@ -128,7 +131,8 @@ export default function Profile() {
                   <p>{cv.skills.join(" · ")}</p>
                 </div>
               )}
-            </section>) : ("")}
+            </section>
+          ) : null}
 
           <p className="profile-card-text">
             {cv ? cv.filename : profile.noCVText}
@@ -140,7 +144,7 @@ export default function Profile() {
           >
             {cv ? profile.updateCVButton : profile.uploadCVButton}
           </Link>
-        </article>
+        </Card>
       </section>
 
       <section className="profile-matches">
@@ -159,7 +163,7 @@ export default function Profile() {
         {matches.length > 0 ? (
           <CVMatcher matches={matches} />
         ) : (
-          <div className="profile-empty">
+          <Card className="profile-empty">
             <h3>{profile.noMatchesTitle}</h3>
 
             <p>{profile.noMatchesText}</p>
@@ -167,7 +171,7 @@ export default function Profile() {
             <Link href={routes.cv} className="profile-cv-button">
               {profile.uploadCVButton}
             </Link>
-          </div>
+          </Card>
         )}
       </section>
 
@@ -180,13 +184,13 @@ export default function Profile() {
           <p>{profile.deleteAccountMessage}</p>
         </div>
 
-        <button
+        <Button
           type="button"
           className="profile-delete-button"
           onClick={() => setIsDeleteModalOpen(true)}
         >
           {profile.deleteAccountButton}
-        </button>
+        </Button>
       </section>
 
       <Modal

@@ -4,13 +4,9 @@
   margin-bottom: var(--space-md);
   padding: var(--space-lg);
 
-  color: var(--color-brown);
-  background: var(--color-cream);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
-
-  box-shadow: 0.25rem 0.25rem 0 var(--color-brown);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-small);
+  backdrop-filter: blur(14px);
 
   text-align: left;
 
@@ -19,8 +15,8 @@
     box-shadow 0.15s ease;
 
   &:hover {
-    transform: translate(-0.1875rem, -0.1875rem);
-    box-shadow: 0.4375rem 0.4375rem 0 var(--color-brown);
+    transform: translateY(-0.2rem);
+    box-shadow: var(--shadow-ai);
   }
 
   &:last-child {
@@ -66,9 +62,6 @@
 
   color: var(--color-light-cream);
   background: var(--color-dark-orange);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-small);
 
   font-weight: 900;
   text-transform: uppercase;

@@ -9,8 +9,6 @@ import { MatchResultsProps } from "@/types/match";
 import MatchList from "@/components/matches/MatchList";
 import JobDetails from "@/components/jobs/JobDetails";
 
-import "@/styles/shared/_jobs-layout.scss";
-
 export default function MatchResults({ matches }: MatchResultsProps) {
   const [selectedJob, setSelectedJob] = useState<
     MatchResultsProps["matches"][number]["job"] | null

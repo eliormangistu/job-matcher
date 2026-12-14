@@ -9,15 +9,15 @@ from app.core.security.cookies import get_access_token_cookie
 from app.core.security.token.jwt import decode_access_token
 from app.db.session import get_db
 from app.schemas import BaseResponse
-from app.schemas.responses.analytics import MarketInsightsResponse
-from app.services.analytics.analytics import build_market_insights
+from app.schemas.responses.insights import MarketInsightsResponse
+from app.services.insights.insights import build_market_insights
 from app.services.user import get_current_user
 
-logger = ServiceLogger("analytics")
+logger = ServiceLogger("insights")
 
 router = APIRouter(
-    prefix="/analytics",
-    tags=["analytics"],
+    prefix="/insights",
+    tags=["insights"],
 )
 
 
@@ -51,6 +51,6 @@ def get_market_insights(
     return BaseResponse(
         success=True,
         status_code=StatusCode.OK,
-        message=SuccessMessage.ANALYTICS,
+        message=SuccessMessage.INSIGHTS,
         data=insights,
     )

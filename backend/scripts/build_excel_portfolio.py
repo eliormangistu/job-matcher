@@ -81,7 +81,7 @@ def _load_jobs_df(
 
 def build_portfolio_excel(
     table_name: str = "jobs",
-    output_path: str = "reports/analytics/jobs_analyst_portfolio.xlsx",
+    output_path: str = "reports/insights/jobs_analyst_portfolio.xlsx",
 ):
     df = _load_jobs_df(table_name=table_name)
     total_jobs = len(df)
@@ -213,7 +213,7 @@ def build_portfolio_excel(
 
         n_rows = len(cleaned_df) + 1
 
-        summary_ws["A1"] = "AI Job Matcher — Job Market Analytics"
+        summary_ws["A1"] = "AI Job Matcher — Job Market Insights"
         summary_ws["A1"].font = Font(size=15, bold=True, color="1F4E78")
 
         # KPI block (B3 = Total Jobs)

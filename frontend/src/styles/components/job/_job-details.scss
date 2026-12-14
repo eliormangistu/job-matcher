@@ -7,7 +7,8 @@
   align-items: center;
   justify-content: center;
 
-  background: rgba(59, 41, 33, 0.7);
+  background: rgba(48, 37, 34, 0.46);
+  backdrop-filter: blur(10px);
 }
 
 .job-details {
@@ -18,13 +19,7 @@
 
   padding: var(--space-xl);
 
-  color: var(--color-brown);
-  background: var(--color-cream);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-large);
-
-  box-shadow: 0.625rem 0.625rem 0 var(--color-brown);
+  box-shadow: var(--shadow-retro);
 
   overflow-y: auto;
 }
@@ -46,7 +41,7 @@
   border: var(--border-thin);
   border-radius: var(--radius-small);
 
-  background: var(--color-cream);
+  background: var(--color-surface-solid);
   color: var(--color-brown);
 
   font-family: var(--font-display);
@@ -65,19 +60,19 @@
     box-shadow 0.2s ease;
 
   &:hover {
-    background: var(--color-mustard);
+    background: var(--color-ai-soft);
     color: var(--color-brown);
-    transform: translate(0.125rem, 0.125rem);
-    box-shadow: 0.125rem 0.125rem 0 var(--color-brown);
+    transform: translateY(-0.1rem);
+    box-shadow: var(--shadow-small);
   }
 
   &:focus-visible {
-    outline: 0.1875rem solid var(--color-orange);
+    outline: 0.1875rem solid var(--color-ai);
     outline-offset: 0.125rem;
   }
 
   &:active {
-    transform: translate(0.1875rem, 0.1875rem);
+    transform: translateY(0);
     box-shadow: none;
   }
 }
@@ -88,10 +83,10 @@
   margin-top: var(--space-lg);
   padding: 0.75rem 1.25rem;
 
-  color: var(--color-cream);
-  background: var(--color-orange);
+  color: var(--color-light-cream);
+  background: linear-gradient(125deg, var(--color-dark-orange), var(--color-orange));
 
-  border: 0.1875rem solid var(--color-brown);
+  border: var(--border-thin);
   border-radius: var(--radius-small);
 
   font-family: var(--font-display);
@@ -100,7 +95,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 
-  box-shadow: 0.25rem 0.25rem 0 var(--color-brown);
+  box-shadow: 0 0.625rem 1.5rem rgba(157, 75, 49, 0.2);
 
   transition:
     transform 0.12s ease,
@@ -108,15 +103,14 @@
     background 0.12s ease;
 
   &:hover {
-    background: var(--color-olive);
+    background: linear-gradient(125deg, var(--color-olive), var(--color-ai));
 
-    transform: translate(0.125rem, 0.125rem);
-
-    box-shadow: 0.125rem 0.125rem 0 var(--color-brown);
+    transform: translateY(-0.1rem);
+    box-shadow: 0 0.875rem 1.75rem rgba(92, 159, 150, 0.22);
   }
 
   &:active {
-    transform: translate(0.25rem, 0.25rem);
+    transform: translateY(0);
     box-shadow: none;
   }
 }

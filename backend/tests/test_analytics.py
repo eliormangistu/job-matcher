@@ -27,7 +27,7 @@ def test_market_insights_is_public_without_personal_data(client, db):
     )
     db.commit()
 
-    response = client.get("/analytics/market_insights")
+    response = client.get("/insights/market_insights")
 
     assert response.status_code == 200
     assert response.json()["data"]["kpis"]["total_jobs"] == 1
@@ -75,7 +75,7 @@ def test_market_insights_uses_cookie_user_not_query_user_id(client, db):
     )
 
     response = client.get(
-        "/analytics/market_insights",
+        "/insights/market_insights",
         params={"user_id": user_b.id},
     )
 

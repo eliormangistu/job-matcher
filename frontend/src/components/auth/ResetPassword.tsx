@@ -8,13 +8,11 @@ import { resetPassword } from "@/api/auth";
 import { routes } from "@/routes/routes";
 import { ErrorMessage } from "@/constants/messages";
 import { ApiError } from "@/lib/api-error";
+import { Button, Card, Input } from "@/features/ui";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@/constants/password";
 import { isPasswordValid } from "@/validations/password";
-
 import PasswordRequirements from "@/components/auth/PasswordRequirements";
-
 import { useContent } from "@/hooks/content";
-
-import "@/styles/pages/_register.scss";
 
 export default function ResetPassword() {
   const router = useRouter();
@@ -74,20 +72,20 @@ export default function ResetPassword() {
 
   return (
     <main className="register-page">
-      <section className="register-card">
+      <Card as="section" className="register-card" variant="retro">
         <h1>Reset Password</h1>
 
         {success ? (
           <>
             <p className="reset-message">{successMessage}</p>
 
-            <button
+            <Button
               type="button"
-              className="register-button"
+              variant="primary"
               onClick={() => router.push(routes.login)}
             >
               Back to login
-            </button>
+            </Button>
           </>
         ) : (
           <>
@@ -98,7 +96,7 @@ export default function ResetPassword() {
             <form onSubmit={handleSubmit} className="register-form">
               <label htmlFor="password">New password</label>
 
-              <input
+              <Input
                 id="password"
                 type="password"
                 value={password}
@@ -107,7 +105,8 @@ export default function ResetPassword() {
                   setError("");
                 }}
                 required
-                maxLength={128}
+                minLength={MIN_PASSWORD_LENGTH}
+                maxLength={MAX_PASSWORD_LENGTH}
                 autoComplete="new-password"
               />
 
@@ -117,7 +116,7 @@ export default function ResetPassword() {
                 Confirm new password
               </label>
 
-              <input
+              <Input
                 id="confirmPassword"
                 type="password"
                 value={confirmPassword}
@@ -126,7 +125,8 @@ export default function ResetPassword() {
                   setError("");
                 }}
                 required
-                maxLength={128}
+                minLength={MIN_PASSWORD_LENGTH}
+                maxLength={MAX_PASSWORD_LENGTH}
                 autoComplete="new-password"
               />
 
@@ -144,9 +144,9 @@ export default function ResetPassword() {
 
               {error && <p className="register-error">{error}</p>}
 
-              <button
+              <Button
                 type="submit"
-                className="register-button"
+                variant="primary"
                 disabled={
                   loading ||
                   !token ||
@@ -155,7 +155,7 @@ export default function ResetPassword() {
                 }
               >
                 {loading ? "Updating..." : "Update password"}
-              </button>
+              </Button>
             </form>
 
             <Link
@@ -166,7 +166,7 @@ export default function ResetPassword() {
             </Link>
           </>
         )}
-      </section>
+      </Card>
     </main>
   );
 }

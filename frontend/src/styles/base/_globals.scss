@@ -1,19 +1,45 @@
 .app-layout {
+  position: relative;
+  isolation: isolate;
+
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
 
   display: flex;
   flex-direction: column;
 
-  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 8%, var(--color-ai-soft), transparent 32%),
+    radial-gradient(
+      ellipse at 88% 18%,
+      var(--color-orange-soft),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      var(--color-background-start) 0%,
+      var(--color-cream) 55%,
+      var(--color-background-end) 100%
+    );
+
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background-image:
+      linear-gradient(var(--color-grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid-line) 1px, transparent 1px);
+    background-size: 2.75rem 2.75rem;
+    content: "";
+    mask-image: radial-gradient(ellipse at center, #000 0%, transparent 82%);
+    pointer-events: none;
+  }
 }
 
 .app-content {
-  zoom: .80;
   flex: 1;
-  min-height: 0;
 
   display: flex;
-
-  overflow: hidden;
 }

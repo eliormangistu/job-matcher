@@ -11,8 +11,7 @@ import { routes } from "@/routes/routes";
 import { useContent } from "@/hooks/content";
 import { ApiError } from "@/lib/api-error";
 import { ErrorMessage } from "@/constants/messages";
-
-import "@/styles/pages/_login.scss";
+import { Button, Card, Input } from "@/features/ui";
 
 export default function Login() {
   const router = useRouter();
@@ -68,13 +67,13 @@ export default function Login() {
 
   return (
     <main className="login-page">
-      <section className="login-card">
+      <Card as="section" className="login-card" variant="retro">
         <h1>{loginContent.title}</h1>
 
         <form onSubmit={handleSubmit} className="login-form">
           <label htmlFor="email">{loginContent.emailLabel}</label>
 
-          <input
+          <Input
             id="email"
             type="email"
             value={email}
@@ -85,7 +84,7 @@ export default function Login() {
 
           <label htmlFor="password">{loginContent.passwordLabel}</label>
 
-          <input
+          <Input
             id="password"
             type="password"
             value={password}
@@ -100,9 +99,9 @@ export default function Login() {
             <Link href={routes.forgotPassword}>Forgot password?</Link>
           </div>
 
-          <button type="submit" className="login-button" disabled={loading}>
+          <Button type="submit" variant="primary" disabled={loading}>
             {loading ? loginContent.loadingText : loginContent.loginButton}
-          </button>
+          </Button>
         </form>
 
         <div className="login-divider">
@@ -118,7 +117,7 @@ export default function Login() {
         <Link href="/register" className="register-link">
           {loginContent.registerLink}
         </Link>
-      </section>
+      </Card>
     </main>
   );
 }

@@ -1,11 +1,27 @@
 body {
-    background: var(--color-background);
-    color: var(--color-text);
-    font-family: var(--font-body);
-  }
-  
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-  }
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+::selection {
+  color: var(--color-brown);
+  background: var(--color-ai-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ai);
+  outline-offset: 3px;
+}

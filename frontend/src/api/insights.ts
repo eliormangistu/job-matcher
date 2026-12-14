@@ -1,7 +1,7 @@
 import { apiClient } from "./api-client";
 
 import { BaseResponse } from "@/types/base";
-import { MarketInsightsData } from "@/types/analytics";
+import { MarketInsightsData } from "@/types/insight";
 
 interface FetchMarketInsightsParams {
   field?: string | null;
@@ -24,8 +24,8 @@ export function getMarketInsights({
 
   const queryString = params.toString();
   const endpoint = queryString
-    ? `/analytics/market_insights?${queryString}`
-    : "/analytics/market_insights";
+    ? `/insights/market_insights?${queryString}`
+    : "/insights/market_insights";
 
   return apiClient<BaseResponse<MarketInsightsData>>(endpoint);
 }

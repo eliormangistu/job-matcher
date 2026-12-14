@@ -5,6 +5,8 @@ import { useEffect } from "react";
 import { handleEscape } from "@/utils/accessibility";
 
 import { ModalProps } from "@/types/modal";
+import Button from "./Button";
+import Card from "./Card";
 
 import "@/styles/components/ui/_modal.scss";
 
@@ -48,7 +50,8 @@ export default function Modal({
         }
       }}
     >
-      <section
+      <Card
+        as="section"
         className="modal"
         role="dialog"
         aria-modal="true"
@@ -61,25 +64,25 @@ export default function Modal({
         {children}
 
         <div className="modal-actions">
-          <button
+          <Button
             type="button"
             className="modal-cancel-button"
             onClick={onCancel}
           >
             {cancelLabel}
-          </button>
+          </Button>
 
           {onConfirm && (
-            <button
+            <Button
               type="button"
               className="modal-confirm-button"
               onClick={onConfirm}
             >
               {confirmLabel}
-            </button>
+            </Button>
           )}
         </div>
-      </section>
+      </Card>
     </div>
   );
 }

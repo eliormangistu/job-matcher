@@ -11,7 +11,8 @@
   
     padding: var(--space-lg);
   
-    background: rgba(59, 41, 33, 0.65);
+    background: rgba(48, 37, 34, 0.46);
+    backdrop-filter: blur(10px);
   }
   
   .modal {
@@ -19,13 +20,11 @@
   
     padding: var(--space-xl);
   
-    color: var(--color-brown);
-    background: var(--color-cream);
-  
-    border: var(--border-thick);
+    background: var(--color-surface);
+    border: var(--border-thin);
     border-radius: var(--radius-large);
-  
-    box-shadow: 0.625rem 0.625rem 0 var(--color-brown);
+    box-shadow: var(--shadow-retro);
+    backdrop-filter: blur(18px);
   
     h2 {
       margin: 0;
@@ -57,13 +56,7 @@
   .modal-confirm-button {
     padding: 0.625rem 1rem;
   
-    border: var(--border-thick);
-    border-radius: var(--radius-small);
-  
-    font-family: var(--font-display);
     font-weight: 900;
-  
-    cursor: pointer;
   
     box-shadow: var(--shadow-small);
   
@@ -75,11 +68,6 @@
     &:active {
       transform: translate(0.1875rem, 0.1875rem);
       box-shadow: none;
-    }
-  
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-orange);
-      outline-offset: 0.125rem;
     }
   }
   
@@ -93,11 +81,11 @@
   }
   
   .modal-confirm-button {
-    color: var(--color-cream);
+    color: var(--color-on-accent);
     background: var(--color-orange);
   
     &:hover {
-      background: var(--color-brown);
+      background: var(--color-dark-orange);
     }
   }
   

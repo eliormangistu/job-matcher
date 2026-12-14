@@ -1,26 +1,49 @@
 :root {
-  --color-cream: #f4e8d0;
-  --color-brown: #3b2921;
-  --color-orange: #c65d32;
-  --color-mustard: #d49a32;
-  --color-olive: #657044;
-  --color-dark-orange: #8f3f24;
+  color-scheme: light;
+
+  --color-cream: #f6ecdb;
+  --color-brown: #302522;
+  --color-orange: #d9693f;
+  --color-mustard: #e2af49;
+  --color-olive: #6a7555;
+  --color-dark-orange: #9d4b31;
   --color-light-cream: #fffaf0;
-  
+  --color-ai: #5c9f96;
+  --color-ai-soft: rgba(92, 159, 150, 0.14);
+  --color-orange-soft: rgba(217, 105, 63, 0.12);
+  --color-surface: rgba(255, 250, 240, 0.76);
+  --color-surface-solid: #fffaf0;
+  --color-border: rgba(48, 37, 34, 0.12);
+  --color-border-strong: rgba(48, 37, 34, 0.2);
+  --color-on-accent: #fffaf0;
+  --color-background-start: #fbf3e7;
+  --color-background-end: #efe2cf;
+  --color-grid-line: rgba(48, 37, 34, 0.035);
+  --color-header-surface: rgba(255, 250, 240, 0.72);
+  --color-footer-surface: rgba(48, 37, 34, 0.94);
+  --color-footer-text: #f6ecdb;
+  --color-select-option: #fffaf0;
+
   --color-background: var(--color-cream);
   --color-text: var(--color-brown);
 
-  --font-display: "Trebuchet MS", sans-serif;
-  --font-body: Arial, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
 
-  --radius-small: 0.375rem;
-  --radius-large: 0.75rem;
+  --radius-small: 0.75rem;
+  --radius-large: 1.25rem;
+  --radius-pill: 999px;
 
-  --border-thin: 0.0625rem solid var(--color-brown);
-  --border-thick: 0.125rem solid var(--color-brown);
+  --border-thin: 1px solid var(--color-border);
+  --border-thick: 1px solid var(--color-border-strong);
 
-  --shadow-small: 0.1875rem 0.1875rem 0 var(--color-brown);
-  --shadow-retro: 0.375rem 0.375rem 0 var(--color-brown);
+  --shadow-small:
+    0 0.375rem 1.125rem rgba(48, 37, 34, 0.08),
+    0 1px 0 rgba(48, 37, 34, 0.04);
+  --shadow-retro:
+    0 1.125rem 2.625rem rgba(48, 37, 34, 0.12),
+    0 0.25rem 0 rgba(226, 175, 73, 0.46);
+  --shadow-ai: 0 0.75rem 2rem rgba(92, 159, 150, 0.2);
 
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
@@ -28,4 +51,40 @@
   --space-lg: 1.5rem;
   --space-xl: 2rem;
   --space-2xl: 3rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-cream: #191d1b;
+  --color-brown: #f3eadc;
+  --color-orange: #ef8a62;
+  --color-mustard: #d8b665;
+  --color-olive: #a8b382;
+  --color-dark-orange: #d97855;
+  --color-ai: #76c6bb;
+  --color-ai-soft: rgba(118, 198, 187, 0.16);
+  --color-orange-soft: rgba(239, 138, 98, 0.14);
+  --color-surface: rgba(37, 44, 41, 0.82);
+  --color-surface-solid: #252c29;
+  --color-border: rgba(243, 234, 220, 0.13);
+  --color-border-strong: rgba(243, 234, 220, 0.22);
+  --color-background-start: #252c29;
+  --color-background-end: #171b19;
+  --color-grid-line: rgba(243, 234, 220, 0.035);
+  --color-header-surface: rgba(25, 29, 27, 0.82);
+  --color-footer-surface: rgba(20, 23, 22, 0.96);
+  --color-footer-text: #f3eadc;
+  --color-select-option: #252c29;
+
+  --color-background: var(--color-cream);
+  --color-text: var(--color-brown);
+
+  --shadow-small:
+    0 0.375rem 1.125rem rgba(0, 0, 0, 0.22),
+    0 1px 0 rgba(255, 250, 240, 0.025);
+  --shadow-retro:
+    0 1.125rem 2.625rem rgba(0, 0, 0, 0.32),
+    0 0.25rem 0 rgba(216, 182, 101, 0.3);
+  --shadow-ai: 0 0.75rem 2rem rgba(118, 198, 187, 0.16);
 }

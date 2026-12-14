@@ -1,7 +1,7 @@
 # Job Matcher Frontend
 
 The frontend is a Next.js application for job discovery, authentication, CV
-upload, analytics, and matched-job results.
+upload, insights, and matched-job results.
 
 ## Stack
 
@@ -65,7 +65,7 @@ src/
 
 The `(pages)` directory under `src/app` is a Next.js route group and does not
 appear in URLs. Current routes include `/`, `/home`, `/jobs`, `/cv`,
-`/analytics`, `/profile`, `/login`, `/register`, `/forgot-password`,
+`/insights`, `/profile`, `/login`, `/register`, `/forgot-password`,
 `/reset-password`, and `/error`.
 
 ## Backend API and authentication

@@ -6,7 +6,7 @@ export const routes = {
   profile: "/profile",
   jobs: "/jobs",
   error: "/error",
-  analytics: "/analytics",
+  insights: "/insights",
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password",
   jobDetails: (id: number) => `/jobs/${id}`,

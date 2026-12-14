@@ -7,6 +7,7 @@ import userIcon from "@/assets/images/red-yellow-flower.png";
 import { routes } from "@/routes/routes";
 
 import { DesktopNavProps } from "@/types/navbar";
+import { Button } from "@/features/ui";
 
 export default function DesktopNav({
   header,
@@ -26,10 +27,10 @@ export default function DesktopNav({
 
       <Link href={routes.cv}>{header.cvMatcher}</Link>
 
-      <Link href={routes.analytics}>{header.analytics}</Link>
+      <Link href={routes.insights}>{header.insights}</Link>
 
       <div className="user-menu" ref={userMenuRef}>
-        <button
+        <Button
           type="button"
           className="user-icon-button"
           onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
@@ -37,7 +38,7 @@ export default function DesktopNav({
           aria-expanded={isUserMenuOpen}
         >
           <Image src={userIcon} alt="User" width={24} height={24} />
-        </button>
+        </Button>
 
         {isUserMenuOpen && (
           <div className="user-dropdown">
@@ -53,13 +54,13 @@ export default function DesktopNav({
                   Profile
                 </Link>
 
-                <button
+                <Button
                   type="button"
                   className="logout-button"
                   onClick={onLogout}
                 >
                   Logout
-                </button>
+                </Button>
               </>
             ) : (
               <Link

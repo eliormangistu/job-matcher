@@ -7,17 +7,16 @@ from sqlalchemy.orm import Session
 
 from app.core.config import (
     ALLOWED_JOB_FIELDS,
-    ANALYTICS_EXPERIENCE_TIERS,
-    ANALYTICS_HIGH_MATCH_THRESHOLD_PERCENT,
-    ANALYTICS_HIGH_MATCH_THRESHOLD_UNIT,
-    ANALYTICS_TOP_FIELDS_LIMIT,
-    ANALYTICS_TOP_MISSING_SKILLS_LIMIT,
-    ANALYTICS_TOP_SKILLS_LIMIT,
-    ANALYTICS_UNSPECIFIED_TIER,
+    INSIGHTS_EXPERIENCE_TIERS,
+    INSIGHTS_HIGH_MATCH_THRESHOLD_PERCENT,
+    INSIGHTS_HIGH_MATCH_THRESHOLD_UNIT,
+    INSIGHTS_TOP_FIELDS_LIMIT,
+    INSIGHTS_TOP_MISSING_SKILLS_LIMIT,
+    INSIGHTS_TOP_SKILLS_LIMIT,
+    INSIGHTS_UNSPECIFIED_TIER,
 )
 from app.core.logger import ServiceLogger
-from app.models.job import Job
-from app.repositories.analytics import (
+from app.repositories.insights import (
     get_available_fields_with_counts,
     get_filtered_jobs,
     get_filtered_match_rows,
@@ -25,7 +24,7 @@ from app.repositories.analytics import (
 )
 from app.repositories.cv import get_by_user_id
 from app.repositories.cv_match import get_by_cv_id
-from app.schemas.responses.analytics import (
+from app.schemas.responses.insights import (
     ExperienceStat,
     FieldStat,
     KPIBlock,
@@ -37,7 +36,7 @@ from app.schemas.responses.analytics import (
     SkillStat,
 )
 
-logger = ServiceLogger("analytics")
+logger = ServiceLogger("insights")
 
 
 def parse_skills(raw_val) -> list[str]:
@@ -64,23 +63,23 @@ def parse_skills(raw_val) -> list[str]:
 
 def classify_experience_tier(years_val) -> str:
     if years_val is None:
-        return ANALYTICS_UNSPECIFIED_TIER
+        return INSIGHTS_UNSPECIFIED_TIER
     try:
         years = float(years_val)
     except (ValueError, TypeError):
-        return ANALYTICS_UNSPECIFIED_TIER
+        return INSIGHTS_UNSPECIFIED_TIER
 
-    for label, min_yrs, max_yrs in ANALYTICS_EXPERIENCE_TIERS:
+    for label, min_yrs, max_yrs in INSIGHTS_EXPERIENCE_TIERS:
         above_min = (
             years > min_yrs
-            if label != ANALYTICS_EXPERIENCE_TIERS[0][0]
+            if label != INSIGHTS_EXPERIENCE_TIERS[0][0]
             else years >= min_yrs
         )
         within_max = max_yrs is None or years <= max_yrs
         if above_min and within_max:
             return label
 
-    return ANALYTICS_UNSPECIFIED_TIER
+    return INSIGHTS_UNSPECIFIED_TIER
 
 
 def _order_fields(fields: list[str]) -> list[str]:
@@ -99,9 +98,9 @@ def _calculate_score_stats(scores: list[float]) -> tuple[Optional[float], float]
         return None, 0.0
 
     threshold = (
-        ANALYTICS_HIGH_MATCH_THRESHOLD_UNIT
+        INSIGHTS_HIGH_MATCH_THRESHOLD_UNIT
         if max(scores) <= 1.0
-        else ANALYTICS_HIGH_MATCH_THRESHOLD_PERCENT
+        else INSIGHTS_HIGH_MATCH_THRESHOLD_PERCENT
     )
     high_matches = sum(1 for score in scores if score >= threshold)
     avg_score = round(sum(scores) / len(scores), 2)
@@ -139,7 +138,7 @@ def _build_match_insights(
     top_missing = [
         MissingSkillStat(skill=skill, missing_count=count)
         for skill, count in missing_counter.most_common(
-            ANALYTICS_TOP_MISSING_SKILLS_LIMIT
+            INSIGHTS_TOP_MISSING_SKILLS_LIMIT
         )
     ]
     return summary, top_missing
@@ -205,7 +204,7 @@ def _build_personal_insights(
         raw_field = getattr(job, "field_clean", None)
         if raw_field is None:
             raw_field = getattr(job, "field", "")
-        job_field = (raw_field or "").strip() or ANALYTICS_UNSPECIFIED_TIER
+        job_field = (raw_field or "").strip() or INSIGHTS_UNSPECIFIED_TIER
 
         is_remote_val = getattr(job, "is_remote", None)
         if is_remote_val is None:
@@ -244,7 +243,7 @@ def _build_personal_insights(
             missing_in_matches=missing_count,
         )
         for skill, missing_count in personal_missing_counter.most_common(
-            ANALYTICS_TOP_MISSING_SKILLS_LIMIT
+            INSIGHTS_TOP_MISSING_SKILLS_LIMIT
         )
     ]
 
@@ -339,11 +338,11 @@ def build_market_insights(
             count=count,
             pct=round((count / total_jobs) * 100, 1),
         )
-        for field_name, count in field_counter.most_common(ANALYTICS_TOP_FIELDS_LIMIT)
+        for field_name, count in field_counter.most_common(INSIGHTS_TOP_FIELDS_LIMIT)
     ]
 
-    tier_labels = [label for label, _, _ in ANALYTICS_EXPERIENCE_TIERS] + [
-        ANALYTICS_UNSPECIFIED_TIER
+    tier_labels = [label for label, _, _ in INSIGHTS_EXPERIENCE_TIERS] + [
+        INSIGHTS_UNSPECIFIED_TIER
     ]
     tier_counter: Counter[str] = Counter(
         classify_experience_tier(row.min_experience) for row in job_rows
@@ -368,7 +367,7 @@ def build_market_insights(
             count=count,
             pct=round((count / total_jobs) * 100, 1),
         )
-        for skill, count in skill_counter.most_common(ANALYTICS_TOP_SKILLS_LIMIT)
+        for skill, count in skill_counter.most_common(INSIGHTS_TOP_SKILLS_LIMIT)
     ]
 
     personal = _build_personal_insights(

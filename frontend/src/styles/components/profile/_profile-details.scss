@@ -12,7 +12,8 @@
 
   padding: var(--space-lg);
 
-  background: rgba(59, 41, 33, 0.65);
+  background: rgba(48, 37, 34, 0.46);
+  backdrop-filter: blur(10px);
 }
 
 .profile-details-dialog {
@@ -24,13 +25,11 @@
 
   padding: var(--space-xl);
 
-  color: var(--color-brown);
-  background: var(--color-cream);
-
-  border: var(--border-thick);
+  background: var(--color-surface);
+  border: var(--border-thin);
   border-radius: var(--radius-large);
-
-  box-shadow: 0.625rem 0.625rem 0 var(--color-brown);
+  box-shadow: var(--shadow-retro);
+  backdrop-filter: blur(18px);
 
   h2 {
     margin: 0 2rem var(--space-xl) 0;
@@ -52,26 +51,17 @@
   height: 2rem;
 
   color: var(--color-brown);
-  background: var(--color-mustard);
-
-  border: var(--border-thick);
-  border-radius: var(--radius-small);
+  background: linear-gradient(145deg, var(--color-mustard), var(--color-orange));
 
   font-size: 1.5rem;
   font-weight: 900;
   line-height: 1;
 
-  cursor: pointer;
-
   &:hover {
-    color: var(--color-cream);
+    color: var(--color-on-accent);
     background: var(--color-orange);
   }
 
-  &:focus-visible {
-    outline: 0.125rem solid var(--color-orange);
-    outline-offset: 0.125rem;
-  }
 }
 
 .profile-details-form {
@@ -97,8 +87,8 @@
 
 .profile-avatar-wrapper {
   position: relative;
-  width: 7rem;
-  height: 7rem;
+  width: 8rem;
+  height: 8rem;
 }
 
 .profile-avatar {
@@ -113,12 +103,6 @@
   border: var(--border-thick);
   border-radius: 50%;
   cursor: pointer;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
 }
 
 .profile-avatar-placeholder {
@@ -136,30 +120,19 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-cream);
+  color: var(--color-on-accent);
   background: var(--color-orange);
   border: var(--border-thick);
   border-radius: 50%;
   cursor: pointer;
 
   &:hover {
-    background: var(--color-brown);
+    background: var(--color-dark-orange);
   }
 }
 
 .profile-avatar-input {
   display: none;
-}
-
-.profile-avatar{
-  height: 8rem;
-  width: 8rem;
-
-  img {
-  border-radius: 50%;
-    height: 100%;
-    width: 100%;
-  }
 }
 
 .profile-details-label {
@@ -175,31 +148,6 @@
 
   text-transform: uppercase;
 
-  input {
-    width: 100%;
-
-    padding: 0.75rem;
-
-    color: var(--color-brown);
-    background: #fffaf0;
-
-    border: var(--border-thick);
-    border-radius: var(--radius-small);
-
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 700;
-
-    &:focus {
-      outline: 0.125rem solid var(--color-orange);
-      outline-offset: 0.125rem;
-    }
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-  }
 }
 
 .profile-details-error {
@@ -221,13 +169,7 @@
   button {
     padding: 0.625rem 1rem;
 
-    border: var(--border-thick);
-    border-radius: var(--radius-small);
-
-    font-family: var(--font-display);
     font-weight: 900;
-
-    cursor: pointer;
 
     box-shadow: var(--shadow-small);
 
@@ -239,11 +181,6 @@
     &:active:not(:disabled) {
       transform: translate(0.1875rem, 0.1875rem);
       box-shadow: none;
-    }
-
-    &:focus-visible {
-      outline: 0.125rem solid var(--color-orange);
-      outline-offset: 0.125rem;
     }
 
     &:disabled {
@@ -263,11 +200,11 @@
 }
 
 .profile-details-save {
-  color: var(--color-cream);
+  color: var(--color-on-accent);
   background: var(--color-orange);
 
   &:hover:not(:disabled) {
-    background: var(--color-brown);
+    background: var(--color-dark-orange);
   }
 }
 

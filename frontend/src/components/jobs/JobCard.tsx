@@ -3,6 +3,7 @@
 import { useContent } from "@/hooks/content";
 
 import { JobCardProps } from "@/types/job";
+import { Button, Card } from "@/features/ui";
 
 import "@/styles/components/job/_job-card.scss";
 
@@ -16,7 +17,11 @@ export default function JobCard({ job, onClick }: JobCardProps) {
   const jobsContent = content.jobspage;
 
   return (
-    <article className="job-card" aria-labelledby={`job-card-title-${job.id}`}>
+    <Card
+      as="article"
+      className="job-card"
+      aria-labelledby={`job-card-title-${job.id}`}
+    >
       <h3 id={`job-card-title-${job.id}`} className="job-card-title">
         {job.title}
       </h3>
@@ -57,9 +62,9 @@ export default function JobCard({ job, onClick }: JobCardProps) {
         <p className="job-card-skills">{job.required_skills.join(" · ")}</p>
       )}
 
-      <button type="button" className="job-card-button" onClick={onClick}>
+      <Button type="button" className="job-card-button" onClick={onClick}>
         {jobsContent.viewJobButton}
-      </button>
-    </article>
+      </Button>
+    </Card>
   );
 }
