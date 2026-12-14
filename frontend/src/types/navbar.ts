@@ -5,7 +5,7 @@ export interface DesktopNavProps {
     home: string;
     jobs: string;
     cvMatcher: string;
-    analytics: string;
+    insights: string;
   };
   isUserMenuOpen: boolean;
   setIsUserMenuOpen: (value: boolean) => void;
@@ -23,7 +23,7 @@ export interface MobileNavProps {
     home: string;
     jobs: string;
     cvMatcher: string;
-    analytics: string;
+    insights: string;
   };
   isOpen: boolean;
   setIsOpen: (value: boolean) => void;

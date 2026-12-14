@@ -154,7 +154,7 @@ export interface HeaderContent {
   home: string;
   jobs: string;
   cvMatcher: string;
-  analytics: string;
+  insights: string;
 }
 
 export interface FooterContent {

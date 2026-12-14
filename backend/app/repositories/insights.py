@@ -3,11 +3,11 @@ from typing import Optional
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-from app.core.config import ANALYTICS_UNSPECIFIED_TIER
+from app.core.config import INSIGHTS_UNSPECIFIED_TIER
 from app.core.logger import ServiceLogger
 from app.models.job import Job
 
-logger = ServiceLogger("analytics_repository")
+logger = ServiceLogger("insights_repository")
 
 
 def get_available_fields_with_counts(
@@ -25,7 +25,7 @@ def get_available_fields_with_counts(
             GROUP BY 1
             ORDER BY cnt DESC
         """),
-        {"unspecified": ANALYTICS_UNSPECIFIED_TIER},
+        {"unspecified": INSIGHTS_UNSPECIFIED_TIER},
     ).fetchall()
 
     return [(row.f, int(row.cnt)) for row in rows]
@@ -37,14 +37,14 @@ def get_filtered_jobs(
     remote_only: bool = False,
 ):
     logger.info(
-        "Fetching filtered jobs for analytics",
+        "Fetching filtered jobs for insights",
         action="get_filtered_jobs",
         field=field,
         remote_only=remote_only,
     )
 
     where_clauses: list[str] = []
-    params: dict = {"unspecified": ANALYTICS_UNSPECIFIED_TIER}
+    params: dict = {"unspecified": INSIGHTS_UNSPECIFIED_TIER}
 
     if field and field != "All":
         where_clauses.append("COALESCE(NULLIF(TRIM(field), ''), :unspecified) = :field")
@@ -76,7 +76,7 @@ def get_filtered_match_rows(
     remote_only: bool = False,
 ):
     logger.info(
-        "Fetching filtered CV match rows for analytics",
+        "Fetching filtered CV match rows for insights",
         action="get_filtered_match_rows",
         field=field,
         remote_only=remote_only,
@@ -93,7 +93,7 @@ def get_filtered_match_rows(
         {
             "field": field,
             "remote_only": remote_only,
-            "unspecified": ANALYTICS_UNSPECIFIED_TIER,
+            "unspecified": INSIGHTS_UNSPECIFIED_TIER,
         },
     ).fetchall()
 

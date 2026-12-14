@@ -12,7 +12,7 @@ class SuccessMessage:
     REGISTRATION_SUCCESSFUL = "User registered successfully"
     LOGOUT_SUCCESSFUL = "User logout successful"
     ACCOUNT_DELETED = "User account deleted successfully"
-    ANALYTICS = "Market insights retrieved successfully"
+    INSIGHTS = "Market insights retrieved successfully"
     PASSWORD_RESET_REQUESTED = (
         "If the email exists, password reset instructions have been sent"
     )

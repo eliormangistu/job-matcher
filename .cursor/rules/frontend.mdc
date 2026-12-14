@@ -16,7 +16,7 @@ alwaysApply: false
 - Keep request/response types aligned with backend schemas. Treat HTTP status
   and `BaseResponse.success` consistently through the shared interceptors.
 - Never persist passwords, access tokens, or secrets in browser storage, URLs,
-  analytics, or console logs. A password in the browser's own Network inspector
+  insights, or console logs. A password in the browser's own Network inspector
   is expected for a login request; production API traffic must use HTTPS.
 - Preserve user-facing messages and error handling through the existing
   centralized `src/constants/messages.ts` utilities rather than scattering

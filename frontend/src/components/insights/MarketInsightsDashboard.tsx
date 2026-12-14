@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-import { getMarketInsights } from "@/api/analytics";
+import { getMarketInsights } from "@/api/insights";
 import Loader from "@/components/ui/Loader";
 import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 import { Button, Card } from "@/features/ui";
-import "@/styles/components/analytics/_market-insights.scss";
-import type { MarketInsightsData } from "@/types/analytics";
+import "@/styles/components/insights/_market-insights.scss";
+import type { MarketInsightsData } from "@/types/insight";
 import { formatContent } from "@/utils/formatter";
 
 export default function MarketInsightsDashboard() {
@@ -81,24 +81,24 @@ export default function MarketInsightsDashboard() {
     data?.personal?.top_personal_missing_skills?.[0]?.missing_in_matches || 1;
 
   return (
-    <main className="analytics-page">
-      <Card as="header" className="analytics-header" variant="retro">
+    <main className="insights-page">
+      <Card as="header" className="insights-header" variant="retro">
         <div>
-          <p className="analytics-eyebrow">
+          <p className="insights-eyebrow">
             {marketInsightsDashboardContent.eyebrow}
           </p>
           <h1>{marketInsightsDashboardContent.title}</h1>
-          <p className="analytics-subtitle">
+          <p className="insights-subtitle">
             {marketInsightsDashboardContent.subtitle}
           </p>
         </div>
 
-        <div className="analytics-filters">
+        <div className="insights-filters">
           <select
             value={selectedField}
             onChange={(e) => setSelectedField(e.target.value)}
             aria-label={marketInsightsDashboardContent.filterByField}
-            className="analytics-select"
+            className="insights-select"
           >
             <option value="All">
               {marketInsightsDashboardContent.allFields}
@@ -113,7 +113,7 @@ export default function MarketInsightsDashboard() {
           <Button
             type="button"
             onClick={() => setRemoteOnly((prev) => !prev)}
-            className={`analytics-toggle-button ${remoteOnly ? "is-active" : ""}`}
+            className={`insights-toggle-button ${remoteOnly ? "is-active" : ""}`}
           >
             {remoteOnly
               ? "ON SITE"
@@ -122,22 +122,22 @@ export default function MarketInsightsDashboard() {
         </div>
       </Card>
 
-      {error && <div className="analytics-error">{error}</div>}
+      {error && <div className="insights-error">{error}</div>}
 
       {data && (
-        <div className="analytics-content">
+        <div className="insights-content">
           {data.personal ? (
             <Card
               as="section"
-              className="analytics-personal-section"
+              className="insights-personal-section"
               variant="retro"
               aria-label={
                 marketInsightsDashboardContent.personalSectionAriaLabel
               }
             >
-              <div className="analytics-personal-header">
+              <div className="insights-personal-header">
                 <div>
-                  <span className="analytics-eyebrow">
+                  <span className="insights-eyebrow">
                     {marketInsightsDashboardContent.cvVsMarketBenchmark}
                   </span>
                   <h2>
@@ -148,7 +148,7 @@ export default function MarketInsightsDashboard() {
                   </h2>
                 </div>
 
-                <span className="analytics-badge">
+                <span className="insights-badge">
                   {formatContent(
                     marketInsightsDashboardContent.extractedSkills,
                     { count: data.personal.user_skills_count },
@@ -156,8 +156,8 @@ export default function MarketInsightsDashboard() {
                 </span>
               </div>
 
-              <div className="analytics-personal-kpis">
-                <Card className="analytics-kpi-card is-personal">
+              <div className="insights-personal-kpis">
+                <Card className="insights-kpi-card is-personal">
                   <span>
                     {marketInsightsDashboardContent.yourAvgMatchScore}
                   </span>
@@ -177,7 +177,7 @@ export default function MarketInsightsDashboard() {
                     )}
                 </Card>
 
-                <Card className="analytics-kpi-card is-personal">
+                <Card className="insights-kpi-card is-personal">
                   <span>
                     {marketInsightsDashboardContent.experienceVsMarket}
                   </span>
@@ -201,7 +201,7 @@ export default function MarketInsightsDashboard() {
                   )}
                 </Card>
 
-                <Card className="analytics-kpi-card is-personal">
+                <Card className="insights-kpi-card is-personal">
                   <span>{marketInsightsDashboardContent.highFitRoles}</span>
                   <strong>{data.personal.personal_high_match_rate_pct}%</strong>
                   <small>
@@ -216,15 +216,15 @@ export default function MarketInsightsDashboard() {
                 </Card>
               </div>
 
-              <div className="analytics-grid">
-                <Card className="analytics-card">
+              <div className="insights-grid">
+                <Card className="insights-card">
                   <h2>{marketInsightsDashboardContent.yourTopSkillGaps}</h2>
                   {data.personal.top_personal_missing_skills.length === 0 ? (
-                    <p className="analytics-empty-text">
+                    <p className="insights-empty-text">
                       {marketInsightsDashboardContent.noRecurringSkillGaps}
                     </p>
                   ) : (
-                    <div className="analytics-list">
+                    <div className="insights-list">
                       {data.personal.top_personal_missing_skills.map((gap) => {
                         const widthPct = Math.max(
                           8,
@@ -235,8 +235,8 @@ export default function MarketInsightsDashboard() {
                         );
 
                         return (
-                          <div key={gap.skill} className="analytics-bar-row">
-                            <div className="analytics-bar-meta">
+                          <div key={gap.skill} className="insights-bar-row">
+                            <div className="insights-bar-meta">
                               <span>{gap.skill}</span>
                               <span>
                                 {formatContent(
@@ -248,9 +248,9 @@ export default function MarketInsightsDashboard() {
                                 )}
                               </span>
                             </div>
-                            <div className="analytics-bar-track">
+                            <div className="insights-bar-track">
                               <div
-                                className="analytics-bar-fill is-missing"
+                                className="insights-bar-fill is-missing"
                                 style={{ width: `${widthPct}%` }}
                               />
                             </div>
@@ -261,27 +261,27 @@ export default function MarketInsightsDashboard() {
                   )}
                 </Card>
 
-                <Card className="analytics-card">
+                <Card className="insights-card">
                   <h2>
                     {marketInsightsDashboardContent.yourStrongestMatchingFields}
                   </h2>
                   {data.personal.strongest_matching_fields.length === 0 ? (
-                    <p className="analytics-empty-text">
+                    <p className="insights-empty-text">
                       {marketInsightsDashboardContent.noMatchingFields}
                     </p>
                   ) : (
-                    <div className="analytics-list">
+                    <div className="insights-list">
                       {data.personal.strongest_matching_fields.map((item) => (
-                        <div key={item.field} className="analytics-bar-row">
-                          <div className="analytics-bar-meta">
+                        <div key={item.field} className="insights-bar-row">
+                          <div className="insights-bar-meta">
                             <span>{item.field}</span>
                             <span>
                               {item.count.toLocaleString()} ({item.pct}%)
                             </span>
                           </div>
-                          <div className="analytics-bar-track">
+                          <div className="insights-bar-track">
                             <div
-                              className="analytics-bar-fill is-experience"
+                              className="insights-bar-fill is-experience"
                               style={{ width: `${Math.max(4, item.pct)}%` }}
                             />
                           </div>
@@ -293,7 +293,7 @@ export default function MarketInsightsDashboard() {
               </div>
             </Card>
           ) : (
-            <div className="analytics-snapshot">
+            <div className="insights-snapshot">
               <strong>{marketInsightsDashboardContent.personalInsights}</strong>{" "}
               {user
                 ? marketInsightsDashboardContent.uploadCvPrompt
@@ -302,15 +302,15 @@ export default function MarketInsightsDashboard() {
           )}
 
           <section
-            className="analytics-kpis"
+            className="insights-kpis"
             aria-label={marketInsightsDashboardContent.keyPerformanceIndicators}
           >
-            <Card className="analytics-kpi-card">
+            <Card className="insights-kpi-card">
               <span>{marketInsightsDashboardContent.totalJobs}</span>
               <strong>{data.kpis.total_jobs.toLocaleString()}</strong>
             </Card>
 
-            <Card className="analytics-kpi-card">
+            <Card className="insights-kpi-card">
               <span>{marketInsightsDashboardContent.avgMinExperience}</span>
               <strong>
                 {data.kpis.avg_min_experience !== null
@@ -319,7 +319,7 @@ export default function MarketInsightsDashboard() {
               </strong>
             </Card>
 
-            <Card className="analytics-kpi-card">
+            <Card className="insights-kpi-card">
               <span>{marketInsightsDashboardContent.remoteShare}</span>
               <strong>{data.kpis.remote_share_pct}%</strong>
               <small>
@@ -329,7 +329,7 @@ export default function MarketInsightsDashboard() {
               </small>
             </Card>
 
-            <Card className="analytics-kpi-card">
+            <Card className="insights-kpi-card">
               <span>{marketInsightsDashboardContent.leadingField}</span>
               <strong>
                 {data.kpis.top_field ||
@@ -338,7 +338,7 @@ export default function MarketInsightsDashboard() {
             </Card>
           </section>
 
-          <div className="analytics-snapshot">
+          <div className="insights-snapshot">
             <strong>{marketInsightsDashboardContent.snapshot}</strong>{" "}
             {selectedField === "All"
               ? marketInsightsDashboardContent.acrossAllIndexedRoles
@@ -368,31 +368,31 @@ export default function MarketInsightsDashboard() {
             .
           </div>
 
-          <section className="analytics-grid">
-            <Card className="analytics-card">
+          <section className="insights-grid">
+            <Card className="insights-card">
               <h2>{marketInsightsDashboardContent.demandByField}</h2>
               {data.by_field.length === 0 ? (
-                <p className="analytics-empty-text">
+                <p className="insights-empty-text">
                   {marketInsightsDashboardContent.noJobsCurrentFilter}
                 </p>
               ) : (
-                <div className="analytics-list">
+                <div className="insights-list">
                   {data.by_field.map((item) => {
                     const barWidth = Math.max(
                       4,
                       Math.round((item.count / maxFieldCount) * 100),
                     );
                     return (
-                      <div key={item.field} className="analytics-bar-row">
-                        <div className="analytics-bar-meta">
+                      <div key={item.field} className="insights-bar-row">
+                        <div className="insights-bar-meta">
                           <span>{item.field}</span>
                           <span>
                             {item.count.toLocaleString()} ({item.pct}%)
                           </span>
                         </div>
-                        <div className="analytics-bar-track">
+                        <div className="insights-bar-track">
                           <div
-                            className="analytics-bar-fill is-field"
+                            className="insights-bar-fill is-field"
                             style={{ width: `${barWidth}%` }}
                           />
                         </div>
@@ -403,25 +403,25 @@ export default function MarketInsightsDashboard() {
               )}
             </Card>
 
-            <Card className="analytics-card">
+            <Card className="insights-card">
               <h2>{marketInsightsDashboardContent.experienceTiers}</h2>
               {data.by_experience.length === 0 ? (
-                <p className="analytics-empty-text">
+                <p className="insights-empty-text">
                   {marketInsightsDashboardContent.noExperienceData}
                 </p>
               ) : (
-                <div className="analytics-list">
+                <div className="insights-list">
                   {data.by_experience.map((exp) => (
-                    <div key={exp.tier} className="analytics-bar-row">
-                      <div className="analytics-bar-meta">
+                    <div key={exp.tier} className="insights-bar-row">
+                      <div className="insights-bar-meta">
                         <span>{exp.tier}</span>
                         <span>
                           {exp.count.toLocaleString()} ({exp.pct}%)
                         </span>
                       </div>
-                      <div className="analytics-bar-track">
+                      <div className="insights-bar-track">
                         <div
-                          className="analytics-bar-fill is-experience"
+                          className="insights-bar-fill is-experience"
                           style={{ width: `${Math.max(2, exp.pct)}%` }}
                         />
                       </div>
@@ -432,31 +432,31 @@ export default function MarketInsightsDashboard() {
             </Card>
           </section>
 
-          <section className="analytics-grid">
-            <Card className="analytics-card">
+          <section className="insights-grid">
+            <Card className="insights-card">
               <h2>{marketInsightsDashboardContent.topRequiredSkills}</h2>
               {data.top_skills.length === 0 ? (
-                <p className="analytics-empty-text">
+                <p className="insights-empty-text">
                   {marketInsightsDashboardContent.noSkillTags}
                 </p>
               ) : (
-                <div className="analytics-list">
+                <div className="insights-list">
                   {data.top_skills.map((sk) => {
                     const barWidth = Math.max(
                       5,
                       Math.round((sk.count / maxSkillCount) * 100),
                     );
                     return (
-                      <div key={sk.skill} className="analytics-bar-row">
-                        <div className="analytics-bar-meta">
+                      <div key={sk.skill} className="insights-bar-row">
+                        <div className="insights-bar-meta">
                           <span>{sk.skill}</span>
                           <span>
                             {sk.count.toLocaleString()} ({sk.pct}%)
                           </span>
                         </div>
-                        <div className="analytics-bar-track">
+                        <div className="insights-bar-track">
                           <div
-                            className="analytics-bar-fill is-skill"
+                            className="insights-bar-fill is-skill"
                             style={{ width: `${barWidth}%` }}
                           />
                         </div>
@@ -467,11 +467,11 @@ export default function MarketInsightsDashboard() {
               )}
             </Card>
 
-            <Card className="analytics-card">
-              <div className="analytics-card-header">
+            <Card className="insights-card">
+              <div className="insights-card-header">
                 <h2>{marketInsightsDashboardContent.cvSkillGaps}</h2>
                 {data.match_summary && data.match_summary.total_matches > 0 && (
-                  <span className="analytics-badge">
+                  <span className="insights-badge">
                     {formatContent(
                       marketInsightsDashboardContent.matchSummary,
                       {
@@ -484,19 +484,19 @@ export default function MarketInsightsDashboard() {
               </div>
 
               {data.top_missing_skills.length === 0 ? (
-                <p className="analytics-empty-text">
+                <p className="insights-empty-text">
                   {marketInsightsDashboardContent.runCvMatches}
                 </p>
               ) : (
-                <div className="analytics-list">
+                <div className="insights-list">
                   {data.top_missing_skills.map((item) => {
                     const barWidth = Math.max(
                       8,
                       Math.round((item.missing_count / maxMissingCount) * 100),
                     );
                     return (
-                      <div key={item.skill} className="analytics-bar-row">
-                        <div className="analytics-bar-meta">
+                      <div key={item.skill} className="insights-bar-row">
+                        <div className="insights-bar-meta">
                           <span>{item.skill}</span>
                           <span>
                             {formatContent(
@@ -505,9 +505,9 @@ export default function MarketInsightsDashboard() {
                             )}
                           </span>
                         </div>
-                        <div className="analytics-bar-track">
+                        <div className="insights-bar-track">
                           <div
-                            className="analytics-bar-fill is-missing"
+                            className="insights-bar-fill is-missing"
                             style={{ width: `${barWidth}%` }}
                           />
                         </div>

@@ -56,11 +56,11 @@ export default function MobileNav({
             </Link>
 
             <Link
-              href={routes.analytics}
+              href={routes.insights}
               className="mobile-nav-button"
               onClick={() => setIsOpen(false)}
             >
-              {header.analytics}
+              {header.insights}
             </Link>
 
             {!authLoading && isAuthenticated ? (
