@@ -20,8 +20,8 @@ from app.schemas.requests.auth import (
 )
 from app.schemas.responses.auth import AuthDataResponse
 from app.schemas.responses.base import BaseResponse
-from app.services.auth import verify_access_token, verify_google_token
-from app.services.password_reset import (
+from ..dependencies.auth import verify_access_token, verify_google_token
+from app.services.password import (
     request_password_reset,
     reset_password,
 )

@@ -1,19 +1,16 @@
 import os
 from urllib.parse import quote_plus
 
+#MAIN
+APP_TITLE = os.getenv("APP_TITLE", "JOB MATCHER")
+
 # DATABASE
 
 POSTGRES_USER = os.getenv("POSTGRES_USER")
 POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 POSTGRES_DB = os.getenv("POSTGRES_DB")
 
-DATABASE_URL = (
-    f"postgresql://"
-    f"{quote_plus(POSTGRES_USER or '')}:"
-    f"{quote_plus(POSTGRES_PASSWORD or '')}@"
-    f"localhost:5432/"
-    f"{POSTGRES_DB}"
-)
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 # REDIS
 

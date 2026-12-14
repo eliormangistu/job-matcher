@@ -3,7 +3,7 @@ from typing import Literal
 from fastapi import Request
 from redis.exceptions import RedisError
 
-from app.cache.redis import redis_client
+from app.services.redis import RedisService
 from app.core.config import (
     AI_ACTION_LIMIT,
     AI_ACTION_WINDOW_SECONDS,
@@ -19,10 +19,10 @@ AIAction = Literal["cv_upload", "cv_refresh"]
 
 
 def _increment_with_expiry(key: str, window_seconds: int) -> int:
-    current_count = redis_client.incr(key)
+    current_count = RedisService.increment(key)
 
-    if current_count == 1 or redis_client.ttl(key) == -1:
-        redis_client.expire(key, window_seconds)
+    if current_count == 1 or RedisService.get_ttl(key) == -1:
+        RedisService.expire(key, window_seconds)
 
     return current_count
 

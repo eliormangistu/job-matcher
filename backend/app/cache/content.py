@@ -1,8 +1,8 @@
+from collections.abc import Callable
 from time import time
 
 from app.core.config import CONTENT_CACHE_TTL_SECONDS
 from app.core.logger import ServiceLogger
-from app.services.contentful import get_all_content
 
 logger = ServiceLogger("content-cache")
 
@@ -10,9 +10,8 @@ _CACHE: dict | None = None
 _CACHE_EXPIRES_AT = 0.0
 
 
-def get_content() -> dict:
-    global _CACHE
-    global _CACHE_EXPIRES_AT
+def get_content(fetch_func: Callable[[], dict]) -> dict:
+    global _CACHE, _CACHE_EXPIRES_AT
 
     now = time()
 
@@ -28,7 +27,7 @@ def get_content() -> dict:
         action="cache_miss",
     )
 
-    content = get_all_content()
+    content = fetch_func()
 
     _CACHE = content
     _CACHE_EXPIRES_AT = now + CONTENT_CACHE_TTL_SECONDS
@@ -42,8 +41,7 @@ def get_content() -> dict:
 
 
 def invalidate_content() -> None:
-    global _CACHE
-    global _CACHE_EXPIRES_AT
+    global _CACHE, _CACHE_EXPIRES_AT
 
     _CACHE = None
     _CACHE_EXPIRES_AT = 0.0

@@ -13,7 +13,7 @@
 .register-card {
   width: 100%;
   max-width: 26.25rem;
-  height: 100%;
+  height: fit-content;
 
   padding: var(--space-xl);
 }
@@ -106,4 +106,36 @@
   &:hover {
     color: var(--color-orange);
   }
+}
+
+.password-requirements {
+  list-style: none;
+  padding: 0;
+  font-size: 0.85rem;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xs);
+
+    &.valid {
+      color: var(--color-olive);
+    }
+
+    &.invalid {
+      color: var(--color-brown);
+      opacity: 0.6;
+    }
+  }
+}
+
+.password-match {
+  color: var(--color-olive);
+  font-size: 0.85rem;
+}
+
+.password-error {
+  color: var(--color-orange);
+  font-size: 0.85rem;
 }

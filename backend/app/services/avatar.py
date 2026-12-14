@@ -6,7 +6,7 @@ from app.core.config import (
     CLOUDINARY_AVATAR_UPLOAD_PRESET,
     CLOUDINARY_AVATAR_FOLDER,
 )
-from app.core.cloudinary import (
+from app.integrations.cloudinary.client import (
     get_cloudinary,
     get_cloudinary_cloud_name,
 )

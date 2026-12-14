@@ -8,7 +8,7 @@ from fastapi import (
 )
 from sqlalchemy.orm import Session
 from app.core.exceptions import InvalidUserNameException
-from app.services.auth import verify_access_token
+from ..dependencies.auth import verify_access_token
 from app.core.security.csrf import require_csrf_token
 from app.db.session import get_db
 from app.schemas.responses.base import BaseResponse

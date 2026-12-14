@@ -2,7 +2,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.logger import ServiceLogger
-from app.models.password_reset_token import PasswordResetToken
+from app.models.password import PasswordResetToken
 
 
 logger = ServiceLogger("password_reset_token_repository")

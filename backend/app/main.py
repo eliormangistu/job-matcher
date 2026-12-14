@@ -11,13 +11,13 @@ from app.core.exception_handlers import (
 )
 from app.middleware.rate_limit import RateLimitMiddleware
 from fastapi.middleware.cors import CORSMiddleware
-from app.core.config import CORS_ORIGINS
+from app.core.config import CORS_ORIGINS, APP_TITLE
 from app.core.logger import configure_logging
 from app.core.security.headers import SecurityHeadersMiddleware
 
 configure_logging()
 
-app = FastAPI(title="Job Matcher")
+app = FastAPI(title=APP_TITLE)
 
 app.add_middleware(SecurityHeadersMiddleware)
 

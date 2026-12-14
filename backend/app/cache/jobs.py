@@ -2,7 +2,7 @@ import json
 
 from redis.exceptions import RedisError
 
-from app.cache.redis import redis_client
+from app.integrations.redis.client import redis_client
 from app.core.config import JOBS_CACHE_TTL
 from app.core.logger import ServiceLogger
 

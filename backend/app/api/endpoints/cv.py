@@ -9,7 +9,7 @@ from app.repositories.job import get_all_for_matching
 from app.schemas import BaseResponse, CVUploadData
 from app.schemas.match import JobMatch
 from app.schemas.responses.cv import CVResponse
-from app.services.auth import verify_access_token
+from ..dependencies.auth import verify_access_token
 from app.services.cv import create_cv, get_by_user_id, get_user_cv, process_cv
 from app.services.cv_match import (
     get_job_matches_for_cv,

@@ -127,6 +127,21 @@
   line-height: 1.5;
 }
 
+.profile-cv {
+  margin-bottom: var(--space-lg);
+
+  h3 {
+    margin: 0 0 var(--space-xs);
+    text-transform: uppercase;
+  }
+
+  p {
+    margin: 0 0 var(--space-md);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+}
+
 /* Buttons */
 
 .profile-cv-button {

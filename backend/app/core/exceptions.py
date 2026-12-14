@@ -60,3 +60,7 @@ class GeminiException(ExternalServiceException):
 
 class CloudinaryException(ExternalServiceException):
     default_message = ErrorMessage.IMAGE_SERVICE_UNAVAILABLE
+
+
+class HIBPUnavailableException(ExternalServiceException):
+    default_message = ErrorMessage.HIBP_SERVICE_UNAVAILABLE

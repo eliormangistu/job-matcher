@@ -17,7 +17,9 @@ import { useAuth } from "@/context/AuthContext";
 import { useContent } from "@/hooks/content";
 import { Button, Card, Input } from "@/features/ui";
 
-import "@/styles/features/auth/_register.scss";
+import PasswordRequirements from "@/components/auth/PasswordRequirements";
+import { MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH } from "@/constants/password";
+import { isPasswordValid } from "@/validations/password";
 
 export default function Register() {
   const router = useRouter();
@@ -37,13 +39,18 @@ export default function Register() {
   }
 
   const registerContent = content.registerpage;
+  const passwordValid = isPasswordValid(password);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (!passwordValid) {
+      setError("Password does not meet all requirements.");
+      return;
+    }
+
     setError("");
     setLoading(true);
-
     try {
       await register({
         name,
@@ -101,15 +108,25 @@ export default function Register() {
             id="password"
             type="password"
             value={password}
-            onChange={(event) => setPassword(event.target.value)}
+            onChange={(event) => {
+              setPassword(event.target.value);
+              setError("");
+            }}
             required
-            minLength={8}
+            minLength={MIN_PASSWORD_LENGTH}
+            maxLength={MAX_PASSWORD_LENGTH}
             autoComplete="new-password"
           />
 
+          <PasswordRequirements password={password} />
+
           {error && <p className="register-error">{error}</p>}
 
-          <Button type="submit" variant="primary" disabled={loading}>
+          <Button
+            type="submit"
+            variant="primary"
+            disabled={loading || !passwordValid}
+          >
             {loading
               ? registerContent.loadingText
               : registerContent.registerButton}

@@ -1,6 +1,7 @@
 @use "../abstracts/mixins" as *;
 
 .site-header {
+  zoom: .80;
   position: relative;
 
   display: flex;
